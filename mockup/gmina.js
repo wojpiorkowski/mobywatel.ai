@@ -959,7 +959,7 @@ function gminaInit(){
   },
   async glos(){
    await say('W gminie możesz zrobić więcej niż głosować raz na pięć lat. Co Cię interesuje?');
-   chips([{label:'Złóż projekt uchwały z sąsiadami',go:S.inicjatywa},{label:'Zapytaj radę pod pseudonimem',go:S.pytanie},{label:'Zabierz głos o raporcie o stanie gminy',go:S.debata},{label:GM.glos.kandLabel,go:S.kandyduj}]);
+   chips([{label:'Złóż projekt uchwały obywatelskiej',go:S.inicjatywa},{label:'Zabierz głos o raporcie o stanie gminy',go:S.debata},{label:GM.glos.kandLabel,go:S.kandyduj}]);
   },
   async inicjatywa(){
    const G=GM.glos,J=G.projekt;
