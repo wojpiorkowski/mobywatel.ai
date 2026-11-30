@@ -143,26 +143,34 @@ function warstwa(){
  const sh=[...document.querySelectorAll('.sheet.on')].pop();if(sh)return sh;
  const app=document.getElementById('app');if(!app)return document.body;
  if(app.classList.contains('todo'))return document.getElementById('todo');
- if(app.classList.contains('chatting'))return document.getElementById('msgs');
+ if(app.classList.contains('chatting'))return document.querySelector('#chat .msgs');   // rozmowy podmieniają .msgs, nowe nie mają id
  return app;
 }
 function ekran(){
  const w=warstwa();
  if(w&&w.classList.contains('sheet')){const t=w.querySelector('.nav b,h1,h2,h3');return (t&&t.textContent.trim())||'okno szczegółów'}
  if(w&&w.id==='todo')return 'Do załatwienia';
- if(w&&w.id==='msgs'){const u=[...w.querySelectorAll('.msg.user')].pop(),k=[...w.querySelectorAll('.ui .tt')].pop();
+ if(w&&w.classList.contains('msgs')){const u=[...w.querySelectorAll('.msg.user')].pop(),k=[...w.querySelectorAll('.ui .tt')].pop();
   return 'Rozmowa z asystentem'+(k?': karta „'+k.textContent.trim()+'”':u?': „'+u.textContent.trim().slice(0,70)+'”':'')}
  const t=document.getElementById('title');return 'Ekran główny'+(t&&widoczny(t)?' ('+t.textContent.trim()+')':'');
 }
+const czysc=(t,n)=>(t||'').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim().slice(0,n);
 function tekstEkranu(){
  const w=warstwa();if(!w)return '';
- let t;if(w.id==='msgs'){const ost=[...w.children].slice(-3);t=ost.map(x=>x.innerText).join('\n')}else t=w.innerText||'';
- return t.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim().slice(0,700);
+ let t;if(w.classList.contains('msgs')){   // w rozmowie tylko to, co mieści się w oknie, a nie cała historia
+  const R=w.getBoundingClientRect(),wid=[...w.children].filter(x=>{const r=x.getBoundingClientRect();return r.bottom>R.top+8&&r.top<R.bottom-8});
+  t=(wid.length?wid:[...w.children].slice(-3)).map(x=>x.innerText).join('\n')}else t=w.innerText||'';
+ return czysc(t,900);
+}
+/* karta, w której leży wskazany element: tytuł i jej tekst mówią Claude Code więcej niż sam selektor */
+function otoczenie(e){
+ const k=e.closest('.ui,.sheet,.card,.msg');if(!k||k===e)return {};
+ const tt=k.querySelector('.tt,.nav b,h1,h2,h3');return {karta:tt?czysc(tt.textContent,100):'',tekst:czysc(k.innerText,900)};
 }
 function kontekst(){
  const o=typeof OS!=='undefined'?OS.imie+' '+OS.nazwisko:'';
  return ['[Kontekst]','Ekran: '+ekran(),'Adres: '+location.pathname+location.search,o&&'Osoba w pokazie: '+o,
-  celEl?'Wskazany element: '+celEl.opis:'','Tekst widoczny na ekranie (fragment):\n'+tekstEkranu(),'[/Kontekst]'].filter(Boolean).join('\n');
+  celEl?'Wskazany element: '+celEl.opis:'',celEl&&celEl.tekst?'Tekst karty ze wskazanym elementem:\n'+celEl.tekst:'Tekst widoczny na ekranie (fragment):\n'+tekstEkranu(),'[/Kontekst]'].filter(Boolean).join('\n');
 }
 
 /* ---------- celownik: wskazanie elementu i zrzut z zaznaczeniem ---------- */
@@ -190,7 +198,9 @@ function celuj(){
 }
 async function wybrany(e){
  const t=(e.innerText||e.getAttribute('aria-label')||e.getAttribute('alt')||e.getAttribute('placeholder')||'').replace(/\s+/g,' ').trim();
- celEl={opis:'`'+sciezka(e)+'`'+(t?' z tekstem „'+(t.length>140?t.slice(0,140)+'…':t)+'”':''),krotko:(t.length>60?t.slice(0,60)+'…':t)||e.tagName.toLowerCase()};
+ const o=otoczenie(e);   // ekran i tekst zapamiętane w chwili wskazania, bo potem autor może przejść gdzie indziej
+ celEl={opis:(t?'„'+(t.length>140?t.slice(0,140)+'…':t)+'”':e.tagName.toLowerCase())+(o.karta?' w karcie „'+o.karta+'”':'')+' (`'+sciezka(e)+'`)',
+  krotko:(t.length>60?t.slice(0,60)+'…':t)||e.tagName.toLowerCase(),ekran:ekran(),tekst:o.tekst||tekstEkranu()};
  document.getElementById('pp-ekran').textContent='Ekran: '+ekran();
  rysujZal();document.getElementById('pp-txt').focus();
  const z=await zrzut(e);if(z){celEl.zal=nowyZal(z);rysujZal()}
@@ -199,13 +209,22 @@ let h2c=null;
 function html2canvasLib(){return h2c||(h2c=new Promise((ok,nie)=>{const s=document.createElement('script');
  s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=()=>ok(window.html2canvas);s.onerror=()=>{h2c=null;nie()};document.head.append(s)}))}
 async function zrzut(e){
+ const cel=document.getElementById('app')||document.body,skala=Math.min(2,window.devicePixelRatio||1);
+ // ramkę liczymy w klonie, który html2canvas faktycznie rysuje: w żywej stronie czat jeszcze się przewija i ramka by się rozjeżdżała
+ let ramka=null;e.setAttribute('data-pp-cel','');
  try{
-  const lib=await html2canvasLib(),cel=document.getElementById('app')||document.body,skala=Math.min(2,window.devicePixelRatio||1);
-  const c=await lib(cel,{scale:skala,useCORS:true,logging:false,backgroundColor:'#f2f3f7'});
-  const R=cel.getBoundingClientRect(),r=e.getBoundingClientRect(),g=c.getContext('2d');
-  g.strokeStyle='#dc143c';g.lineWidth=3*skala;g.strokeRect((r.left-R.left-3)*skala,(r.top-R.top-3)*skala,(r.width+6)*skala,(r.height+6)*skala);
+  const lib=await html2canvasLib();
+  const c=await lib(cel,{scale:skala,useCORS:true,logging:false,backgroundColor:'#f2f3f7',onclone:d=>{
+   // html2canvas rysuje treść zamkniętych <details>, startuje animacje od zera (półprzezroczyste karty) i zaczernia cień ramki telefonu
+   d.querySelectorAll('details:not([open])').forEach(x=>[...x.children].forEach(k=>{if(k.tagName!=='SUMMARY')k.remove()}));
+   const st=d.createElement('style');st.textContent='*,*::before,*::after{animation:none!important;transition:none!important}#app{box-shadow:none!important;border-radius:0!important}';d.head.append(st);
+   const k=d.querySelector('[data-pp-cel]'),A=(cel.id&&d.getElementById(cel.id))||d.body;
+   if(k){const a=A.getBoundingClientRect(),b=k.getBoundingClientRect();ramka=[b.left-a.left,b.top-a.top,b.width,b.height]}}});
+  if(ramka){const g=c.getContext('2d'),[x,y,w,h]=ramka;g.setTransform(1,0,0,1,0,0);   // html2canvas zostawia przesunięcie o położenie elementu na stronie
+  g.strokeStyle='#dc143c';g.lineWidth=3*skala;g.strokeRect((x-3)*skala,(y-3)*skala,(w+6)*skala,(h+6)*skala)}
   return pomniejsz(c);
  }catch(err){return null}
+ finally{e.removeAttribute('data-pp-cel')}
 }
 function pomniejsz(zr,max=1400){
  const w=zr.naturalWidth||zr.width,h=zr.naturalHeight||zr.height,k=Math.min(1,max/Math.max(w,h));
@@ -286,8 +305,9 @@ function notatka(t,zal,el){
  const pierwsza=(t.split('\n').find(x=>x.trim())||'').trim().replace(/[.:!?]+$/,'');
  const tytul=pierwsza?(pierwsza.length>80?pierwsza.slice(0,79).replace(/\s+\S*$/,'')+'…':pierwsza):'Poprawka: '+(el||ekran());
  const opis=(t||'(bez opisu, zobacz zrzut)')+'\n\n### Kontekst\n\n- Adres: `'+location.pathname+location.search+'`'+(o?'\n- Osoba w pokazie: '+o:'')+
-  '\n\nTekst widoczny na ekranie (fragment):\n\n```\n'+tekstEkranu().replace(/```/g,"'''")+'\n```';
- const p={tytul,opis,ekran:ekran(),zrodlo:'notatka'};if(celEl)p.element=celEl.opis;if(zal.length)p.zalaczniki=zal;
+  (celEl&&celEl.ekran?'\n- Ekran w chwili wskazania: '+celEl.ekran:'')+
+  '\n\n'+(celEl&&celEl.tekst?'Tekst karty ze wskazanym elementem':'Tekst widoczny na ekranie (fragment)')+':\n\n```\n'+((celEl&&celEl.tekst)||tekstEkranu()).replace(/```/g,"'''")+'\n```';
+ const p={tytul,opis,ekran:(celEl&&celEl.ekran)||ekran(),zrodlo:'notatka'};if(celEl)p.element=celEl.opis;if(zal.length)p.zalaczniki=zal;
  S.koszyk.push(p);
  S.widok.push({kto:'ja',t:t||'(załącznik)',zal,el},{kto:'bot',t:`Zapisane w koszyku jako pozycja ${S.koszyk.length}. Dopisz kolejną albo wyślij koszyk.`});
  czeka=[];celEl=null;txt.value='';txt.style.height='auto';rysujZal();zapisz();rysuj();
