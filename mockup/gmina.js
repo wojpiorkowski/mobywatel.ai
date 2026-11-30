@@ -879,10 +879,12 @@ function gminaInit(){
   // Wiadomość do radnych jak uwaga: własne słowa, podpowiedzi tylko pomocnicze, podgląd przed wysłaniem.
   async pisz(i,R,szkic){
    const U=GM.uchwaly,st=szkic||{t:'',u:i!=null?i:GM.uchwalaRadny};
+   // adresat domyślnie z okręgu mieszkańca (R), ale można wybrać dowolnego radnego rady
+   const RR=GM.rada,W=RR.wszyscy||[],swoi=W.filter(r=>r.okreg===+RR.okregNr);
    await say(szkic?'Popraw, co chcesz. Nic jeszcze nie zostało wysłane.':'Napisz własnymi słowami, co chcesz przekazać. Wiadomość od mieszkańca z konkretnym przykładem działa lepiej niż szablon. Podpowiedzi są pod polem.');
    const pod=k=>{const t=U[k].tytul;return [['Proszę głosować przeciw','Proszę o głosowanie przeciw projektowi „'+t+'” w obecnym kształcie.'],['Proszę o wyjaśnienie na sesji','Proszę o zadanie na sesji pytania o uzasadnienie projektu „'+t+'” i przekazanie mi odpowiedzi.'],['Popieram projekt','Popieram projekt „'+t+'” i proszę o głosowanie za.']]};
    const c=await card(`<div class="ui guw">${hd('mail','Wiadomość do radnego')}<div class="body">
-    <div class="gdo">Do: <b>${R.kto}</b></div>
+    ${W.length>1?`<label class="gl" for="rdD">Do</label><select id="rdD" class="gsel">${[['Twój radny z okręgu nr '+RR.okregNr,swoi],['Pozostali radni',W.filter(r=>!swoi.includes(r))]].map(([t,l])=>l.length?`<optgroup label="${t}">${l.map(r=>`<option value="${W.indexOf(r)}"${r.kto===R.kto?' selected':''}>${r.kto} · okręg nr ${r.okreg}</option>`).join('')}</optgroup>`:'').join('')}</select>`:`<div class="gdo">Do: <b>${R.kto}</b></div>`}
     <label class="gl" for="rdS">Sprawa</label><select id="rdS" class="gsel">${U.map((x,k)=>`<option value="${k}"${k===st.u?' selected':''}>${x.tytul}</option>`).join('')}<option value="-1"${st.u===-1?' selected':''}>Inna sprawa</option></select>
     <label class="gl" for="rdT">Twoja wiadomość</label><textarea id="rdT" rows="5" placeholder="Np. mieszkam w Pana okręgu i chciałbym zwrócić uwagę na…">${esc(st.t)}</textarea><div class="gcnt"></div>
     <details class="gdok"><summary>${svg('info')}<span>Podpowiedzi (opcjonalnie)</span>${svg('chev')}</summary><div class="gpod"></div><div class="note">Podpowiedź dopisuje zdanie na końcu tekstu. Zmień je po swojemu.</div></details>
@@ -892,9 +894,10 @@ function gminaInit(){
    const dopisz=t=>{ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+t;odsw()};
    const podp=()=>{const k=+sel.value;gp.innerHTML=k<0?'<small class="ghint">Przy innej sprawie napisz, czego dotyczy i czego oczekujesz.</small>':pod(k).map(([l],j)=>`<button type="button" data-j="${j}">+ ${l}</button>`).join('');
     gp.querySelectorAll('button').forEach(b=>b.onclick=()=>{dopisz(pod(k)[+b.dataset.j][1]);b.disabled=true})};
+   const dsel=c.querySelector('#rdD');if(dsel)dsel.onchange=()=>{const r=W[+dsel.value];R.kto=r.kto;R.okreg='okręg nr '+r.okreg};
    sel.onchange=()=>{st.u=+sel.value;podp()};ta.oninput=odsw;odsw();podp();
    pending=t=>{dopisz(t);say('Dopisałem to do wiadomości.')};
-   const zamknij=()=>{pending=null;st.t=ta.value.trim();st.u=+sel.value;c.querySelector('.actions').remove();ta.readOnly=true;sel.disabled=true;c.querySelector('.gdok').remove()};
+   const zamknij=()=>{pending=null;st.t=ta.value.trim();st.u=+sel.value;c.querySelector('.actions').remove();ta.readOnly=true;sel.disabled=true;if(dsel)dsel.disabled=true;c.querySelector('.gdok').remove()};
    c.querySelector('.gno').onclick=()=>act(async()=>{zamknij();await say('Anulowałem. Nic nie zostało wysłane.');
     chips([{label:'Wróć do pisania',go:()=>S.pisz(i,R,st)},{label:'Wróć do listy radnych',go:()=>S.radniLista(1)}])});
    ok.onclick=()=>act(async()=>{zamknij();const sprawa=st.u<0?'inna sprawa':U[st.u].tytul;
