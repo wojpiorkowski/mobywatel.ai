@@ -559,36 +559,6 @@ const rozm=b=>b>=1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.r
 const plikiH=(f,usun)=>f.length?'<ul class="gzal">'+f.map((x,j)=>`<li>${svg('doc')}<span>${esc(x.n)}</span><small>${x.r}</small>${usun?`<button type="button" data-x="${j}" aria-label="Usuń ${esc(x.n)}">×</button>`:''}</li>`).join('')+'</ul>':'';
 const pismoH=(P,st,kiedy)=>`<div class="gpismo"><small>${kiedy||today()} · ${P.adresat}</small><b>${P.uwagaTyt}, sprawa ${P.nr}</b><p>${esc(st.t).replace(/\n/g,'<br>')}</p><small>${OS.imie} ${OS.nazwisko}, ${OS.moje.adres}</small>${plikiH(st.f)}</div>`;
 
-
-/* Codzienne sprawy z urzędem (dane fikcyjne): zgłoszenie usterki, podatki i odpady, działka albo szkoła, pisma, kontakt, ostrzeżenia.
-   Wójt i rada to nie wszystko: mieszkaniec najczęściej płaci podatki, zgłasza dziurę albo pyta o swoją działkę. */
-const SPRAWY={
- ewa:{
-  kontakt:[['Urząd','Urząd Gminy Lipowiec, ul. Lubelska 12'],['Godziny','pon. 8:00–16:00, wt.–pt. 7:30–15:30'],['Telefon','+48 81 000 01 00'],['Adres do e-Doręczeń','AE:PL-00000-00000-LIPOW-00 (fikcyjny)'],['Sołtys','Halina Mazur, sołectwo Lipowiec Kolonia'],['Twój radny','Stanisław Wójcik, okręg nr 4']],
-  zglos:{gdzie:'ul. Szkolna, przy nr 7 (lokalizacja z telefonu)',adresat:{droga:'Urząd Gminy Lipowiec (droga gminna)',latarnia:'Urząd Gminy Lipowiec, referat inwestycji',smieci:'Urząd Gminy Lipowiec, referat ochrony środowiska',inne:'Urząd Gminy Lipowiec'},termin:'7 dni'},
-  podatki:[['Podatek od nieruchomości','656 zł w 2026 r., raty do @15.03, @15.05, @15.09 i @15.11'],['Raty w 2026 r.','wszystkie zapłacone, ostatnia 12.11.2026'],['W 2027 r.','714 zł, jeśli rada przyjmie nowe stawki (sesja 29.12)'],
-   ['Opłata za odpady','2 osoby × 39 zł = 78 zł miesięcznie, płatna co kwartał'],['Deklaracja śmieciowa','złożona 01.2026; zmień ją w 14 dni, gdy zmieni się liczba osób'],['Kompostownik','ulga 4 zł od osoby miesięcznie, jeśli kompostujesz bioodpady'],
-   ['PIT a gmina','część podatku mieszkańców trafia do budżetu gminy; liczy się adres zamieszkania w zeznaniu, nie meldunek']],
-  wywoz:[['Zmieszane','co 2 tygodnie, najbliżej 08.12'],['Segregowane','raz w miesiącu, najbliżej 15.12'],['Bio','co 2 tygodnie, od kwietnia do października co tydzień'],['Wielkogabaryty','2 razy w roku, najbliżej 04.2027'],['Punkt selektywnej zbiórki','ul. Polna 3, wt. i sob. 8:00–14:00']],
-  dzialka:[['Twoja działka','ul. Szkolna 7, 900 m², dom jednorodzinny'],['Plan ogólny (2026)','strefa mieszkaniowa jednorodzinna: budynki do 2 kondygnacji, co najmniej 50% powierzchni biologicznie czynnej'],
-   ['Plan miejscowy','dla Twojej działki nie ma; nowy budynek wymaga decyzji o warunkach zabudowy, zgodnej z planem ogólnym'],['W okolicy','zmiana planu „Pola Południowe”, 380 m, konsultacje do 18.01.2027'],
-   ['Wypis i wyrys','wniosek tutaj; opłata skarbowa 30 zł za wypis i 20 zł za każdą stronę wyrysu'],['Rejestr urbanistyczny','wszystkie plany i decyzje gminy w jednym miejscu']],
-  fundusz:[['Fundusz sołecki 2027','38 tys. zł dla Lipowca Kolonii'],['Kto decyduje','zebranie wiejskie: głos ma każdy pełnoletni mieszkaniec sołectwa'],
-   ['Uchwalony wniosek na 2027','wiata przystankowa 14 tys. zł, wyposażenie świetlicy 12 tys. zł, zajęcia dla dzieci i festyn 12 tys. zł'],['Następny wniosek','na 2028 r., zebranie wiejskie musi go uchwalić do @30.09.2027'],['Twój pomysł','zgłoś sołtysce przed zebraniem albo zabierz głos na zebraniu']],
-  alerty:[['03.12, 8:00–14:00','przerwa w dostawie wody: ul. Szkolna i Polna (Gminny Zakład Komunalny)'],['RSO','ostrzeżenie meteorologiczne: oblodzenie, powiat lubelski']],
-  info:{temat:'umowy na wydawanie biuletynu „Wieści Lipowieckie” w 2026 r. (Lipa Media, 186 tys. zł)',zakres:'kopia umowy, protokoły odbioru i nakład każdego numeru'}},
- jan:{
-  kontakt:[['Urząd','Urząd Miasta Krakowa, pl. Wszystkich Świętych 3–4'],['Godziny','pon.–pt. 7:30–15:30, wybrane punkty obsługi dłużej'],['Telefon','+48 12 000 00 00'],['Adres do e-Doręczeń','AE:PL-00000-00000-KRAKO-00 (fikcyjny)'],['Rada Dzielnicy XIII','siedziba przy ul. Wielickiej, dyżury radnych'],['Radni z Twojego okręgu','8 osób, okręg nr 3']],
-  zglos:{gdzie:'ul. Wielicka, przy nr 28 (lokalizacja z telefonu)',adresat:{droga:'Zarząd Dróg Miasta Krakowa',latarnia:'Zarząd Dróg Miasta Krakowa, oświetlenie',smieci:'Urząd Miasta Krakowa, gospodarka odpadami',inne:'Urząd Miasta Krakowa'},termin:'7 dni'},
-  podatki:[['Podatek od nieruchomości','za mieszkanie 128 zł w 2026 r., 4 raty; zapłacone'],['Opłata za odpady','w czynszu spółdzielni, od zużycia wody, ok. 124 zł miesięcznie'],['W 2027 r.','ok. 135 zł miesięcznie, jeśli rada przyjmie nową stawkę'],
-   ['Firma','opłatę za odpady z warsztatu płacisz osobno, według umowy z odbiorcą'],['PIT a miasto','część podatku mieszkańców trafia do budżetu Krakowa; liczy się adres zamieszkania w zeznaniu']],
-  wywoz:[['Zmieszane','2 razy w tygodniu, altana śmietnikowa przy bloku'],['Segregowane','co tydzień'],['Wielkogabaryty','raz w miesiącu, najbliżej 19.12'],['Punkt selektywnej zbiórki','najbliższy 3,2 km od domu, codziennie 8:00–18:00']],
-  szkola:[['Szkoła obwodowa','SP nr 34, ul. Wielicka 40: Hania (klasa 5) i Igor (klasa 1)'],['Planowana zmiana','klasy 4–8 od 09.2027 przy ul. Teligi, jeśli kurator wyda pozytywną opinię'],
-   ['Świetlica','w SP nr 34 do 17:30, zapisy u wychowawcy świetlicy'],['Przedszkola i żłobki','rekrutacja od marca; kryteria miasta premiują rodziców, którzy rozliczają PIT w Krakowie'],['Michał','szkoła ponadpodstawowa; oceny i frekwencja w dzienniku elektronicznym szkoły']],
-  karta:[['Karta Krakowska','zniżki na bilety komunikacji miejskiej i do instytucji miejskich'],['Kto może','mieszkańcy, którzy rozliczają PIT w Krakowie, i ich dzieci'],['Twoja rodzina','karta dla Ciebie, żony i trojga dzieci'],['Bilet miesięczny','z kartą bez podwyżki od 2027 r. (projekt uchwały)']],
-  alerty:[['dziś','wysokie stężenie pyłu PM10 w Krakowie: ogranicz wysiłek na zewnątrz'],['05.12–07.12','objazd tramwajów na ul. Wielickiej, remont torowiska']],
-  info:{temat:'badania zajętości miejsc postojowych przy ul. Wielickiej, na które powołuje się projekt strefy płatnego parkowania',zakres:'raport z badania z datami i godzinami pomiarów'}}};
-const SP=()=>SPRAWY[OS.id]||null;
 // wszystkie sprawy „przy Tobie”: główna (plan) i pozostałe, każda zwinięta w karcie
 const ZMIANY=()=>[GM.plan,...(GM.inne||[])];
 
@@ -609,20 +579,10 @@ function openGmina(){
    ${GM.bo?it('gBO','check','Budżet obywatelski','głosowanie do '+GM.bo.do+' · '+GM.bo.dzielnica.length+' projektów w dzielnicy'):''}
    ${GM.umowy?it('gUmowy','db','Kto dostaje pieniądze gminy','umowy z Centralnego Rejestru Umów'):''}
    ${it('glos','mail','Zabierz głos','projekt uchwały, debata o raporcie, kandydowanie')}
-   ${SP()?.fundusz?it('gFundusz','coin','Fundusz sołecki','38 tys. zł na 2027, decyduje zebranie wiejskie'):''}
-   ${srcH(GM.typ+', '+GM.mieszk+' mieszkańców')}</div>
-  ${SP()?`<div class="ui list glist">${hd('mail','Załatw w urzędzie')}
-   ${it('gZglos','alert','Zgłoś problem','dziura, latarnia, dzikie wysypisko · ze zdjęciem i statusem')}
-   ${it('gPodatki','coin','Podatki i odpady','raty, opłata za śmieci, harmonogram wywozu')}
-   ${SP().dzialka?it('gDzialka','dom','Co wolno na mojej działce','plan ogólny, plan miejscowy, wypis i wyrys'):''}
-   ${SP().szkola?it('gSzkola','id','Szkoła i przedszkole','szkoła obwodowa, świetlica, rekrutacja'):''}
-   ${SP().karta?it('gKarta','id','Karta Krakowska','zniżki dla rozliczających PIT w Krakowie'):''}
-   ${it('gPisma','doc','Informacja publiczna, petycja, skarga','co wybrać i jak szybko urząd musi odpowiedzieć')}
-   ${it('gAlerty','bell','Ostrzeżenia i komunikaty',SP().alerty.length+' aktualne · '+SP().alerty[0][1].split(':')[0])}
-   ${it('gKontakt','clock','Kontakt z urzędem','godziny, telefon, adres do e-Doręczeń')}</div>`:''}</div>`;
+   ${srcH(GM.typ+', '+GM.mieszk+' mieszkańców')}</div></div>`;
  tick();det.classList.add('on');
  $('#dclose').onclick=()=>det.classList.remove('on');
- const Q={plan:'Co się zmienia przy moim domu?',gRada:'Kto rządzi w mojej gminie?',gSesja:'Czym zajmuje się rada na sesjach?',gLiczby:'Jak wygląda budżet mojej gminy?',gUmowy:'Komu gmina płaci najwięcej?',gNabory:'Jakie są nabory do pracy w gminie?',gBO:'Jak zagłosować w budżecie obywatelskim?',gZam:'Jakie zlecenia od miasta są dla mojej firmy?',glos:'Jak mogę zabrać głos w sprawach gminy?',gFundusz:'Na co pójdzie fundusz sołecki?',gZglos:'Chcę zgłosić problem w okolicy',gPodatki:'Ile płacę podatków i za śmieci?',gDzialka:'Co wolno zbudować na mojej działce?',gSzkola:'Do jakiej szkoły chodzą moje dzieci?',gKarta:'Co daje Karta Krakowska?',gPisma:'Jak zapytać urząd albo złożyć skargę?',gAlerty:'Czy są jakieś ostrzeżenia w mojej okolicy?',gKontakt:'Jak skontaktować się z urzędem?'};
+ const Q={plan:'Co się zmienia przy moim domu?',gRada:'Kto rządzi w mojej gminie?',gSesja:'Czym zajmuje się rada na sesjach?',gLiczby:'Jak wygląda budżet mojej gminy?',gUmowy:'Komu gmina płaci najwięcej?',gNabory:'Jakie są nabory do pracy w gminie?',gBO:'Jak zagłosować w budżecie obywatelskim?',gZam:'Jakie zlecenia od miasta są dla mojej firmy?',glos:'Jak mogę zabrać głos w sprawach gminy?'};
  ZMIANY().forEach((z,i)=>Q['z'+i]=i?z.q:Q.plan);aktyw().forEach((a,j)=>Q['a'+j]=a.h);Q.aWszystko='Pokaż całą moją aktywność';
  const idz=k=>k==='aWszystko'?S.aktWszystko():k[0]==='z'?S.plan(+k.slice(1)):k[0]==='a'&&k!=='a'?S.akt(+k.slice(1)):S[k]();
  det.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{det.classList.remove('on');setTimeout(()=>startTopic(Q[b.dataset.k],()=>idz(b.dataset.k)),180)});
@@ -998,57 +958,6 @@ function gminaInit(){
    await say('We wszystkich trzech przetargach drogowych wpłynęła tylko jedna oferta.');
    chips([{label:'Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),go:S.gLiczby}]);
   },
-  async gZglos(){
-   const Z=SP().zglos,KAT=[['droga','Dziura w drodze lub chodniku'],['latarnia','Zgaszona latarnia'],['smieci','Dzikie wysypisko'],['inne','Coś innego']];
-   await say('Co chcesz zgłosić? Miejsce wezmę z lokalizacji telefonu, a zdjęcie dodasz przed wysłaniem.');
-   chips(KAT.map(([k,t])=>({label:t,go:()=>confirmCard({icon:'alert',title:'Zgłoszenie: '+t.toLowerCase(),source:'Do: '+Z.adresat[k],
-    rows:[['Co',t],['Gdzie',Z.gdzie],['Zdjęcie','zrobisz je po dotknięciu „Wyślij”'],['Odpowiedź','status w Mojej aktywności, zwykle w '+Z.termin]],label:'Wyślij zgłoszenie',
-    then:()=>rez('alert','Zgłoszenie: '+t.toLowerCase(),'przyjęte · odpowiedź zwykle w '+Z.termin,{title:'Zgłoszenie przyjęte',source:Z.adresat[k],rows:[['Numer','ZG/'+String(1000+Math.floor(Math.random()*9000))+'/2026'],['Status','przyjęte, przekazane do '+Z.adresat[k]],['Dalej','dam Ci znać, gdy ktoś je obejrzy i kiedy będzie naprawa']]},
-     {typ:'Zgłoszenie problemu',do:Z.adresat[k],status:'przyjęte',przebieg:[['Zgłoszenie wysłane',now()+', '+today(),'done'],['Ocena na miejscu','zwykle w '+Z.termin,'now'],['Naprawa','termin poda zarządca']]})})})));
-  },
-  async gPodatki(){
-   const X=SP();
-   await info({icon:'coin',title:'Podatki i opłaty lokalne',source:GM.urzad+', decyzja podatkowa, deklaracja śmieciowa (dane fikcyjne)',rows:X.podatki});
-   await info({icon:'clock',title:'Harmonogram wywozu odpadów',source:GM.urzad+' (dane fikcyjne)',rows:X.wywoz});
-   chips([{label:'Przypominaj o terminach rat i wywozu',go:()=>rez('bell','Przypomnienia o podatkach i odpadach','włączone',{title:'Przypomnienia włączone',rows:[['Raty podatku','3 dni przed terminem'],['Wywóz odpadów','wieczór przed odbiorem']]})},{label:'Na razie wystarczy'}]);
-  },
-  async gDzialka(){
-   await info({icon:'dom',title:'Co wolno na mojej działce',source:'Rejestr urbanistyczny, plan ogólny gminy (dane fikcyjne)',rows:SP().dzialka,note:'Plan ogólny mówi, co można budować w strefie; szczegóły dla konkretnego budynku ustala plan miejscowy albo decyzja o warunkach zabudowy.'});
-   chips([{label:'Zamów wypis i wyrys',go:()=>confirmCard({icon:'doc',title:'Wniosek o wypis i wyrys z planu ogólnego',source:'Do: '+GM.urzad+', przez e-Doręczenia',rows:[['Działka','ul. Szkolna 7, 900 m²'],['Opłata skarbowa','50 zł (wypis 30 zł, wyrys 1 strona 20 zł), BLIK'],['Termin','do 30 dni, zwykle kilka dni']],label:'Zapłać i wyślij',
-     then:()=>rez('doc','Wniosek o wypis i wyrys','wysłany · odpowiedź do 30 dni',{title:'Wniosek wysłany',rows:[['Opłata','50 zł, zapłacone'],['Odpowiedź','wypis i wyrys przyjdą do skrzynki']]})})},{label:'Zmiana planu przy mnie',go:()=>S.plan(0)}]);
-  },
-  async gSzkola(){
-   await info({icon:'id',title:'Szkoła i przedszkole',source:'System Informacji Oświatowej, Urząd Miasta Krakowa (dane fikcyjne)',rows:SP().szkola});
-   const z=(GM.inne||[]).findIndex(x=>/szkol/.test(norm(x.nazwa)));
-   chips([z>=0&&{label:'Zmiana w szkole dzieci',go:()=>S.plan(z+1)},{label:'Na razie wystarczy'}].filter(Boolean));
-  },
-  async gKarta(){
-   await info({icon:'id',title:'Karta Krakowska',source:'Urząd Miasta Krakowa (warunki uproszczone)',rows:SP().karta});
-   chips([{label:'Złóż wniosek o kartę dla rodziny',go:()=>confirmCard({icon:'id',title:'Wniosek o Kartę Krakowską',source:'Do: Urząd Miasta Krakowa; PIT sprawdzi urząd w urzędzie skarbowym za Twoją zgodą',rows:[['Dla','Ciebie, żony i trojga dzieci'],['Potwierdzenie PIT','zgoda na sprawdzenie zeznania za 2025 r.'],['Karta','w aplikacji, bez plastiku']],label:'Podpisz i wyślij',
-     then:()=>rez('id','Wniosek o Kartę Krakowską','wysłany',{title:'Wniosek wysłany',rows:[['Karta','pojawi się w portfelu po sprawdzeniu PIT']]})})},{label:'Ceny biletów od 2027',go:()=>S.uchwala(GM.uchwaly.findIndex(u=>/bilet/.test(u.tytul)))}]);
-  },
-  async gFundusz(){
-   await info({icon:'coin',title:'Fundusz sołecki',source:'Ustawa o funduszu sołeckim, '+GM.bip+' (dane fikcyjne)',rows:SP().fundusz});
-   chips([{label:'Przypomnij o zebraniu wiejskim',go:()=>rez('bell','Przypomnienie o zebraniu wiejskim','po ogłoszeniu terminu przez sołtyskę',{title:'Przypomnienie ustawione',rows:[['Kiedy','po ogłoszeniu terminu zebrania'],['Wcześniej','możesz zgłosić pomysł sołtysce']]})},{label:'Budżet gminy',go:S.gLiczby}]);
-  },
-  async gPisma(){
-   const I=SP().info;
-   await info({icon:'doc',title:'Jak zapytać urząd albo się poskarżyć',source:'Ustawa o dostępie do informacji publicznej, ustawa o petycjach, Kodeks postępowania administracyjnego',
-    rows:[['Wniosek o informację publiczną','każdy, bez podawania powodu; odpowiedź w 14 dni, najwyżej 2 miesiące z uzasadnieniem'],['Petycja','sprawa w interesie publicznym; odpowiedź w 3 miesiące, petycja trafia do BIP'],
-     ['Skarga','na pracę urzędu albo '+(GM.wladza==='Wójt'?'wójta':'prezydenta')+'; skargę na niego rozpatruje rada, odpowiedź w miesiąc'],['Wniosek (KPA)','propozycja, jak urząd może coś usprawnić; odpowiedź w miesiąc']]});
-   chips([{label:'Zapytaj o informację publiczną',go:()=>confirmCard({icon:'doc',title:'Wniosek o udostępnienie informacji publicznej',source:'Do: '+GM.urzad+', przez e-Doręczenia',
-     rows:[['Czego dotyczy',I.temat],['Proszę o',I.zakres],['Forma','pliki do skrzynki w aplikacji'],['Termin odpowiedzi','14 dni']],label:'Podpisz i wyślij',
-     then:()=>rez('doc','Wniosek o informację publiczną','wysłany · odpowiedź do 14 dni',{title:'Wniosek wysłany',rows:[['Odpowiedź','do 14 dni, do skrzynki'],['Gdy urząd nie odpowie','możesz złożyć skargę na bezczynność do sądu administracyjnego']]},
-      {typ:'Wniosek o informację publiczną',do:GM.urzad,status:'czeka na odpowiedź',przebieg:[['Wniosek wysłany',now()+', '+today(),'done'],['Odpowiedź urzędu','do 14 dni','now']]})})},{label:'Zabierz głos',go:S.glos}]);
-  },
-  async gAlerty(){
-   await info({icon:'bell',title:'Ostrzeżenia i komunikaty',source:'Regionalny System Ostrzegania, '+GM.urzad+' (dane fikcyjne)',rows:SP().alerty});
-   chips([{label:'Powiadamiaj o ostrzeżeniach',go:()=>rez('bell','Powiadomienia o ostrzeżeniach','włączone',{title:'Powiadomienia włączone',rows:[['Co','ostrzeżenia RSO i komunikaty '+(GM.wladza==='Wójt'?'gminy':'miasta')+' dla Twojego adresu']]})},{label:'Na razie wystarczy'}]);
-  },
-  async gKontakt(){
-   await info({icon:'clock',title:'Kontakt z urzędem',source:GM.bip+' (dane fikcyjne)',rows:SP().kontakt,note:'Pismo z aplikacji wysyłasz na adres do e-Doręczeń i masz dowód nadania. Telefony w prototypie są z nieprzydzielonej puli.'});
-   chips([{label:'Zgłoś problem',go:S.gZglos},{label:'Informacja publiczna, petycja, skarga',go:S.gPisma}]);
-  },
   async gNabory(){
    const bip=WLADZE[OS.id].bip,nb=x=>`<div class="gzbk"><b>${x.s}</b><small>${x.g}</small><small>${x.wym} · ${x.pensja}</small><small>Wymagania: ${x.wymagania}</small>
     <small class="gzbn">zgłoszenia do <b>${x.do}</b> · <a href="${bip+x.url}" target="_blank" rel="noopener">ogłoszenie w BIP</a></small></div>`;
@@ -1145,17 +1054,6 @@ function gminaInit(){
   if(GM.zamowienia&&/zlecen\w* (od|z|dla)|zamowien|przetarg/.test(n))return S.gZam();
   if(GM.umowy&&/umow|przetarg|zamowien|placi najwiecej|pieniadze gminy/.test(n))return S.gUmowy();
   if(GM.nabory&&/nabor|praca w gminie|prace? w urzedzie/.test(n))return S.gNabory();
-  if(SP()){
-   if(/zglos\w* (problem|usterk|dziur)|dziur\w* w (drodze|chodniku)|latarni|dzikie wysypisk/.test(n))return S.gZglos();
-   if(/podat\w* od nieruchom|ile placi?e? podatk|smieci|odpad|wywoz|deklaracj\w* smieciow/.test(n))return S.gPodatki();
-   if(SP().dzialka&&/dzialk|wypis|wyrys|warunk\w* zabudow|co wolno/.test(n))return S.gDzialka();
-   if(SP().szkola&&/szkol\w* obwodow|przedszkol|rekrutac|do jakiej szkoly/.test(n))return S.gSzkola();
-   if(SP().karta&&/karta krakowsk/.test(n))return S.gKarta();
-   if(SP().fundusz&&/fundusz\w* solecki|zebrani\w* wiejsk/.test(n))return S.gFundusz();
-   if(/informacj\w* publiczn|petycj|skarg/.test(n))return S.gPisma();
-   if(/ostrzezen|alert|komunikat|przerw\w* w dostawie|smog/.test(n))return S.gAlerty();
-   if(/kontakt|godzin\w* (pracy|otwarcia)|telefon do urzedu|e-?doreczen/.test(n))return S.gKontakt();
-  }
   if(/gmin|soltys|solectw|dzielnic|moje miasto|moim miescie/.test(n))return S.gmina();
   return _route(t);
  };

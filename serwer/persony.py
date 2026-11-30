@@ -140,11 +140,7 @@ PERSONY['ewa']['praca'] = dict(
     historia=[['09.1993–08.2001', 'SP nr 24 w Lublinie, umowa o pracę'], ['09.2001–obecnie', 'SP w Lipowcu, umowa o pracę'], ['07.2015–08.2015', 'Biuro Turystyki Lato sp. z o.o., umowa zlecenia'],
               ['10.2026–obecnie', 'Lingwa Plus sp. z o.o., umowa zlecenia']],
     kwalifikacje=[['Magister matematyki z przygotowaniem pedagogicznym', 'UMCS, 1993'], ['Studia podyplomowe z informatyki', 'UMCS, 2005'],
-                  ['Stopień nauczyciela dyplomowanego', 'Lubelski Kurator Oświaty, 2011'], ['Egzaminator maturalny z matematyki', 'ewidencja OKE w Krakowie, od 2012']],
-    oferta=dict(firma='Akademia Matura sp. z o.o.', co='zajęcia przygotowujące do matury z matematyki', umowa='umowa zlecenia', stawka='80 zł za godzinę, ok. 20 h miesięcznie',
-                skad='umowę dodała sama użytkowniczka (mObywatel nie zna cudzych ofert)',
-                rejestry='KRS aktywna od 2015 r., bez upadłości; Biała lista VAT: czynny, rachunek na liście; brak wpisów w rejestrach dłużników',
-                wyliczenie='1600 zł brutto; bez składek emerytalnej i rentowej (etat powyżej minimalnej); zdrowotna 144 zł; zaliczka PIT 154 zł; ok. 1300 zł na rękę (uproszczone)'))
+                  ['Stopień nauczyciela dyplomowanego', 'Lubelski Kurator Oświaty, 2011'], ['Egzaminator maturalny z matematyki', 'ewidencja OKE w Krakowie, od 2012']])
 
 DOMYSLNA = 'jan'
 _ctx = threading.local()
