@@ -109,7 +109,7 @@ const GMINY={
     potem:'Gotowe. Dam Ci znać, gdy projekt przyłącza będzie do uzgodnienia.',
     spotkanieTyt:'Zebranie wiejskie o kanalizacji',spotkanieKiedy:'07.01.2027, godz. 18:00',spotkanieGdzie:'świetlica w Lipowcu Kolonii',spotkaniePrzyp:'07.01, 16:00',spotkaniePyt:'możesz wysłać teraz, odpowie projektant sieci',
     przyp:['08.01.2027, 9:00','deklaracja przyłączenia do 15.01.2027']}],
-  umowy:[['Drogbud sp. z o.o.','4,82 mln zł','3 umowy na drogi, przetargi, po 1 ofercie'],['Eko-Wywóz sp. z o.o.','2,10 mln zł','odbiór odpadów, przetarg, 2 oferty'],['Lipa Media','186 tys. zł','biuletyn „Wieści Lipowieckie”, zamówienie z wolnej ręki'],['Kancelaria radcy prawnego','96 tys. zł','obsługa urzędu, zapytanie ofertowe']],
+  umowy:[['Drogbud sp. z o.o.','4,82 mln zł','3 umowy na drogi, przetargi, po 1 ofercie'],['Eko-Wywóz sp. z o.o.','2,10 mln zł','odbiór odpadów, przetarg, 2 oferty'],['Remontbud Małopolska sp. z o.o.','1,38 mln zł','remont szkoły w Woli, przetarg, 2 oferty'],['Zieleń-Serwis sp. z o.o.','742 tys. zł','utrzymanie zieleni i skwerów, przetarg, 3 oferty'],['Inwest-Projekt Biuro Projektowe','618 tys. zł','dokumentacja kanalizacji, zapytanie ofertowe'],['Energo-Lux sp. z o.o.','540 tys. zł','oświetlenie ulic, przetarg, 1 oferta'],['Zimowe Drogi sp. j.','402 tys. zł','zimowe utrzymanie dróg, przetarg, 2 oferty'],['Gminny Zakład Komunalny sp. z o.o.','380 tys. zł','spółka gminy, zlecenie in-house'],['Lipa Media','186 tys. zł','biuletyn „Wieści Lipowieckie”, zamówienie z wolnej ręki'],['Kancelaria radcy prawnego','96 tys. zł','obsługa urzędu, zapytanie ofertowe']],
   darczyncy:{komitet:'KWW Razem dla Lipowca (wybory 2024)',suma:'48 600 zł od 21 osób',najwieksze:[['Członek zarządu Drogbud sp. z o.o.','12 000 zł'],['Właściciel Lipa Media','8 000 zł'],['Pozostałe 19 wpłat','28 600 zł']]},
   nabory:[['Inspektor ds. zamówień publicznych','Urząd Gminy','do 14.12.2026'],['Nauczyciel matematyki','SP w Lipowcu','do 21.12.2026'],['Kierowca, operator koparki','Gminny Zakład Komunalny sp. z o.o.','do 30.12.2026']],
   naborStat:'W 2026 r. 11 naborów, w 7 z nich zgłosiła się jedna osoba.',
@@ -553,11 +553,9 @@ function openGmina(){
   ${(A=>A.length?`<div class="ui list glist gakt">${hd('clock','Moja aktywność')}${A.slice(0,4).map((a,j)=>it('a'+j,a.ikona,a.h,a.kiedy+' · '+a.s)).join('')}${A.length>4?it('aWszystko','dots','Cała aktywność',A.length+' wpisów'):''}</div>`:'')(aktyw())}
   <div class="ui list glist">${hd('doc','Twoja gmina')}
    ${it('gRada','id',GM.etykRada,GM.wojt.kto+', '+GM.wojt.kad.split(' (')[0]+' · '+radniPod())}
-   ${it('gSesja','clock',SESJE[OS.id].etyk,'najbliższa '+GM.sesja.kiedy.split(',')[0]+' · wyniki '+SESJE[OS.id].lista.length+' poprzednich')}
    ${it('gLiczby','coin','Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),'na co idą pieniądze, wykonanie, dług · zapytaj o budżet')}
    ${GM.bo?it('gBO','check','Budżet obywatelski','głosowanie do '+GM.bo.do+' · '+GM.bo.dzielnica.length+' projektów w dzielnicy'):''}
    ${GM.umowy?it('gUmowy','db','Kto dostaje pieniądze gminy','umowy z Centralnego Rejestru Umów'):''}
-   ${GM.nabory?it('gNabory','bell','Praca w gminie',GM.nabory.length+' otwarte nabory'):''}
    ${it('glos','mail','Zabierz głos','projekt uchwały, pytanie do rady, kandydowanie')}
    ${srcH(GM.typ+', '+GM.mieszk+' mieszkańców')}</div></div>`;
  tick();det.classList.add('on');
@@ -730,13 +728,12 @@ function gminaInit(){
      <div class="gzb"><div class="rows">${rowsH(wiecej)}</div>${o.uwaga?`<div class="note">${o.uwaga}</div>`:''}
      ${o.rada||o.dz?`<div class="actions"><button class="btn ghost gram" data-a="${o.rada?'lista':'dz'}">${o.rada?(jeden?'Zobacz swojego radnego':'Zobacz swoich radnych'):'Zobacz radnych dzielnicy'}</button></div>`:''}
      <div class="gdok"><ul><li>${lnk(W.bip+o.bip[1],o.bip[0],'BIP')}</li></ul></div></div></details>`};
-   const interp=swoi.flatMap(r=>r.interp||[]),czeka=interp.filter(x=>!x[3]).length,ob=swoi.map(r=>r.obec[0]/r.obec[1]);
+   const ob=swoi.map(r=>r.obec[0]/r.obec[1]);
    const obH=jeden?swoi[0].obec[0]+' z '+swoi[0].obec[1]+' sesji ('+procH(swoi[0].obec)+')':'od '+Math.round(100*Math.min(...ob))+'% do '+Math.round(100*Math.max(...ob))+'% sesji';
    const nd=swoi.filter(r=>r.dyzurKiedy!=='po umówieniu').length;
    const c=await card(`<div class="ui list glist gwl">${hd('id',GM.radaTyt)}
     <div class="gsek">Kto rządzi</div>${W.organy.map(organ).join('')}
-    <div class="gsek">${jeden?'Co robi Twój radny':'Co robią Twoi radni'} w tej kadencji</div>
-    ${it('interp','doc','Interpelacje i zapytania',interp.length+' w tej kadencji'+(czeka?', '+czeka+' czeka na odpowiedź':''))}
+    <div class="gsek">${jeden?'Aktywność radnego':'Aktywność radnych'}</div>
     ${it('glosy','check','Głosy imienne i frekwencja','obecność: '+obH)}
     ${it('sesja','clock',SESJE[OS.id].etyk,'najbliższa '+GM.sesja.kiedy.split(',')[0]+', porządek obrad i wyniki głosowań')}
     ${it('zestaw','db','Cała rada: aktywność radnych',R.wszyscy.length+' radnych, do posortowania')}
@@ -748,21 +745,9 @@ function gminaInit(){
      ${W.linki.map(([t,u])=>`<li>${lnk(W.bip+u,t,(W.bip+u).replace(/^https:\/\//,''))}</li>`).join('')}
      <li>${lnk(PKW,'Pełne wyniki wyborów 2024','PKW, wybory.gov.pl')}</li></ul></details>
     ${srcH(GM.bip+', PKW (dane fikcyjne)')}</div>`);
-   const A={lista:()=>S.radniLista(1),dz:S.radniDz,interp:S.radniInterp,glosy:S.radniGlosy,sesja:S.gSesja,zestaw:()=>S.radaZestaw(),pisz:()=>S.doRadnego(0),dyzury:S.dyzury,glos:S.glos};
+   const A={lista:()=>S.radniLista(1),dz:S.radniDz,glosy:S.radniGlosy,sesja:S.gSesja,zestaw:()=>S.radaZestaw(),pisz:()=>S.doRadnego(0),dyzury:S.dyzury,glos:S.glos};
    c.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{e.preventDefault();act(()=>{addUser((b.querySelector('b')||b).textContent);A[b.dataset.a]()})});
    chips([{label:jeden?'Kim jest mój radny?':'Kim są moi radni?',go:()=>S.radniLista(1)},{label:jeden?'Napisz do radnego':'Napisz do radnych',go:()=>S.doRadnego(0)},{label:'Co się zmienia przy moim domu?',go:S.plan}]);
-  },
-  // interpelacje radnych z Twojego okręgu, najnowsze na górze, jak rejestr w BIP
-  async radniInterp(){
-   const swoi=R.wszyscy.filter(r=>r.okreg===+R.okregNr),K=BIPR[OS.id],lnk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-   const w=swoi.flatMap(r=>(r.interp||[]).map((x,i)=>[...x,r,r.interp.length-i])).sort((a,b)=>a[2]<b[2]?1:-1);
-   const pdf=(r,n,o)=>K.www+'/interpelacje/2026/'+slugB(r.kto)+'-'+n+(o?'-odpowiedz-'+o:'')+'.pdf';
-   await card(`<div class="ui gin">${hd('doc',`Interpelacje i zapytania<small>${swoi.length===1?swoi[0].kto:'radni z okręgu nr '+R.okregNr}</small>`)}
-    <div class="note"><b>I</b> – interpelacja, <b>Z</b> – zapytanie. Odpowiedź przychodzi w ciągu 14 dni.</div>
-    ${w.map(([t,s,d,o,r,n])=>`<div class="gip"><div class="gip-h"><span class="gtag">${t}</span><span>${d}</span>${swoi.length>1?`<span>· ${r.kto}</span>`:''}</div><p>w sprawie ${s}</p>
-     <div class="gip-l"><span>Treść: ${lnk(pdf(r,n),'PDF')}</span><span>Odpowiedź: ${o?Array.from({length:o},(_,j)=>lnk(pdf(r,n,j+1),'PDF')).join(' '):'<i>czeka, do 14 dni</i>'}</span></div></div>`).join('')}
-    ${srcH(K.bip+', rejestr interpelacji i zapytań (dane fikcyjne)')}</div>`);
-   chips([{label:'Cała rada: aktywność radnych',go:()=>S.radaZestaw()},{label:'Wróć do władz',go:S.gRada}]);
   },
   async dyzury(){
    const swoi=R.wszyscy.filter(r=>r.okreg===+R.okregNr);
@@ -892,10 +877,12 @@ function gminaInit(){
   // Wiadomość do radnych jak uwaga: własne słowa, podpowiedzi tylko pomocnicze, podgląd przed wysłaniem.
   async pisz(i,R,szkic){
    const U=GM.uchwaly,st=szkic||{t:'',u:i!=null?i:GM.uchwalaRadny};
+   // adresat domyślnie z okręgu mieszkańca (R), ale można wybrać dowolnego radnego rady
+   const RR=GM.rada,W=RR.wszyscy||[],swoi=W.filter(r=>r.okreg===+RR.okregNr);
    await say(szkic?'Popraw, co chcesz. Nic jeszcze nie zostało wysłane.':'Napisz własnymi słowami, co chcesz przekazać. Wiadomość od mieszkańca z konkretnym przykładem działa lepiej niż szablon. Podpowiedzi są pod polem.');
    const pod=k=>{const t=U[k].tytul;return [['Proszę głosować przeciw','Proszę o głosowanie przeciw projektowi „'+t+'” w obecnym kształcie.'],['Proszę o wyjaśnienie na sesji','Proszę o zadanie na sesji pytania o uzasadnienie projektu „'+t+'” i przekazanie mi odpowiedzi.'],['Popieram projekt','Popieram projekt „'+t+'” i proszę o głosowanie za.']]};
    const c=await card(`<div class="ui guw">${hd('mail','Wiadomość do radnego')}<div class="body">
-    <div class="gdo">Do: <b>${R.kto}</b></div>
+    ${W.length>1?`<label class="gl" for="rdD">Do</label><select id="rdD" class="gsel">${[[(swoi.length>1?'Twoi radni':'Twój radny')+' z okręgu nr '+RR.okregNr,swoi],['Pozostali radni',W.filter(r=>!swoi.includes(r))]].map(([t,l])=>l.length?`<optgroup label="${t}">${l.map(r=>`<option value="${W.indexOf(r)}"${r.kto===R.kto?' selected':''}>${r.kto} · okręg nr ${r.okreg}</option>`).join('')}</optgroup>`:'').join('')}</select>`:`<div class="gdo">Do: <b>${R.kto}</b></div>`}
     <label class="gl" for="rdS">Sprawa</label><select id="rdS" class="gsel">${U.map((x,k)=>`<option value="${k}"${k===st.u?' selected':''}>${x.tytul}</option>`).join('')}<option value="-1"${st.u===-1?' selected':''}>Inna sprawa</option></select>
     <label class="gl" for="rdT">Twoja wiadomość</label><textarea id="rdT" rows="5" placeholder="Np. mieszkam w Pana okręgu i chciałbym zwrócić uwagę na…">${esc(st.t)}</textarea><div class="gcnt"></div>
     <details class="gdok"><summary>${svg('info')}<span>Podpowiedzi (opcjonalnie)</span>${svg('chev')}</summary><div class="gpod"></div><div class="note">Podpowiedź dopisuje zdanie na końcu tekstu. Zmień je po swojemu.</div></details>
@@ -905,9 +892,10 @@ function gminaInit(){
    const dopisz=t=>{ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+t;odsw()};
    const podp=()=>{const k=+sel.value;gp.innerHTML=k<0?'<small class="ghint">Przy innej sprawie napisz, czego dotyczy i czego oczekujesz.</small>':pod(k).map(([l],j)=>`<button type="button" data-j="${j}">+ ${l}</button>`).join('');
     gp.querySelectorAll('button').forEach(b=>b.onclick=()=>{dopisz(pod(k)[+b.dataset.j][1]);b.disabled=true})};
+   const dsel=c.querySelector('#rdD');if(dsel)dsel.onchange=()=>{const r=W[+dsel.value];R.kto=r.kto;R.okreg='okręg nr '+r.okreg};
    sel.onchange=()=>{st.u=+sel.value;podp()};ta.oninput=odsw;odsw();podp();
    pending=t=>{dopisz(t);say('Dopisałem to do wiadomości.')};
-   const zamknij=()=>{pending=null;st.t=ta.value.trim();st.u=+sel.value;c.querySelector('.actions').remove();ta.readOnly=true;sel.disabled=true;c.querySelector('.gdok').remove()};
+   const zamknij=()=>{pending=null;st.t=ta.value.trim();st.u=+sel.value;c.querySelector('.actions').remove();ta.readOnly=true;sel.disabled=true;if(dsel)dsel.disabled=true;c.querySelector('.gdok').remove()};
    c.querySelector('.gno').onclick=()=>act(async()=>{zamknij();await say('Anulowałem. Nic nie zostało wysłane.');
     chips([{label:'Wróć do pisania',go:()=>S.pisz(i,R,st)},{label:'Wróć do listy radnych',go:()=>S.radniLista(1)}])});
    ok.onclick=()=>act(async()=>{zamknij();const sprawa=st.u<0?'inna sprawa':U[st.u].tytul;
@@ -924,12 +912,10 @@ function gminaInit(){
   // gLiczby (budżet) jest w budzet.js
   async gUmowy(){
    await info({icon:'db',title:'Najwięksi wykonawcy w 2026 r.',source:'Centralny Rejestr Umów jednostek sektora finansów publicznych (dane fikcyjne)',
-    rows:GM.umowy.map(([k,v,o])=>[k+'<small class="gsm">'+o+'</small>',v])});
-   await say('W dwóch z trzech przetargów drogowych wpłynęła tylko jedna oferta. Mogę pokazać obok darczyńców komitetów wyborczych z jawnych sprawozdań PKW.');
-   chips([{label:'Pokaż darczyńców komitetów',go:async()=>{
-    await info({icon:'doc',title:'Wpłaty na komitet wójta',source:'Sprawozdanie finansowe komitetu, PKW (dane fikcyjne)',rows:[['Komitet',GM.darczyncy.komitet],['Razem',GM.darczyncy.suma],...GM.darczyncy.najwieksze],
-     note:'To nie jest dowód nieprawidłowości. Pokazuję jawne dane obok siebie, ocena należy do Ciebie.'});
-   }},{label:'Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),go:S.gLiczby}]);
+    rows:GM.umowy.map(([k,v,o])=>[k+'<small class="gsm">'+o+'</small>',v]),
+    note:'Wszystkie umowy znajdziesz w <a href="https://www.gov.pl/web/finanse/rejestr-umow-jsfp" target="_blank" rel="noopener">Centralnym Rejestrze Umów</a>.'});
+   await say('W dwóch z trzech przetargów drogowych wpłynęła tylko jedna oferta.');
+   chips([{label:'Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),go:S.gLiczby}]);
   },
   async gNabory(){
    await info({icon:'bell',title:'Otwarte nabory w gminie',source:GM.bip+', spółki gminne',rows:GM.nabory.map(([s,g,t])=>[s+'<small class="gsm">'+g+'</small>',t]),flag:GM.naborStat});
@@ -959,7 +945,7 @@ function gminaInit(){
   },
   async glos(){
    await say('W gminie możesz zrobić więcej niż głosować raz na pięć lat. Co Cię interesuje?');
-   chips([{label:'Złóż projekt uchwały z sąsiadami',go:S.inicjatywa},{label:'Zapytaj radę pod pseudonimem',go:S.pytanie},{label:'Zabierz głos o raporcie o stanie gminy',go:S.debata},{label:GM.glos.kandLabel,go:S.kandyduj}]);
+   chips([{label:'Złóż projekt uchwały obywatelskiej',go:S.inicjatywa},{label:'Zabierz głos o raporcie o stanie gminy',go:S.debata},{label:GM.glos.kandLabel,go:S.kandyduj}]);
   },
   async inicjatywa(){
    const G=GM.glos,J=G.projekt;
