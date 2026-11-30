@@ -97,21 +97,33 @@ Nazwy modeli mogą się zmieniać u dostawców: jeśli domyślny model nie jest 
 
 ## Panel „Poprawki do portalu” (tylko dla autora)
 
-Tymczasowe narzędzie do pracy nad prototypem, nie część zgłoszenia. Przycisk „Poprawki” w rogu otwiera czat z Claude:
+Tymczasowe narzędzie do pracy nad prototypem, nie część zgłoszenia. Przycisk „Poprawki” w rogu otwiera panel:
 opisujesz zmianę, celownikiem wskazujesz element na ekranie (powstaje zrzut z zaznaczeniem), spinaczem dodajesz obrazek.
-Claude dopytuje i zbiera poprawki w koszyku; „Wyślij” zakłada z każdej issue na GitHubie z etykietą `z-portalu`
+**Domyślnie bez AI**: każda wiadomość od razu trafia do koszyka jako poprawka (z ekranem, elementem, adresem i fragmentem
+tekstu ekranu), więc panel nie zużywa tokenów API. Doprecyzowanie i wdrożenie robi potem Claude Code na subskrypcji
+(„sprawdź zgłoszenia”). Subskrypcją claude.ai nie da się zalogować w samym panelu: regulamin Anthropic pozwala na to
+tylko w Claude Code i aplikacjach Anthropic, a cudze aplikacje muszą używać klucza API.
+Przełącznik **„Czat z Claude”** (widoczny, gdy serwer albo Worker ma `ANTHROPIC_API_KEY`) włącza rozmowę z modelem przez płatne API:
+Claude dopytuje i sam układa poprawki w koszyku. „Wyślij” zakłada z każdej poprawki issue na GitHubie z etykietą `z-portalu`
 (zrzuty trafiają na gałąź `zgloszenia-zalaczniki`). Zakładka „Historia zgłoszeń” pokazuje wysłane issues.
 Instrukcja i narzędzia dla Claude są w `serwer/poprawki.json` (wspólne dla obu wariantów poniżej).
 
 **Na podglądzie online (GitHub Pages)** czat działa przez Workera Cloudflare (`worker/`), który trzyma klucze.
 Wdraża go workflow „Worker poprawek” przy zmianie `worker/` albo ręcznie (Actions → Worker poprawek → Run workflow).
 Sekrety repozytorium (Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
-`ANTHROPIC_API_KEY`, `GH_TOKEN_POPRAWKI` (token fine-grained tylko do tego repozytorium: Issues i Contents, read and write)
+`ANTHROPIC_API_KEY` (tylko dla czatu z Claude; bez niego panel działa bez AI), `GH_TOKEN_POPRAWKI` (token fine-grained tylko do tego repozytorium: Issues i Contents, read and write)
 i `KOD_DOSTEPU` (dowolne hasło do panelu). Worker przyjmuje tylko zapytania z `https://wojpiorkowski.github.io` (i serwera lokalnego)
 z poprawnym kodem. Przycisk pokazuje się po wejściu na podgląd z `?poprawki=1` (przeglądarka to zapamiętuje, `?poprawki=0` chowa);
 przy pierwszym otwarciu panel prosi o adres Workera i kod dostępu.
 
-**Lokalnie** w `.env`: `POPRAWKI=1`, `ANTHROPIC_API_KEY` i `GITHUB_TOKEN`; wtedy panel rozmawia z serwerem prototypu.
+**Claude Code na subskrypcji do zgłoszeń** (workflow `.github/workflows/claude.yml`, oficjalna akcja `anthropics/claude-code-action@v1`):
+każde nowe issue `z-portalu` uruchamia Claude Code, który w razie wątpliwości pyta w komentarzu, a gdy wszystko jasne, wdraża poprawkę jako PR.
+Odpowiedź w komentarzu zaczynająca się od `@claude` (w issue albo PR) wznawia pracę. Zużywa limity subskrypcji, nie API.
+Jednorazowo: zainstaluj aplikację [Claude na GitHubie](https://github.com/apps/claude) w tym repozytorium, w terminalu z Claude Code
+uruchom `claude setup-token` (loguje przez przeglądarkę i wypisuje token) i dodaj go jako sekret repozytorium `CLAUDE_CODE_OAUTH_TOKEN`.
+Bez sekretu workflow niczego nie robi.
+
+**Lokalnie** w `.env`: `POPRAWKI=1`, `GITHUB_TOKEN` i (dla czatu z Claude) `ANTHROPIC_API_KEY`; wtedy panel rozmawia z serwerem prototypu.
 
 ## Polskie modele (Bielik, PLLuM i inne)
 
