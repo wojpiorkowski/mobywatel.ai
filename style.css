@@ -784,7 +784,7 @@ html:not([lang="pl"]) .quick button{flex:1 1 0;width:auto;min-width:0;font-size:
 .gbud-b{padding:0 16px 6px}.gbud .gdok.gbud-d{margin:8px 16px 0}.gbud-d .gbud-b{padding:0 12px 8px}
 .gbud .gbar small{display:block;line-height:16px}.gbud .gbar .gl span{color:var(--ink)}
 .gbud-p{margin:8px 0 6px;font-size:12.5px;line-height:17px;color:var(--ink2)}
-.gwol{font-style:normal;font-weight:600;color:var(--red)}
+.gwol{font-style:normal;font-weight:600;color:var(--ink)}
 .gbud-sl{display:flex;align-items:flex-end;gap:8px;height:112px;padding:4px 0 2px;border-bottom:1px solid var(--hair)}
 .gbud-sl>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
 .gbud-sl i{display:block;width:100%;max-width:34px;border-radius:4px 4px 0 0;background:#16805a}.gbud-sl i.plan{background:repeating-linear-gradient(135deg,#16805a 0 4px,#7fb89e 4px 7px)}
