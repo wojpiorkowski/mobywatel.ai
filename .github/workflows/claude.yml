@@ -43,6 +43,8 @@ jobs:
         if: steps.t.outputs.jest == 'tak'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # bez tego akcja zostawia tylko gałąź i link „Create PR”
+          claude_args: '--allowedTools "Bash(gh pr create:*),Bash(gh pr view:*),Bash(python3 testy/smoke.py),Bash(node --check:*)"'
           label_trigger: z-portalu
           track_progress: true
           prompt: |
@@ -53,7 +55,8 @@ jobs:
             2. Jeśli bez odpowiedzi Wojtka naprawdę nie da się zrobić tego dobrze, zadaj jedno konkretne pytanie (z propozycją
                domyślnej odpowiedzi) i zakończ. Dopisz, że odpowiada komentarzem zaczynającym się od @claude.
             3. W przeciwnym razie wdroż najmniejszą zmianę, która to załatwia, podbij wersję zmienionego pliku w mockup/index.html,
-               uruchom `python3 testy/smoke.py` i `node --check` na zmienionych plikach JS, a potem przygotuj PR z „Closes #${{ github.event.issue.number }}”.
+               uruchom `python3 testy/smoke.py` i `node --check` na zmienionych plikach JS, a potem otwórz PR poleceniem `gh pr create --base main` z „Closes #${{ github.event.issue.number }}” w opisie
+               (sam link „Create PR” nie wystarczy, Wojtek chce gotowe PR-y).
             Nie wywołuj /api/agent, /api/stt ani /api/tts i nie dotykaj sekretów ani workflowów.
 
   odpowiedz:   # Wojtek pisze „@claude …” w issue albo PR
@@ -77,3 +80,5 @@ jobs:
         if: steps.t.outputs.jest == 'tak'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # bez tego akcja zostawia tylko gałąź i link „Create PR”
+          claude_args: '--allowedTools "Bash(gh pr create:*),Bash(gh pr view:*),Bash(python3 testy/smoke.py),Bash(node --check:*)"'
