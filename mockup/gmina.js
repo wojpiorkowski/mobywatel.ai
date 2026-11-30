@@ -111,8 +111,13 @@ const GMINY={
     przyp:['08.01.2027, 9:00','deklaracja przyłączenia do 15.01.2027']}],
   umowy:[['Drogbud sp. z o.o.','4,82 mln zł','3 umowy na drogi, przetargi, po 1 ofercie'],['Eko-Wywóz sp. z o.o.','2,10 mln zł','odbiór odpadów, przetarg, 2 oferty'],['Remontbud Małopolska sp. z o.o.','1,38 mln zł','remont szkoły w Woli, przetarg, 2 oferty'],['Zieleń-Serwis sp. z o.o.','742 tys. zł','utrzymanie zieleni i skwerów, przetarg, 3 oferty'],['Inwest-Projekt Biuro Projektowe','618 tys. zł','dokumentacja kanalizacji, zapytanie ofertowe'],['Energo-Lux sp. z o.o.','540 tys. zł','oświetlenie ulic, przetarg, 1 oferta'],['Zimowe Drogi sp. j.','402 tys. zł','zimowe utrzymanie dróg, przetarg, 2 oferty'],['Gminny Zakład Komunalny sp. z o.o.','380 tys. zł','spółka gminy, zlecenie in-house'],['Lipa Media','186 tys. zł','biuletyn „Wieści Lipowieckie”, zamówienie z wolnej ręki'],['Kancelaria radcy prawnego','96 tys. zł','obsługa urzędu, zapytanie ofertowe']],
   darczyncy:{komitet:'KWW Razem dla Lipowca (wybory 2024)',suma:'48 600 zł od 21 osób',najwieksze:[['Członek zarządu Drogbud sp. z o.o.','12 000 zł'],['Właściciel Lipa Media','8 000 zł'],['Pozostałe 19 wpłat','28 600 zł']]},
-  nabory:[['Inspektor ds. zamówień publicznych','Urząd Gminy','do 14.12.2026'],['Nauczyciel matematyki','SP w Lipowcu','do 21.12.2026'],['Kierowca, operator koparki','Gminny Zakład Komunalny sp. z o.o.','do 30.12.2026']],
-  naborStat:'W 2026 r. 11 naborów, w 7 z nich zgłosiła się jedna osoba.',
+  // ogłoszenia jak w BIP: stanowisko, gdzie, warunki, wymagania, termin, odnośnik do ogłoszenia (fikcyjny BIP)
+  nabory:[{s:'Inspektor ds. zamówień publicznych',g:'Urząd Gminy Lipowiec',do:'14.12.2026',wym:'pełny etat, umowa o pracę',pensja:'6 200–6 800 zł brutto',wymagania:'wyższe wykształcenie, 2 lata pracy przy zamówieniach publicznych',url:'/nabory/2026/14-inspektor-zamowien-publicznych'},
+   {s:'Nauczyciel matematyki',g:'Szkoła Podstawowa w Lipowcu',do:'21.12.2026',wym:'12/18 etatu od 01.02.2027, zastępstwo do końca roku szkolnego',pensja:'według Karty Nauczyciela',wymagania:'kwalifikacje do nauczania matematyki w szkole podstawowej',url:'/nabory/2026/15-nauczyciel-matematyki-sp'},
+   {s:'Kierowca, operator koparki',g:'Gminny Zakład Komunalny sp. z o.o.',do:'30.12.2026',wym:'pełny etat, umowa o pracę',pensja:'5 600 zł brutto i dodatek za dyżury zimowe',wymagania:'prawo jazdy kat. C, uprawnienia operatora koparki kl. III',url:'/nabory/2026/gzk-kierowca-operator'},
+   {s:'Księgowa albo księgowy',g:'Gminny Ośrodek Pomocy Społecznej w Lipowcu',do:'08.01.2027',wym:'pełny etat, umowa o pracę',pensja:'6 000–6 500 zł brutto',wymagania:'wykształcenie ekonomiczne, 3 lata w księgowości jednostki budżetowej',url:'/nabory/2026/16-ksiegowy-gops'},
+   {s:'Opiekunka albo opiekun w żłobku',g:'Żłobek Gminny „Słoneczko” w Lipowcu',do:'11.01.2027',wym:'pełny etat, praca zmianowa 6:30–17:00',pensja:'5 100 zł brutto',wymagania:'kwalifikacje opiekuna dziecięcego albo pedagog, aktualne szkolenie z pierwszej pomocy',url:'/nabory/2026/17-opiekun-zlobek'},
+   {s:'Referent ds. obsługi rady gminy',g:'Urząd Gminy Lipowiec',do:'15.01.2027',wym:'1/2 etatu, umowa o pracę',pensja:'3 300 zł brutto',wymagania:'wykształcenie średnie, obsługa komputera, protokołowanie posiedzeń',url:'/nabory/2026/18-referent-biuro-rady'}],
   glos:{adresat:'Przewodniczący Rady Gminy Lipowiec',kandLabel:'Kandyduj na radną albo sołtyskę',
    pytania:[['Ile ciężarówek będzie jeździć obok szkoły?','Ile ciężarówek na dobę ma jeździć ulicą Szkolną po zmianie planu i czy gmina rozważała inny dojazd?'],['Dlaczego komisje nie są nagrywane?','Dlaczego rada odrzuciła nagrywanie posiedzeń komisji i czy wróci do tej sprawy?']],
    prog:200,progOpis:'200 podpisów (gmina do 20 tys. mieszkańców)',
@@ -944,7 +949,10 @@ function gminaInit(){
    chips([{label:'Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),go:S.gLiczby}]);
   },
   async gNabory(){
-   await info({icon:'bell',title:'Otwarte nabory w gminie',source:GM.bip+', spółki gminne',rows:GM.nabory.map(([s,g,t])=>[s+'<small class="gsm">'+g+'</small>',t]),flag:GM.naborStat});
+   const bip=WLADZE[OS.id].bip,nb=x=>`<div class="gzbk"><b>${x.s}</b><small>${x.g}</small><small>${x.wym} · ${x.pensja}</small><small>Wymagania: ${x.wymagania}</small>
+    <small class="gzbn">zgłoszenia do <b>${x.do}</b> · <a href="${bip+x.url}" target="_blank" rel="noopener">ogłoszenie w BIP</a></small></div>`;
+   await info({icon:'bell',title:'Otwarte nabory w gminie',source:GM.bip+', nabory na wolne stanowiska, spółki gminne (dane fikcyjne)',body:GM.nabory.map(nb).join(''),
+    note:'Wszystkie ogłoszenia i wyniki naborów są w <a href="'+bip+'/nabory" target="_blank" rel="noopener">BIP w dziale „Nabory na wolne stanowiska”</a>. Odnośniki są fikcyjne (prototyp).'});
    chips([{label:'Powiadamiaj o nowych naborach',go:()=>rez('bell','Powiadomienia o naborach do pracy','włączone',{title:'Powiadomienia włączone',rows:[['Co','nabory w urzędzie, szkołach i spółkach gminy'],['Wyniki naborów','też dostaniesz']]})},{label:'Na razie wystarczy'}]);
   },
   async gBO(){
