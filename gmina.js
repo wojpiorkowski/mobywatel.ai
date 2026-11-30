@@ -21,26 +21,26 @@ const GMINY={
   etykRada:'Rada i wójt',radaTyt:'Wójt i rada gminy',alert:'Zmiana planu przy Tobie',f:[['Sołectwo','Lipowiec Kolonia'],['Uwagi do planu','do 18.01.2027']],uchwalaRadny:1,
   wstep:'W gminie Lipowiec najważniejsza sprawa przy Tobie to projekt zmiany planu miejscowego, 380 m od Twojego domu. Uwagi można składać do <b>18.01.2027</b>.',
   budzetPyt:['Ile gmina wydaje na promocję i biuletyn?','Kiedy będzie kanalizacja w ul. Szkolnej?','Jak rośnie dług gminy?'],
-  wojt:{kto:'Zbigniew Kordas',od:2006,kad:'5. kadencja (od 2006)',wybory:'2024: jedyny kandydat, 68% głosów „tak”',limit:'Obecna kadencja jest ostatnią (limit dwóch kadencji liczonych od 2018 r.), chyba że Sejm zniesie limit.'},
+  wojt:{kto:'Zbigniew Kordas',od:2006,kad:'5. kadencja (od 2006)',wybory:'2024: jedyny kandydat, 68% głosów „tak”'},
   rada:{nazwa:'Rada Gminy Lipowiec',n:15,wojta:13,komitet:'KWW Razem dla Lipowca',jeden:'w 9 z 15 okręgów był tylko jeden kandydat',frekw:'49%',
    radny:{kto:'Stanisław Wójcik',okreg:'okręg nr 4',komitet:'KWW Razem dla Lipowca',dyzur:'pierwszy poniedziałek miesiąca, 16:00–17:00, urząd gminy, pok. 12',
-    tel:'+48 81 000 04 12',email:'stanislaw.wojcik@rada.lipowiec.pl',komisje:['Komisja Budżetu i Finansów','Komisja Rolnictwa i Ochrony Środowiska','doraźna komisja ds. zmian w Statucie Gminy'],
+    tel:'+48 81 000 04 12',email:'stanislaw.wojcik@rada.lipowiec.example',komisje:['Komisja Budżetu i Finansów','Komisja Rolnictwa i Ochrony Środowiska','doraźna komisja ds. zmian w Statucie Gminy'],
     funkcje:{'Komisja Rolnictwa i Ochrony Środowiska':'Przewodniczący'},
     interp:[['Z','odbioru odpadów wielkogabarytowych','2026-09-22',1],['I','remontu drogi gminnej w Lipowcu Kolonii','2026-04-14',1]]},
    glosy:[['Przystąpienie do zmiany planu „Pola Południowe” (03.2025)','za'],['Podwyżka opłaty za odpady do 39 zł (12.2025)','za'],['Nagrania posiedzeń komisji (09.2026, wniosek radnej spoza klubu wójta)','przeciw']]},
-  sesja:{tytul:'Sesja Rady Gminy',przyp:'29.12.2026, 9:45',kiedy:'29.12.2026, godz. 10:00',gdzie:'sala GOK, transmisja na BIP',porzadek:['Projekt budżetu na 2027 r. (pierwsze czytanie)','Stawki podatku od nieruchomości na 2027 r.','Sprzedaż działki 214/3 w trybie bezprzetargowym']},
+  sesja:{tytul:'Sesja Rady Gminy',przyp:'29.12.2026, 9:45',kiedy:'29.12.2026, godz. 10:00',gdzie:'sala GOK, transmisja na BIP',porzadek:['Uchwała budżetowa na 2027 r.','Stawki podatku od nieruchomości na 2027 r.','Sprzedaż działki 214/3 w trybie bezprzetargowym']},
   uchwaly:[
-   {re:/budzet\w* na 2027|projekt budzetu/,tytul:'Projekt budżetu na 2027 r.',nr:'projekt uchwały budżetowej, pierwsze czytanie',
+   {re:/budzet\w* na 2027|projekt budzetu/,tytul:'Projekt budżetu na 2027 r.',nr:'projekt uchwały budżetowej',
     co:'Gmina chce wydać 57,3 mln zł przy dochodach 54,1 mln zł. Brakujące 3,2 mln zł pokryje kredyt.',
     kogo:'wszystkich mieszkańców; w Twoim sołectwie fundusz sołecki 38 tys. zł',
-    rows:[['Dochody','54,1 mln zł'],['Wydatki','57,3 mln zł'],['Deficyt','3,2 mln zł, kredyt'],['Największa inwestycja','droga Lipowiec Kolonia – Wola, 2,4 mln zł'],['Szkoła w Lipowcu','termomodernizacja, 1,1 mln zł'],['Promocja i biuletyn','420 tys. zł (w 2026 r. 410 tys. zł)']],
-    za:['droga przy Twoim sołectwie, o którą mieszkańcy prosili od 2019 r.','termomodernizacja szkoły obniży rachunki o ok. 90 tys. zł rocznie'],
-    przeciw:['dług wzrośnie do ok. 34% dochodów, podobne gminy mają 18%','wydatki na promocję rosną, a na pomoc społeczną bez zmian'],
+    rows:[['Dochody','54,1 mln zł'],['Wydatki','57,3 mln zł'],['Deficyt','3,2 mln zł, kredyt'],['Największa inwestycja','przebudowa drogi w Woli Lipowieckiej, 2,4 mln zł'],['Szkoła w Lipowcu','termomodernizacja, 1,1 mln zł'],['Promocja i biuletyn','440 tys. zł (w 2026 r. 420 tys. zł)']],
+    za:['droga w Woli Lipowieckiej, o którą mieszkańcy prosili od 2019 r.','termomodernizacja szkoły obniży rachunki o ok. 90 tys. zł rocznie'],
+    przeciw:['dług wzrośnie z ok. 35% do ok. 41% dochodów','wydatki na promocję rosną, a na pomoc społeczną bez zmian'],
     komisja:'Komisja budżetowa: opinia pozytywna, 4 za, 1 przeciw',zrodla:'Projekt uchwały budżetowej, opinia RIO, protokół komisji budżetowej'},
    {re:/podatek od nieruchomosci.*(2027|stawk|wzro|rosnie)|stawk\w* podatk/,tytul:'Stawki podatku od nieruchomości na 2027 r.',nr:'projekt uchwały, druk nr 141',
     co:'Stawki rosną średnio o 9%. Domy mieszkalne: z 1,05 do 1,15 zł za m², grunty pod domami: z 0,58 do 0,63 zł za m².',
     kogo:'właścicieli domów, mieszkań, działek i firm',
-    rows:[['Twój dom','128 m², +12,80 zł rocznie'],['Twoja działka','1 150 m², +57,50 zł rocznie'],['Razem dla Ciebie','<b>+70,30 zł rocznie</b> (z 656 zł do 726 zł)'],['Do budżetu gminy','ok. +410 tys. zł rocznie']],
+    rows:[['Twój dom','128 m², +12,80 zł rocznie'],['Twoja działka','900 m², +45,00 zł rocznie'],['Razem dla Ciebie','<b>+57,80 zł rocznie</b> (z 656 zł do 714 zł)'],['Do budżetu gminy','ok. +410 tys. zł rocznie']],
     za:['inflacja i wyższe koszty utrzymania dróg i szkół','stawki nadal niższe niż maksymalne ustawowe'],
     przeciw:['drugi wzrost z rzędu (w 2026 r. +7%)','dla firm ponad dwa razy więcej niż dla domów, co może odstraszać inwestorów'],
     komisja:'Komisja budżetowa: opinia pozytywna, 3 za, 2 przeciw',zrodla:'Projekt uchwały, uzasadnienie, obwieszczenie MF o maksymalnych stawkach, Twoja decyzja podatkowa'},
@@ -94,7 +94,7 @@ const GMINY={
     teraz:'szambo, wywóz co ok. 6 tygodni',projekt:'kanał sanitarny w ulicy, studzienka na granicy działki',uwagi:'15.01.2027',re:/kanalizac|szamb|przylacz|sciek/,
     mapa:{obiekt:'kanał sanitarny',rura:1},
     intro:'Gmina buduje kanalizację w ul. Szkolnej. Kanał dojdzie do granicy Twojej działki, a odcinek do domu wykonujesz Ty. Gmina zbiera deklaracje, żeby zaprojektować przyłącza.',
-    rows:[['Budowa','04–10.2027, ul. Szkolna i Polna'],['Gmina buduje','kanał i studzienkę na granicy działki, bezpłatnie'],['Ty budujesz','przyłącze od studzienki do domu, ok. 18 m'],['Koszt przyłącza','ok. 4–6 tys. zł, dotacja gminy do 3 000 zł'],['Szambo','do likwidacji albo na zbiornik na deszczówkę'],['Obowiązek','przyłączyć trzeba się, gdy sieć będzie gotowa'],['Deklaracja do','<b>15.01.2027</b>']],
+    rows:[['Budowa','2028, ul. Szkolna i Polna, po projekcie przyłączy'],['Gmina buduje','kanał i studzienkę na granicy działki, bezpłatnie'],['Ty budujesz','przyłącze od studzienki do domu, ok. 18 m'],['Koszt przyłącza','ok. 4–6 tys. zł, dotacja gminy do 3 000 zł'],['Szambo','do likwidacji albo na zbiornik na deszczówkę'],['Obowiązek','przyłączyć trzeba się, gdy sieć będzie gotowa'],['Kto decyduje','Wójt Gminy Lipowiec; budowę prowadzi Gminny Zakład Komunalny'],['Deklaracja do','<b>15.01.2027</b>']],
     za:['koniec wywozu szamba, ok. 1 300 zł rocznie','ścieki przestaną trafiać do gruntu i studni'],
     przeciw:['koszt przyłącza po Twojej stronie','opłata za ścieki od zużycia wody, ok. 70 zł miesięcznie dla 2 osób','rozkopana ulica przez kilka miesięcy'],
     zrodla:'Projekt sieci, uchwała o dotacjach do przyłączy, taryfa Gminnego Zakładu Komunalnego',
@@ -110,7 +110,6 @@ const GMINY={
     spotkanieTyt:'Zebranie wiejskie o kanalizacji',spotkanieKiedy:'07.01.2027, godz. 18:00',spotkanieGdzie:'świetlica w Lipowcu Kolonii',spotkaniePrzyp:'07.01, 16:00',spotkaniePyt:'możesz wysłać teraz, odpowie projektant sieci',
     przyp:['08.01.2027, 9:00','deklaracja przyłączenia do 15.01.2027']}],
   umowy:[['Drogbud sp. z o.o.','4,82 mln zł','3 umowy na drogi, przetargi, po 1 ofercie'],['Eko-Wywóz sp. z o.o.','2,10 mln zł','odbiór odpadów, przetarg, 2 oferty'],['Remontbud Małopolska sp. z o.o.','1,38 mln zł','remont szkoły w Woli, przetarg, 2 oferty'],['Zieleń-Serwis sp. z o.o.','742 tys. zł','utrzymanie zieleni i skwerów, przetarg, 3 oferty'],['Inwest-Projekt Biuro Projektowe','618 tys. zł','dokumentacja kanalizacji, zapytanie ofertowe'],['Energo-Lux sp. z o.o.','540 tys. zł','oświetlenie ulic, przetarg, 1 oferta'],['Zimowe Drogi sp. j.','402 tys. zł','zimowe utrzymanie dróg, przetarg, 2 oferty'],['Gminny Zakład Komunalny sp. z o.o.','380 tys. zł','spółka gminy, zlecenie in-house'],['Lipa Media','186 tys. zł','biuletyn „Wieści Lipowieckie”, zamówienie z wolnej ręki'],['Kancelaria radcy prawnego','96 tys. zł','obsługa urzędu, zapytanie ofertowe']],
-  darczyncy:{komitet:'KWW Razem dla Lipowca (wybory 2024)',suma:'48 600 zł od 21 osób',najwieksze:[['Członek zarządu Drogbud sp. z o.o.','12 000 zł'],['Właściciel Lipa Media','8 000 zł'],['Pozostałe 19 wpłat','28 600 zł']]},
   // ogłoszenia jak w BIP: stanowisko, gdzie, warunki, wymagania, termin, odnośnik do ogłoszenia (fikcyjny BIP)
   nabory:[{s:'Inspektor ds. zamówień publicznych',g:'Urząd Gminy Lipowiec',do:'14.12.2026',wym:'pełny etat, umowa o pracę',pensja:'6 200–6 800 zł brutto',wymagania:'wyższe wykształcenie, 2 lata pracy przy zamówieniach publicznych',url:'/nabory/2026/14-inspektor-zamowien-publicznych'},
    {s:'Nauczyciel matematyki',g:'Szkoła Podstawowa w Lipowcu',do:'21.12.2026',wym:'12/18 etatu od 01.02.2027, zastępstwo do końca roku szkolnego',pensja:'według Karty Nauczyciela',wymagania:'kwalifikacje do nauczania matematyki w szkole podstawowej',url:'/nabory/2026/15-nauczyciel-matematyki-sp'},
@@ -119,7 +118,6 @@ const GMINY={
    {s:'Opiekunka albo opiekun w żłobku',g:'Żłobek Gminny „Słoneczko” w Lipowcu',do:'11.01.2027',wym:'pełny etat, praca zmianowa 6:30–17:00',pensja:'5 100 zł brutto',wymagania:'kwalifikacje opiekuna dziecięcego albo pedagog, aktualne szkolenie z pierwszej pomocy',url:'/nabory/2026/17-opiekun-zlobek'},
    {s:'Referent ds. obsługi rady gminy',g:'Urząd Gminy Lipowiec',do:'15.01.2027',wym:'1/2 etatu, umowa o pracę',pensja:'3 300 zł brutto',wymagania:'wykształcenie średnie, obsługa komputera, protokołowanie posiedzeń',url:'/nabory/2026/18-referent-biuro-rady'}],
   glos:{adresat:'Przewodniczący Rady Gminy Lipowiec',kandLabel:'Kandyduj na radną albo sołtyskę',
-   pytania:[['Ile ciężarówek będzie jeździć obok szkoły?','Ile ciężarówek na dobę ma jeździć ulicą Szkolną po zmianie planu i czy gmina rozważała inny dojazd?'],['Dlaczego komisje nie są nagrywane?','Dlaczego rada odrzuciła nagrywanie posiedzeń komisji i czy wróci do tej sprawy?']],
    prog:200,progOpis:'200 podpisów (gmina do 20 tys. mieszkańców)',
    // trwające zbiórki podpisów pod projektami innych mieszkańców (fikcyjne)
    zbiorki:[{t:'Dopłaty do wymiany pieców węglowych',kto:'Koło Gospodyń Wiejskich w Woli Lipowieckiej',n:187,do:'31.12.2026',o:'do 5 tys. zł dla domu, z budżetu gminy, przez 3 lata'},
@@ -143,7 +141,7 @@ const GMINY={
     tresc:['Twoje pytanie','Dzień dobry, chodnik przy ul. Wielickiej 24–30 od zimy ma zapadnięte płyty i dziury, a codziennie chodzę tamtędy z dziećmi do SP nr 34. Kiedy planowana jest naprawa? Czy do czasu przebudowy ulicy da się chociaż załatać ubytki?'],
     odp:{kto:'Agnieszka Rak, radna Dzielnicy XIII, na podstawie informacji z ZDMK',kiedy:'14.10.2026',tekst:'Dziękuję za zgłoszenie. Według Zarządu Dróg Miasta Krakowa pełna wymiana chodnika jest w zakresie przebudowy ul. Wielickiej (budowa od 2029 r.). Do tego czasu ZDMK załata ubytki na odcinku 24–30: zlecenie jest w planie napraw, termin do 15.12.2026. Rada Dzielnicy wystąpiła też o oznakowanie najbardziej zniszczonego fragmentu.'},
     przebieg:[['Pytanie wysłane','02.10.2026','done'],['Przekazane do ZDMK','05.10.2026','done'],['Odpowiedź radnej','14.10.2026','done'],['Łatanie ubytków','zlecone, do 15.12.2026','now'],['Wymiana chodnika','w ramach przebudowy, od 2029']],
-    zrodla:'Twoje pytanie, odpowiedź radnej, pismo ZDMK o planie napraw',dalej:[['Dopytaj radę','pytanie'],['Przebudowa ul. Wielickiej','plan']]},
+    zrodla:'Twoje pytanie, odpowiedź radnej, pismo ZDMK o planie napraw',dalej:[['Radni mojej dzielnicy','radniDz'],['Przebudowa ul. Wielickiej','plan']]},
    {ikona:'check',h:'Głos w budżecie obywatelskim 2026',kiedy:'17.06.2025',s:'2 z 3 projektów wygrały',
     typ:'Głosowanie w budżecie obywatelskim',nr:'BO 2026, Dzielnica XIII',do:'Urząd Miasta Krakowa',status:'zakończone, projekty w realizacji',
     tabela:[['Oświetlenie przejścia przy SP nr 34','wygrał, 1 912 głosów','gotowe, 09.2026'],['Zielone podwórko przy Wielickiej','wygrał, 1 604 głosy','w budowie, odbiór 12.2026'],['Siłownia plenerowa w Płaszowie','nie wygrał, 988 głosów','zabrakło 212 głosów']],
@@ -154,7 +152,7 @@ const GMINY={
   etykRada:'Prezydent i rady',radaTyt:'Władze miasta i dzielnicy',alert:'Konsultacje do 30.12',f:[['Dzielnica','XIII Podgórze'],['Uwagi do','30.12.2026']],uchwalaRadny:0,
   wstep:'W Krakowie najważniejsza sprawa przy Tobie to konsultacje przebudowy ul. Wielickiej, tuż pod Twoim blokiem. Uwagi można składać do <b>30.12.2026</b>. Do tego samego dnia trwa głosowanie w budżecie obywatelskim.',
   budzetPyt:['Ile miasto wydaje na oświatę?','Ile kosztuje przebudowa ul. Wielickiej?','Jak rośnie dług miasta?'],
-  wojt:{kto:'Marek Zawada',od:2024,kad:'1. kadencja (od 2024)',wybory:'2024: II tura, 51,2% głosów',limit:'Prezydent przedstawia co roku raport o stanie miasta, a rada głosuje nad wotum zaufania.'},
+  wojt:{kto:'Marek Zawada',od:2024,kad:'1. kadencja (od 2024)',wybory:'2024: II tura, 51,2% głosów'},
   rada:{nazwa:'Rada Miasta Krakowa',n:43,wojta:24,komitet:'koalicja KWW Kraków Razem i KWW Nowy Kraków',jeden:'',frekw:'47%',
    // miasto powyżej 20 tys.: okręg wielomandatowy, więc mieszkaniec ma kilku równorzędnych radnych
    okregNr:'3',okregOpis:'Podgórze, Prokocim, Bieżanów',
@@ -197,7 +195,7 @@ const GMINY={
   plan:{nazwa:'Przebudowa ul. Wielickiej',odl:'pod Twoim blokiem',pow:'1,4 km',nr:'ZDMK.KS.17.2026',
    teraz:'po 2 pasy ruchu, parkowanie wzdłuż jezdni (ok. 120 miejsc)',projekt:'buspas i droga rowerowa, 70 miejsc postojowych mniej, 34 drzewa do wycinki',
    uwagi:'30.12.2026',zrodlo:'Zarząd Dróg Miasta Krakowa, platforma konsultacji (dane fikcyjne)',re:/wielick|buspas|przebudow|konsultac|drzew|miejsc\w* postojow|droga rowerow/,
-   rows:[['Odcinek','1,4 km, od ul. Kamieńskiego do ul. Nowosądeckiej'],['Teraz','po 2 pasy ruchu, parkowanie wzdłuż jezdni (ok. 120 miejsc)'],['Projekt','buspas i droga rowerowa, 70 miejsc postojowych mniej'],['Zieleń','34 drzewa do wycinki, 61 nowych'],['Kto prowadzi','Zarząd Dróg Miasta Krakowa'],['Konsultacje','02.12–30.12.2026'],['Spotkanie','16.12.2026, godz. 18:00, SP nr 34'],['Budowa','2028–2029, ok. 14 miesięcy'],['Uwagi do','<b>30.12.2026</b>']],
+   rows:[['Odcinek','1,4 km, od ul. Kamieńskiego do ul. Nowosądeckiej'],['Teraz','po 2 pasy ruchu, parkowanie wzdłuż jezdni (ok. 120 miejsc)'],['Projekt','buspas i droga rowerowa, 70 miejsc postojowych mniej'],['Zieleń','34 drzewa do wycinki, 61 nowych'],['Kto decyduje','Prezydent Miasta Krakowa; prowadzi Zarząd Dróg Miasta Krakowa'],['Konsultacje','12.11–30.12.2026'],['Spotkanie','16.12.2026, godz. 18:00, SP nr 34'],['Budowa','od 2029, ok. 14 miesięcy'],['Uwagi do','<b>30.12.2026</b>']],
    intro:'Miasto konsultuje projekt przebudowy ul. Wielickiej. Zmiana dotyczy odcinka pod Twoim blokiem: znika część miejsc postojowych, a w ich miejscu ma być buspas i droga rowerowa.',
    za:['autobusy w szczycie szybciej o 4–6 minut (prognoza ZDMK)','bezpieczna droga rowerowa do szkół przy Wielickiej','po budowie więcej drzew: 61 nowych za 34 wycięte'],
    przeciw:['70 miejsc postojowych mniej, a już dziś wieczorem brakuje miejsc','wycinka 34 dojrzałych lip; nowe drzewa urosną za kilkanaście lat','14 miesięcy utrudnień i objazdy przez osiedla'],
@@ -218,7 +216,7 @@ const GMINY={
    przyp:['28.12.2026, 9:00','uwagi do przebudowy ul. Wielickiej do 30.12.2026']},
   inne:[
    {nazwa:'Blok 14-piętrowy przy ul. Wielickiej 30',odl:'120 m od Twojego domu',nr:'AU-2.6735.9.2026',ikona:'info',krotko:'tzw. lex deweloper · uwagi do 28.12',q:'Co z blokiem przy Wielickiej 30?',
-    teraz:'pawilon handlowy i parking',projekt:'do 45 m, 186 mieszkań, garaż na 150 aut',uwagi:'28.12.2026',re:/blok|wiezowiec|deweloper|14.pietr|inwestycj\w* mieszkan|lex/,
+    teraz:'pawilon handlowy i parking',projekt:'do 45 m, 186 mieszkań, garaż na 150 aut',uwagi:'28.12.2026',re:/\bblok|wiezowiec|deweloper|14.pietr|inwestycj\w* mieszkan|lex/,
     mapa:{obiekt:'Blok 14 pięter',opis:'186 mieszkań',odl:'120 m'},
     intro:'Deweloper chce postawić 14-piętrowy blok 120 m od Ciebie, choć plan miejscowy pozwala tam na budynki do 12 m. Korzysta ze specustawy mieszkaniowej (tzw. lex deweloper), więc o zgodzie zdecyduje Rada Miasta uchwałą.',
     rows:[['Gdzie','ul. Wielicka 30, działka 1,2 ha, 120 m od Ciebie'],['Teraz','pawilon handlowy i parking'],['Plan miejscowy','usługi, budynki do 12 m'],['Projekt','do 45 m, 186 mieszkań, garaż na 150 aut'],['Tryb','specustawa mieszkaniowa, można odstąpić od planu'],['Inwestor deklaruje','park kieszonkowy 2 000 m² i przedszkole w parterze'],['Kto decyduje','Rada Miasta Krakowa, uchwała o lokalizacji'],['Uwagi do','<b>28.12.2026</b>']],
@@ -256,13 +254,11 @@ const GMINY={
     spotkanieTyt:'Zebranie z rodzicami',spotkanieKiedy:'15.12.2026, godz. 17:30',spotkanieGdzie:'aula SP nr 34, ul. Wielicka 40',spotkaniePrzyp:'15.12, 16:30',spotkaniePyt:'możesz wysłać teraz, odpowie dyrekcja i wydział edukacji',
     przyp:['30.12.2026, 9:00','opinia w sprawie SP nr 34 do 04.01.2027']}],
   bo:{edycja:'Budżet obywatelski Krakowa 2027',do:'30.12.2026',pula:'40 mln zł, w tym 2,1 mln zł na projekty w Dzielnicy XIII',ile:3,
-   zasady:'Wybierasz do 3 projektów w swojej dzielnicy. Głosować może każdy mieszkaniec Krakowa, dzieci do 16 lat z rodzicem.',
-   dzielnica:[['Plac zabaw i siłownia przy ul. Wielickiej 24','420 tys. zł','50 m od Ciebie'],['Zielone podwórko przy SP nr 34','380 tys. zł','600 m od Ciebie'],['Zajęcia sportowe dla seniorów','90 tys. zł','cała dzielnica'],['Oświetlenie alejek w parku Bednarskiego','150 tys. zł','1,2 km od Ciebie'],['Tor rowerowy (pumptrack) na Kurdwanowie','610 tys. zł','2,4 km od Ciebie']],
-   zaproszenie:'Agnieszka, Michał, Hanna',rodzina:'Agnieszka, Michał (15 lat) i Hanna (11 lat) też mogą zagłosować, dzieci z Twoją zgodą.'},
+   zasady:'Wybierasz do 3 projektów w swojej dzielnicy. Głosować może każdy mieszkaniec Krakowa.',
+   dzielnica:[['Plac zabaw i siłownia przy ul. Wielickiej 24','420 tys. zł','50 m od Ciebie'],['Ogród deszczowy przy SP nr 34','260 tys. zł','600 m od Ciebie'],['Zajęcia sportowe dla seniorów','90 tys. zł','cała dzielnica'],['Oświetlenie alejek w parku Bednarskiego','150 tys. zł','1,2 km od Ciebie'],['Tor rowerowy (pumptrack) na Kurdwanowie','610 tys. zł','2,4 km od Ciebie']]},
   zamowienia:[['Wymiana instalacji c.o. w SP nr 34','Zarząd Inwestycji Miejskich, przetarg','ok. 680 tys. zł','oferty do 23.12.2026'],['Przeglądy instalacji gazowych w 312 lokalach komunalnych','Zarząd Budynków Komunalnych, przetarg','ok. 140 tys. zł','oferty do 18.12.2026'],['Klimatyzacja w domu kultury na Podgórzu','zapytanie ofertowe','ok. 85 tys. zł','do 12.12.2026']],
   zamStat:'Dobrane do PKD 43.22.Z z CEIDG. W podobnych zamówieniach miasta w 2026 r. wpływały średnio 3 oferty.',
   glos:{adresat:'Przewodniczący Rady Miasta Krakowa',kandLabel:'Kandyduj do rady dzielnicy',
-   pytania:[['Gdzie zaparkujemy po przebudowie Wielickiej?','Gdzie zaparkują mieszkańcy ul. Wielickiej po likwidacji 70 miejsc postojowych i czy miasto przewiduje miejsca zastępcze?'],['Czy małe firmy dostaną tańszy abonament?','Czy w strefie płatnego parkowania na Podgórzu przewidziano tańszą kartę dla małych firm usługowych z dzielnicy?']],
    prog:300,progOpis:'300 podpisów (gmina powyżej 20 tys. mieszkańców)',
    zbiorki:[{t:'Park kieszonkowy zamiast parkingu przy ul. Limanowskiego',kto:'komitet: Stowarzyszenie Zielone Podgórze',n:241,do:'20.12.2026',o:'drzewa i ławki na 30 miejscach postojowych'},
     {t:'Nocna linia tramwajowa do Bieżanowa',kto:'komitet: Marta Kowal i 2 osoby',n:318,do:'09.01.2027',o:'kursy co 30 minut w piątki i soboty'},
@@ -287,7 +283,7 @@ const PLAN_INFO={
   spot:{czas:'18:00–19:30',forma:'na miejscu',online:0,
    cel:'Projektant pokaże przebieg kanału i miejsca studzienek, wyjaśni koszty przyłącza i zasady dotacji. Można przyjść z mapką swojej działki.',
    kto:['projektant sieci','pracownik Gminnego Zakładu Komunalnego','sołtys Lipowca Kolonii'],program:['przebieg sieci w ul. Szkolnej','gdzie stanie studzienka przy działkach','koszty i dotacja','pytania'],dostep:'świetlica na parterze, bez progów'}},
- 'ZDMK.KS.17.2026':{etapy:[['Koncepcja przebudowy','2025','done'],['I etap konsultacji: wnioski mieszkańców','05.2026','done'],['II etap konsultacji: uwagi do projektu','02.12–30.12.2026','now'],['Spotkanie konsultacyjne','16.12.2026, SP nr 34'],['Raport z konsultacji z odpowiedziami','02.2027'],['Projekt budowlany i decyzja ZRID','2027–2028'],['Budowa, etapami','od 2029']],
+ 'ZDMK.KS.17.2026':{etapy:[['Koncepcja przebudowy','2025','done'],['I etap konsultacji: wnioski mieszkańców','05.2026','done'],['II etap konsultacji: uwagi do projektu','12.11–30.12.2026','now'],['Spotkanie konsultacyjne','16.12.2026, SP nr 34'],['Raport z konsultacji z odpowiedziami','02.2027'],['Projekt budowlany i decyzja ZRID','2027–2028'],['Budowa, etapami','od 2029']],
   spot:{czas:'18:00–20:00',forma:'na miejscu i online (transmisja z czatem)',online:1,
    cel:'Drugie spotkanie konsultacyjne. Projektanci pokazują, co zmienili po pierwszym etapie, i zbierają opinie przy stolikach z mapami. Notatka ze spotkania trafi do raportu z konsultacji.',
    kto:['projektant drogi','Zarząd Dróg Miasta Krakowa','moderator konsultacji','radni Dzielnicy XIII'],program:['prezentacja zmian, ok. 30 min','stoliki: parkowanie, zieleń, komunikacja','pytania do projektantów'],dostep:'pętla indukcyjna, tłumacz PJM na zgłoszenie do 7 dni przed'}},
@@ -325,19 +321,19 @@ Object.entries(GMINY).forEach(([id,G])=>pelnaRada(G,id));
    Pola podane w danych wygrywają; resztę dobieramy z puli stałą funkcją imienia (fikcyjne, takie same przy każdym uruchomieniu).
    Telefony są celowo z nieprzydzielonej puli 000, żeby nie trafić w prawdziwy numer. */
 const BIPR={
- ewa:{domena:'rada.lipowiec.pl',tel:'+48 81 000 ',listy:{'KWW Razem dla Lipowca':1,'KWW Nasza Gmina':2},
+ ewa:{domena:'rada.lipowiec.example',tel:'+48 81 000 ',listy:{'KWW Razem dla Lipowca':1,'KWW Nasza Gmina':2},
   kluby:{'KWW Razem dla Lipowca':'Klub Radnych Razem dla Lipowca'},
   komisje:['Rewizyjna','Skarg, Wniosków i Petycji','Budżetu i Finansów','Rolnictwa i Ochrony Środowiska','Oświaty, Kultury i Sportu','Bezpieczeństwa i Porządku Publicznego'],
   doraz:'doraźna komisja ds. zmian w Statucie Gminy',
   gdzie:{'urząd gminy':'Urząd Gminy Lipowiec, ul. Lubelska 12'},komisja:'Gminna Komisja Wyborcza w Lipowcu',bip:'BIP Gminy Lipowiec',sesje:26,
-  urz:'Wójta Gminy Lipowiec',www:'https://bip.lipowiec.pl',
+  urz:'Wójta Gminy Lipowiec',www:'https://bip.lipowiec.example',
   interp:['dowozu dzieci do szkoły w Lipowcu','remontu drogi gminnej w Lipowcu Kolonii','oświetlenia ul. Szkolnej','kosztów wydawania biuletynu gminy','odbioru odpadów wielkogabarytowych','ruchu ciężarówek obok szkoły','godzin otwarcia punktu selektywnej zbiórki odpadów','przystanku autobusowego przy ul. Lubelskiej']},
- jan:{domena:'rada.krakow.pl',domenaDz:'rd13.krakow.pl',tel:'+48 12 000 ',listy:{'KWW Kraków Razem':3,'KWW Nowy Kraków':5,'KWW Wspólny Kraków':7,'KWW Kraków dla Ludzi':9},
+ jan:{domena:'rada.krakow.example',domenaDz:'rd13.krakow.example',tel:'+48 12 000 ',listy:{'KWW Kraków Razem':3,'KWW Nowy Kraków':5,'KWW Wspólny Kraków':7,'KWW Kraków dla Ludzi':9},
   kluby:{'KWW Kraków Razem':'Klub Radnych Kraków Razem','KWW Nowy Kraków':'Klub Radnych Nowy Kraków','KWW Wspólny Kraków':'Klub Radnych Wspólny Kraków','KWW Kraków dla Ludzi':'Klub Radnych Kraków dla Ludzi'},
   komisje:['Budżetowa','Infrastruktury','Planowania Przestrzennego i Ochrony Środowiska','Edukacji','Kultury i Ochrony Zabytków','Rewizyjna','Skarg, Wniosków i Petycji','Mieszkalnictwa','Bezpieczeństwa Publicznego','Sportu i Turystyki','Zdrowia i Polityki Społecznej','Dialogu Obywatelskiego','Komunikacji'],
   doraz:'doraźna komisja ds. zmian w Statucie Miasta Krakowa',
   gdzie:{'magistrat':'Urząd Miasta Krakowa, pl. Wszystkich Świętych 3–4'},komisja:'Miejska Komisja Wyborcza w Krakowie',bip:'BIP Miasta Krakowa',sesje:52,
-  urz:'Prezydenta Miasta Krakowa',www:'https://www.bip.krakow.pl',
+  urz:'Prezydenta Miasta Krakowa',www:'https://bip.krakow.example',
   interp:['remontu chodnika przy ul. Wielickiej','częstotliwości kursowania tramwajów na Prokocim','brakujących miejsc w żłobkach na Bieżanowie','hałasu od torów kolejowych w Płaszowie','parkingu przy Szpitalu Uniwersyteckim w Prokocimiu','wycinki drzew przy ul. Bieżanowskiej','placu zabaw na os. Na Kozłówce','bezpieczeństwa przejścia dla pieszych przy SP nr 34','nocnych kursów autobusów do Bieżanowa']}};
 // adres na fikcyjnej stronie BIP: „Komisja Rewizyjna” → komisja-rewizyjna
 const slugB=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -368,16 +364,16 @@ function uzupelnijRadnego(r,K,dz){
 }
 Object.entries(GMINY).forEach(([id,G])=>{const K=BIPR[id];if(!K)return;G.rada.wszyscy.forEach(r=>uzupelnijRadnego(r,K));(G.rada.dzielnica?.osoby||[]).forEach(r=>uzupelnijRadnego(r,K,1))});
 /* Władze jak w BIP („Władze i miasto”): najpierw kto odpowiada, szczegóły (kadencja, wybory, zastępcy) po rozwinięciu,
-   reszta tylko odnośnikiem do BIP. Kraków linkuje do prawdziwych działów BIP (spisy treści, bez osób), Lipowiec do fikcyjnego.
+   reszta tylko odnośnikiem do BIP. Odnośniki prowadzą do fikcyjnych stron w domenie .example (zarezerwowanej), nie do prawdziwych urzędów.
    Osoby poza radnymi z danych są fikcyjne. */
 const WLADZE={
- ewa:{bip:'https://bip.lipowiec.pl',
+ ewa:{bip:'https://bip.lipowiec.example',
   organy:[
    {rola:'Wójt',kto:'Zbigniew Kordas',
     wiecej:[['Kadencja','5. kadencja (od 2006), obecna do 2029'],['Wybory 2024','jedyny kandydat, 68% głosów „tak”'],['Zastępca wójta','Ryszard Pawlak: inwestycje i drogi gminne'],['Sekretarz i skarbnik','Iwona Kubik, Teresa Wrzos'],
-     ['Raport o stanie gminy','wotum zaufania za 2025: 11 za, 4 przeciw'],['Absolutorium za 2025','udzielone: 12 za, 3 przeciw']],
+     ['Raport o stanie gminy','wotum zaufania za 2025: 11 za, 4 przeciw'],['Absolutorium za 2025','udzielone: 11 za, 3 przeciw, 1 wstrzymał się']],
     krotko:'4 decyzje w ostatnim miesiącu, wotum zaufania za 2025',
-    decyzje:[['12.11.2026','Projekt budżetu gminy na 2027 r.','zarządzenie nr 112/2026, przekazany radzie i RIO'],['05.11.2026','Przetarg na przebudowę ul. Szkolnej z kanalizacją','zarządzenie nr 109/2026, oferty do 15.12.2026'],
+    decyzje:[['12.11.2026','Projekt budżetu gminy na 2027 r.','zarządzenie nr 112/2026, przekazany radzie i RIO'],['05.11.2026','Zbieranie deklaracji przyłączenia do kanalizacji w ul. Szkolnej','zarządzenie nr 109/2026, deklaracje do 15.01.2027'],
      ['29.10.2026','Konsultacje zmiany planu „Pola Południowe”','zarządzenie nr 104/2026, uwagi do 18.01.2027'],['22.10.2026','Odmowa dopłaty do remontu świetlicy w Woli','wniosek sołectwa, brak pieniędzy w budżecie 2026']],
     bipDec:['Zarządzenia wójta','/wojt/zarzadzenia'],
     uwaga:'Obecna kadencja jest ostatnią (limit dwóch kadencji liczonych od 2018 r.).',bip:['Wójt, zastępca, sekretarz, skarbnik','/wojt']},
@@ -386,7 +382,7 @@ const WLADZE={
    {rola:'Sołectwo Lipowiec Kolonia',kto:'sołtys Halina Mazur',
     wiecej:[['Fundusz sołecki 2027','38 tys. zł'],['Rada sołecka','5 osób, wybrana na zebraniu wiejskim w 2024 r.'],['Zebranie wiejskie','marzec 2027, głos ma każdy pełnoletni mieszkaniec']],bip:['Sołectwa i fundusz sołecki','/solectwa']}],
   linki:[['Lista radnych i dyżury','/rada/radni'],['Interpelacje i zapytania','/rada/interpelacje'],['Głosowania radnych','/rada/glosowania'],['Uchwały','/rada/uchwaly'],['Komisje rady','/rada/komisje'],['Oświadczenia majątkowe','/oswiadczenia-majatkowe']]},
- jan:{bip:'https://www.bip.krakow.pl',
+ jan:{bip:'https://bip.krakow.example',fikcja:'Miasto jest prawdziwe, ale prezydent, radni, ich decyzje i głosowania w tym prototypie są fikcyjne.',
   organy:[
    {rola:'Prezydent Miasta Krakowa',kto:'Marek Zawada',
     wiecej:[['Kadencja','1. kadencja, 2024–2029'],['Wybory 2024','II tura, 51,2% głosów, frekwencja 41%'],['Zastępcy','Beata Szostak: rozwój i inwestycje<br>Michał Leśniak: komunikacja i drogi<br>Karolina Jurek: edukacja i sprawy społeczne'],
@@ -424,7 +420,7 @@ const SESJE={
  jan:{tyt:'Sesje Rady Miasta Krakowa',etyk:'Sesje rady miejskiej',nr:'LXVI',bip:['zwolanie','porzadek','podsumowanie','stenogram','protokol','wyniki','video'],
   dodatkowe:[['Uchwała budżetowa Miasta Krakowa na 2027 r.','b'],['Wieloletnia prognoza finansowa na lata 2027–2040','']],
   lista:[
-   {nr:'LXV',rodzaj:'uroczysta',kiedy:'10.11.2026',godz:'18:30',bip:['zwolanie','stenogram','video'],
+   {nr:'LXV',rodzaj:'uroczysta',kiedy:'@10.11.2026',godz:'18:30',bip:['zwolanie','stenogram','video'],
     pkt:[['Uroczysta sesja z okazji Święta Niepodległości','bez głosowań']]},
    {nr:'LXIV',kiedy:'04.11.2026',godz:'9:00',bip:['zwolanie','porzadek','podsumowanie','wyniki','video'],
     pkt:[['Projekt budżetu Miasta Krakowa na 2027 r., pierwsze czytanie','bez głosowania, projekt trafił do komisji'],
@@ -485,7 +481,7 @@ function mapaWielicka(){const P=GM.plan;return `<svg class="gmap" viewBox="0 0 3
 </svg>`}
 function mapaProsta(Z){const M=Z.mapa,dom=`<g transform="translate(112 12)"><path d="M12 0a12 12 0 0 1 12 12c0 9-12 20-12 20S0 21 0 12A12 12 0 0 1 12 0z" fill="#16805a"/><path d="M6.5 16v-5l5.5-4.2 5.5 4.2v5h-3.6v-3.4h-3.8V16z" fill="#fff"/></g><text x="140" y="26" class="mt">Twój dom</text>`;
  const tlo=`<rect width="320" height="172" rx="12" fill="#eef3ec"/><path d="M0 58h320" stroke="#fff" stroke-width="9"/><path d="M150 58v114" stroke="#fff" stroke-width="7"/><g fill="#d5dccf"><rect x="40" y="18" width="16" height="12" rx="2"/><rect x="66" y="22" width="14" height="10" rx="2"/><rect x="100" y="76" width="18" height="13" rx="2"/><rect x="40" y="80" width="15" height="11" rx="2"/><rect x="226" y="20" width="18" height="12" rx="2"/><rect x="276" y="18" width="16" height="12" rx="2"/></g>`;
- const obiekt=M.rura?`<path d="M0 58h320" stroke="#2f6fb3" stroke-width="3.5" stroke-dasharray="9 5"/><circle cx="124" cy="58" r="6" fill="#fff" stroke="#2f6fb3" stroke-width="2.5"/><path d="M124 64v-20" stroke="#2f6fb3" stroke-width="2" stroke-dasharray="3 3"/><text x="160" y="76" class="mr" style="fill:#2f6fb3">${M.obiekt} (2027)</text><text x="96" y="112" class="ml">studzienka na granicy działki</text><path d="M124 100V66" stroke="#6b7280" stroke-width="1" stroke-dasharray="2 3"/>`
+ const obiekt=M.rura?`<path d="M0 58h320" stroke="#2f6fb3" stroke-width="3.5" stroke-dasharray="9 5"/><circle cx="124" cy="58" r="6" fill="#fff" stroke="#2f6fb3" stroke-width="2.5"/><path d="M124 64v-20" stroke="#2f6fb3" stroke-width="2" stroke-dasharray="3 3"/><text x="160" y="76" class="mr" style="fill:#2f6fb3">${M.obiekt} (od 2028)</text><text x="96" y="112" class="ml">studzienka na granicy działki</text><path d="M124 100V66" stroke="#6b7280" stroke-width="1" stroke-dasharray="2 3"/>`
   :`<rect x="214" y="84" width="100" height="50" rx="3" fill="${M.szkola?'#4a6fa5':'url(#kres2)'}" stroke="${M.szkola?'#4a6fa5':'#dc143c'}" stroke-width="1.4"/><text x="222" y="104" class="mt" style="${M.szkola?'fill:#fff':''}">${M.obiekt}</text><text x="222" y="120" class="ml" style="${M.szkola?'fill:#e5ecf6':''}">${M.opis}</text>
    <path d="M126 36 214 92" stroke="#6b7280" stroke-width="1" stroke-dasharray="2 3"/><text x="160" y="56" class="ml" transform="rotate(32 160 56)">${M.odl}</text>
    ${M.szkola?'<rect x="60" y="100" width="40" height="22" rx="3" fill="#4a6fa5"/><text x="80" y="115" class="ms">SP 34</text><text x="40" y="140" class="ml">klasy 1–3 zostają</text>':''}
@@ -509,7 +505,7 @@ const osobyH=a=>'<ul class="gos">'+a.map(r=>`<li><b>${r.kto}</b><small>${[r.komi
 async function radnyKarta(r,{rada,okreg,glosy=[],note=''}){
  // glosy: [tytuł, głos radnego, wynik całej rady]
  const k=r.p==='k',sek=t=>`<div class="gsek">${t}</div>`,it=(a,ic,t,sm)=>`<button class="it" data-a="${a}"><span class="gi">${svg(ic)}</span><span class="x"><b>${t}</b><small>${sm}</small></span>${svg('chev')}</button>`;
- const kontakt=[...(r.tel?[['tel.',`<a href="tel:${r.tel.replace(/ /g,'')}">${r.tel}</a>`]]:[]),['e-mail',`<a href="mailto:${r.email}">${r.email}</a>`]];
+ const kontakt=[...(r.tel?[['tel.',`<a href="tel:${r.tel.replace(/ /g,'')}">${r.tel}</a>`]]:[]),['e-mail',r.email]];
  const fakty=[...(r.lista?[[k?'Wybrana z listy':'Wybrany z listy','nr '+r.lista+', '+r.komitet]]:[]),['Okręg wyborczy',okreg],...(r.klub?[['Klub',r.klub]]:[])];
  const K=BIPR[OS.id]||{},www=K.www||'',lnk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
  const ostI=r.interp&&r.interp.length?r.interp[0][2]:'',fu=r.funkcje||{};
@@ -550,6 +546,15 @@ const etapyH=(Z,otw)=>Z.etapy?`<details class="gdok getap"${otw?' open':''}><sum
 const AKT={},aktyw=()=>[...(AKT[OS.id]||[]),...(GM.aktywnosc||[])];
 const dodajAkt=a=>{(AKT[OS.id]=AKT[OS.id]||[]).unshift({kiedy:today(),...a})};
 const rez=(ikona,h,s,o,x={})=>{dodajAkt({ikona,h,s,o,...x});return result(o)};
+/* Pokaz: odpowiedź radnego (fikcyjna) pojawia się w Mojej aktywności po chwili, a nie po kilku dniach.
+   Treść ogólna, bez obietnic w imieniu urzędu: radny potwierdza i mówi, co zrobi. */
+function odpowiedzRadnego(a,R,sprawa){
+ setTimeout(()=>{if(!a)return;const k=R.p?R.p==='k':/a$/.test(R.kto.split(' ')[0]);
+  a.status='odpowiedź udzielona';a.s='odpowiedź '+today();
+  a.odp={kto:R.kto+', '+(k?'radna':'radny'),kiedy:today(),tekst:'Dziękuję za wiadomość w sprawie: '+esc(sprawa).toLowerCase()+'. '+(k?'Zapoznałam':'Zapoznałem')+' się z nią i poruszę ją na najbliższym posiedzeniu komisji. Jeśli to możliwe, proszę przyjść na mój dyżur, porozmawiamy o szczegółach.'};
+  a.przebieg=a.przebieg.map(e=>e[0]==='Odpowiedź'?['Odpowiedź radnego',today(),'done']:e);
+ },8000);
+}
 // uwagi złożone w tej sesji (prototyp: tylko w pamięci przeglądarki), klucz: osoba i numer sprawy
 const ZLOZ={},kluczU=Z=>OS.id+':'+Z.nr;
 const rozm=b=>b>=1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1e3))+' kB';
@@ -575,7 +580,7 @@ function openGmina(){
    ${it('gLiczby','coin','Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),'na co idą pieniądze, wykonanie, dług · zapytaj o budżet')}
    ${GM.bo?it('gBO','check','Budżet obywatelski','głosowanie do '+GM.bo.do+' · '+GM.bo.dzielnica.length+' projektów w dzielnicy'):''}
    ${GM.umowy?it('gUmowy','db','Kto dostaje pieniądze gminy','umowy z Centralnego Rejestru Umów'):''}
-   ${it('glos','mail','Zabierz głos','projekt uchwały, pytanie do rady, kandydowanie')}
+   ${it('glos','mail','Zabierz głos','projekt uchwały, debata o raporcie, kandydowanie')}
    ${srcH(GM.typ+', '+GM.mieszk+' mieszkańców')}</div></div>`;
  tick();det.classList.add('on');
  $('#dclose').onclick=()=>det.classList.remove('on');
@@ -585,7 +590,6 @@ function openGmina(){
  det.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{det.classList.remove('on');setTimeout(()=>startTopic(Q[b.dataset.k],()=>idz(b.dataset.k)),180)});
 }
 
-const ETYKIETA='Tak mogłoby działać. Dziś prawo wymaga podpisów na papierze, więc ten krok pokazuje proponowaną zmianę.';
 const kroki=a=>'<ol class="gsteps">'+a.map(([t,d,st])=>`<li class="${st||''}"><b>${t}</b><small>${d}</small></li>`).join('')+'</ol>';
 const lista=a=>'<ul class="gul">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 /* Dokumenty źródłowe sprawy: zwinięta lista fikcyjnych odnośników do BIP, budowana z pola `zrodla`.
@@ -601,6 +605,10 @@ function dokumentyH(Z){
 // odnośniki fikcyjne: zamiast przejścia pod nieistniejący adres krótko podświetlamy uwagę pod listą
 document.addEventListener('click',e=>{const a=e.target.closest('a.gdl[data-fikcja]');if(!a)return;e.preventDefault();
  const n=a.closest('.gdok').querySelector('.note');n.classList.remove('miga');void n.offsetWidth;n.classList.add('miga')});
+// pozostałe odnośniki do fikcyjnych stron BIP (domena .example): krótki komunikat zamiast pustej karty przeglądarki
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*=".example"]');if(!a||a.matches('a.gdl[data-fikcja]'))return;e.preventDefault();
+ let t=document.getElementById('fikToast');if(!t){t=document.createElement('div');t.id='fikToast';t.setAttribute('role','status');document.body.appendChild(t)}
+ t.textContent='Odnośnik fikcyjny (prototyp). W prawdziwej aplikacji otworzyłby stronę BIP.';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)});
 
 
 function gminaInit(){
@@ -616,7 +624,7 @@ function gminaInit(){
    const P=ZM[i];
    await say(P.intro);
    await info({icon:'info',title:P.nazwa,source:GM.bip+', sprawa '+P.nr+' (dane fikcyjne)',body:mapaZ(P),
-    rows:P.rows||[['Obszar',P.pow],['Teraz',P.teraz],['Projekt',P.projekt],['Dojazd',P.dojazd],['Skąd zmiana',P.wniosek],['Wyłożenie projektu',P.wylozenie],['Spotkanie z projektantem',P.spotkanie],['Uwagi do','<b>'+P.uwagi+'</b>']]});
+    rows:P.rows||[['Obszar',P.pow],['Teraz',P.teraz],['Projekt',P.projekt],['Dojazd',P.dojazd],['Skąd zmiana',P.wniosek],['Wyłożenie projektu',P.wylozenie],['Spotkanie z projektantem',P.spotkanie],['Kto decyduje','Rada Gminy po rozpatrzeniu uwag przez wójta'],['Uwagi do','<b>'+P.uwagi+'</b>']]});
    if(P.etapy)await info({icon:'clock',title:'Etapy sprawy',source:GM.bip+', sprawa '+P.nr,body:kroki(P.etapy),note:P.spot?'Spotkanie: '+P.spotkanieKiedy+'. Możesz się zapisać i wcześniej zadać pytanie.':''});
    await info({icon:'doc',title:'Argumenty za i przeciw',
     body:`<div class="gzp"><div><h4>Za</h4>${lista(P.za)}</div><div><h4>Przeciw</h4>${lista(P.przeciw)}</div></div>`,
@@ -729,7 +737,7 @@ function gminaInit(){
    const zamknij=()=>{pending=null;st.pyt=ta.value.trim();c.querySelector('.actions').remove();ta.readOnly=true;c.querySelector('.ghint').remove();c.querySelectorAll('.gopt button').forEach(b=>b.disabled=true)};
    c.querySelector('.gno').onclick=()=>act(async()=>{zamknij();await say('Nie zapisałem Cię. Nic nie zostało wysłane.');
     chips([{label:'Wróć do zapisu',go:()=>S.spotkanie(i,st)},{label:'Wróć do sprawy',go:()=>S.plan(i)}])});
-   c.querySelector('.btn.primary').onclick=()=>act(async()=>{zamknij();await faceid();c.classList.add('done');
+   c.querySelector('.btn.primary').onclick=()=>act(async()=>{zamknij();c.classList.add('done');
     const forma=O.online?st.forma:(O.forma||'na miejscu');
     await rez('clock','Zapis na spotkanie: '+P.nazwa,P.spotkanieKiedy+' · '+forma+(st.pyt?' · z pytaniem':''),{title:'Zapisano na spotkanie',source:GM.urzad,
      rows:[['Kiedy',P.spotkanieKiedy],['Gdzie',forma==='online'?'link przyjdzie w dniu spotkania':P.spotkanieGdzie],['Kalendarz','dodane do kalendarza'],['Przypomnienie',P.spotkaniePrzyp],...(st.pyt?[['Twoje pytanie','„'+esc(st.pyt)+'”, wysłane bez nazwiska']]:[])]},
@@ -752,15 +760,15 @@ function gminaInit(){
    const obH=jeden?swoi[0].obec[0]+' z '+swoi[0].obec[1]+' sesji ('+procH(swoi[0].obec)+')':'od '+Math.round(100*Math.min(...ob))+'% do '+Math.round(100*Math.max(...ob))+'% sesji';
    const nd=swoi.filter(r=>r.dyzurKiedy!=='po umówieniu').length;
    const c=await card(`<div class="ui list glist gwl">${hd('id',GM.radaTyt)}
-    <div class="gsek">Kto rządzi</div>${W.organy.map(organ).join('')}
+    <div class="gsek">Kto rządzi</div>${W.fikcja?`<div class="note gfik">${W.fikcja}</div>`:''}${W.organy.map(organ).join('')}
     <div class="gsek">${jeden?'Aktywność radnego':'Aktywność radnych'}</div>
     ${it('glosy','check','Głosy imienne i frekwencja','obecność: '+obH)}
     ${it('sesja','clock',SESJE[OS.id].etyk,'najbliższa '+GM.sesja.kiedy.split(',')[0]+', porządek obrad i wyniki głosowań')}
     ${it('zestaw','db','Cała rada: aktywność radnych',R.wszyscy.length+' radnych, do posortowania')}
     <div class="gsek">Kontakt i współdecydowanie</div>
-    ${it('pisz','mail',jeden?'Napisz do radnego':'Napisz do radnych','odpowiedź do 14 dni, przyjdzie do skrzynki')}
+    ${it('pisz','mail',jeden?'Napisz do radnego':'Napisz do radnych','odpowiedź przyjdzie do skrzynki')}
     ${it('dyzury','clock','Dyżury',jeden?swoi[0].dyzurKiedy:nd+' z '+swoi.length+' radnych ma stały dyżur, reszta po umówieniu')}
-    ${it('glos','mail','Zabierz głos','projekt uchwały, pytanie do rady, debata o raporcie')}
+    ${it('glos','mail','Zabierz głos','projekt uchwały, debata o raporcie, kandydowanie')}
     <details class="gdok gbip"><summary>${svg('db')}<span>Więcej w ${GM.bip}</span>${svg('chev')}</summary><ul>
      ${W.linki.map(([t,u])=>`<li>${lnk(W.bip+u,t,(W.bip+u).replace(/^https:\/\//,''))}</li>`).join('')}
      <li>${lnk(PKW,'Pełne wyniki wyborów 2024','PKW, wybory.gov.pl')}</li></ul></details>
@@ -798,7 +806,7 @@ function gminaInit(){
    const c=await card(`<div class="ui list glist">${hd('id',R.nazwa+': '+W.length+' radnych')}
     <div class="gsek">${jeden?'Twój radny':'Twoi radni'} z okręgu nr ${moj}</div>${swoi.map(r=>os(r,1)).join('')}
     <details class="gdok grad"><summary>${svg('id')}<span>Pozostali radni · ${inni.length}</span>${svg('chev')}</summary>${inni.map(r=>os(r)).join('')}</details>
-    <div class="note">${jeden?'W gminie do 20 tys. mieszkańców każdy okręg wybiera jednego radnego.':'W mieście powyżej 20 tys. mieszkańców okręg wybiera kilku radnych z różnych komitetów.'} Twój okręg wynika z adresu zameldowania. Dotknij osoby, żeby zobaczyć dyżur i głosowania.</div>${srcH('PKW, wyniki wyborów 2024 (dane fikcyjne)')}</div>`);
+    <div class="note">${jeden?'W gminie do 20 tys. mieszkańców każdy okręg wybiera jednego radnego.':'W mieście powyżej 20 tys. mieszkańców okręg wybiera kilku radnych z różnych komitetów.'} Twój okręg wynika z wpisu w rejestrze wyborców (zwykle adres stałego zamieszkania). Dotknij osoby, żeby zobaczyć dyżur i głosowania.</div>${srcH('PKW, wyniki wyborów 2024 (dane fikcyjne)')}</div>`);
    c.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>act(()=>{addUser(W[+b.dataset.r].kto);S.radny(+b.dataset.r)}));
    if(zChipami)chips([{label:jeden?'Jak głosował mój radny?':'Jak głosowali radni z mojego okręgu?',go:S.radniGlosy},...(R.dzielnica?[{label:'Radni mojej dzielnicy',go:S.radniDz}]:[]),{label:jeden?'Napisz do radnego':'Napisz do radnych',go:()=>S.doRadnego(0)},{label:'Co się zmienia przy moim domu?',go:S.plan}]);
   },
@@ -935,9 +943,10 @@ function gminaInit(){
      body:`<div class="gpismo"><small>${today()} · do: ${R.kto}</small><b>${esc(sprawa)}</b><p>${esc(st.t).replace(/\n/g,'<br>')}</p>${zal?`<small>Załącznik: ${esc(zal.n)}</small>`:''}<small>${OS.imie} ${OS.nazwisko}, ${rodz('mieszkanka','mieszkaniec')} ${R.okreg.replace('okręg','okręgu')}</small></div>`,
      rows:[['Sprawa',esc(sprawa)],['Załącznik',zal?esc(zal.n)+' ('+zal.r+')':'brak'],['Odpowiedź','do Twojej skrzynki']],label:'Wyślij',
      onCancel:async()=>{await say('Nic nie zostało wysłane.');chips([{label:'Popraw wiadomość',go:()=>S.pisz(i,R,st)},{label:'Napisz od nowa',go:()=>S.pisz(i,R)},{label:'Wróć do listy radnych',go:()=>S.radniLista(1)}])},
-     then:async()=>{await rez('mail','Wiadomość: '+esc(sprawa),'do: '+R.kto,{title:'Wiadomość wysłana',rows:[['Do',R.kto],['Sprawa',esc(sprawa)],['Przypomnienie','jeśli nie odpowie w 14 dni']]},
-      {typ:'Wiadomość do radnego',status:'wysłana, czeka na odpowiedź',do:R.kto,tresc:['Twoja wiadomość: '+esc(sprawa),esc(st.t)],przebieg:[['Wysłana',now()+', '+today(),'done'],['Doręczona do skrzynki rady','ten sam dzień','done'],['Odpowiedź','do 14 dni, przyjdzie do skrzynki','now'],...(st.u<0?[]:[['Sesja rady',GM.sesja.kiedy]])],dalej:[['Lista radnych',()=>S.radniLista(1)]]});
-      await say(st.u<0?'Odpowiedź przyjdzie do Twojej skrzynki.':'Po sesji pokażę Ci, jak głosował radny w tej sprawie.')}});
+     then:async()=>{await rez('mail','Wiadomość: '+esc(sprawa),'do: '+R.kto,{title:'Wiadomość wysłana',rows:[['Do',R.kto],['Sprawa',esc(sprawa)],['Przypomnienie','po 14 dniach, jeśli nie będzie odpowiedzi']]},
+      {typ:'Wiadomość do radnego',status:'wysłana, czeka na odpowiedź',do:R.kto,tresc:['Twoja wiadomość: '+esc(sprawa),esc(st.t)],przebieg:[['Wysłana',now()+', '+today(),'done'],['Doręczona do skrzynki rady','ten sam dzień','done'],['Odpowiedź','radny nie ma ustawowego terminu; przypomnę Ci po 14 dniach','now'],...(st.u<0?[]:[['Sesja rady',GM.sesja.kiedy]])],dalej:[['Lista radnych',()=>S.radniLista(1)]]});
+      odpowiedzRadnego(AKT[OS.id][0],R,sprawa);
+      await say(st.u<0?'Odpowiedź przyjdzie do Twojej skrzynki i do Mojej aktywności.':'Po sesji pokażę Ci, jak głosował radny w tej sprawie.')}});
    });
   },
   // gLiczby (budżet) jest w budzet.js
@@ -945,7 +954,7 @@ function gminaInit(){
    await info({icon:'db',title:'Najwięksi wykonawcy w 2026 r.',source:'Centralny Rejestr Umów jednostek sektora finansów publicznych (dane fikcyjne)',
     rows:GM.umowy.map(([k,v,o])=>[k+'<small class="gsm">'+o+'</small>',v]),
     note:'Wszystkie umowy znajdziesz w <a href="https://www.gov.pl/web/finanse/rejestr-umow-jsfp" target="_blank" rel="noopener">Centralnym Rejestrze Umów</a>.'});
-   await say('W dwóch z trzech przetargów drogowych wpłynęła tylko jedna oferta.');
+   await say('We wszystkich trzech przetargach drogowych wpłynęła tylko jedna oferta.');
    chips([{label:'Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),go:S.gLiczby}]);
   },
   async gNabory(){
@@ -964,10 +973,8 @@ function gminaInit(){
     if(sel.length>B.ile){await say('Możesz wybrać najwyżej '+B.ile+' projekty. Zaznacz jeszcze raz.');return wybierz()}
     await confirmCard({icon:'check',title:'Głos w budżecie obywatelskim',source:'Tożsamość z mDowodu, '+B.edycja,rows:[['Projekty',sel.join(', ')],['Dzielnica',GM.solectwo],['Zmiana głosu','możliwa do '+B.do]],label:'Oddaj głos',
      then:async()=>{
-      await rez('check','Głos w budżecie obywatelskim','projektów: '+sel.length+' · wyniki w styczniu 2027',{title:'Głos oddany',source:B.edycja,rows:[['Projektów',String(sel.length)],['Wyniki','w styczniu 2027, dostaniesz powiadomienie']]},
-       {typ:'Głosowanie w budżecie obywatelskim',status:'głos oddany',do:B.edycja,tabela:sel.map(n=>[n,'głosowanie trwa','—']),przebieg:[['Głos oddany',now()+', '+today(),'done'],['Zmiana głosu możliwa','do '+B.do,'now'],['Koniec głosowania',B.do],['Wyniki','styczeń 2027']],dalej:[['Zmień głos','gBO']]});
-      await say(B.rodzina+' Wysłać im zaproszenie?');
-      chips([{label:'Wyślij zaproszenie rodzinie',go:()=>rez('mail','Zaproszenie rodziny do głosowania',B.zaproszenie,{title:'Zaproszenia wysłane',rows:[['Do',B.zaproszenie],['Dzieci','zagłosują po Twojej zgodzie w swojej aplikacji']]})},{label:'Na razie wystarczy'}]);
+      await rez('check','Głos w budżecie obywatelskim','projektów: '+sel.length+' · wyniki po zakończeniu głosowania',{title:'Głos oddany',source:B.edycja,rows:[['Projektów',String(sel.length)],['Wyniki','po zakończeniu głosowania, dostaniesz powiadomienie']]},
+       {typ:'Głosowanie w budżecie obywatelskim',status:'głos oddany',do:B.edycja,tabela:sel.map(n=>[n,'głosowanie trwa','—']),przebieg:[['Głos oddany',now()+', '+today(),'done'],['Zmiana głosu możliwa','do '+B.do,'now'],['Koniec głosowania',B.do],['Wyniki','po zakończeniu głosowania']],dalej:[['Zmień głos','gBO']]});
      }});
    });
    wybierz();
@@ -1012,18 +1019,6 @@ function gminaInit(){
     note:'To wzór, nie trzeba go podpisywać. Projekt sprawdzi radca prawny urzędu, ale rada nie może go odrzucić z powodów formalnych bez wezwania komitetu do poprawek.'});
    chips([{label:'Mam własny pomysł',go:()=>say('Opisz go własnymi słowami, a przygotuję projekt uchwały i uzasadnienie. W pokazie bez asystenta AI kończy się na wzorze.')},{label:'Pokaż zbiórki',go:S.zbiorki}]);
   },
-  async pytanie(){
-   await say('Napisz pytanie do rady. Rada i urząd zobaczą tylko, że pyta zweryfikowany mieszkaniec '+GM.twojaJedn+', a nie kto.');
-   chips(GM.glos.pytania.map(([l,q])=>({label:l,go:()=>S.pytanie2(q)})));
-   pending=t=>S.pytanie2(t);
-  },
-  async pytanie2(q){
-   pending=null;msgs.querySelectorAll('.chips').forEach(x=>x.remove());
-   await confirmCard({icon:'mail',title:'Pytanie do '+GM.rada.nazwa.replace('Rada','Rady'),source:GM.rada.nazwa+', publiczna lista pytań mieszkańców',body:'„'+esc(q)+'”',
-    rows:[['Podpis',rodz('Mieszkanka','Mieszkaniec')+' '+GM.jednostka+', '+rodz('zweryfikowana','zweryfikowany')+' mObywatelem'],['Twoje dane','nie trafiają do urzędu ani rady'],['Odpowiedź','publicznie, termin 14 dni']],
-    note:'Tak mogłoby działać. Wymaga zmiany regulaminu rady albo przepisów; dziś pytania zadaje się z imienia i nazwiska.',label:'Wyślij pod pseudonimem',
-    then:()=>rez('mail','Pytanie do rady','czeka na odpowiedź',{title:'Pytanie opublikowane',rows:[['Podpis',rodz('Mieszkanka','Mieszkaniec')+' '+GM.jednostka],['Podpisało się pod pytaniem','powiadomię, gdy inni dołączą'],['Odpowiedź','do 14 dni, dostaniesz powiadomienie']]},{typ:'Pytanie do rady (pod pseudonimem)',status:'opublikowane, czeka na odpowiedź',do:GM.rada.nazwa,tresc:['Twoje pytanie',esc(q)],przebieg:[['Opublikowane',now()+', '+today(),'done'],['Inni mieszkańcy mogą się podpisać','do odpowiedzi','now'],['Odpowiedź rady','do 14 dni, publicznie']]})});
-  },
   async debata(){
    const D=GM.glos.debata;
    await info({icon:'doc',title:'Debata o raporcie o stanie gminy',source:'Ustawa o samorządzie gminnym, '+GM.bip,
@@ -1049,7 +1044,6 @@ function gminaInit(){
   if(/napisz do radnego|do radnego/.test(n))return S.doRadnego(GM.uchwalaRadny);
   if(P.re.test(n)||/zmienia.*(dom|okolic)|przy (moim|twoim) domu/.test(n))return S.plan();
   if(/inicjatyw|projekt uchwaly|podpis\w* pod/.test(n))return S.inicjatywa();
-  if(/pseudonim|anonim|zapytaj rad/.test(n))return S.pytanie();
   if(/raport|debat|debac/.test(n))return S.debata();
   if(/kandyd|zostac radn|soltysk/.test(n))return S.kandyduj();
   if(/zabrac glos|zabierz glos/.test(n))return S.glos();
@@ -1057,7 +1051,7 @@ function gminaInit(){
   if(/sesj|uchwal/.test(n))return S.gSesja();
   if(/budze[tc]|zadluz|w liczbach|wydatk/.test(n))return S.gLiczby();
   if(GM.zamowienia&&/zlecen\w* (od|z|dla)|zamowien|przetarg/.test(n))return S.gZam();
-  if(GM.umowy&&/umow|przetarg|zamowien|darczyn|placi najwiecej|pieniadze gminy/.test(n))return S.gUmowy();
+  if(GM.umowy&&/umow|przetarg|zamowien|placi najwiecej|pieniadze gminy/.test(n))return S.gUmowy();
   if(GM.nabory&&/nabor|praca w gminie|prace? w urzedzie/.test(n))return S.gNabory();
   if(/gmin|soltys|solectw|dzielnic|moje miasto|moim miescie/.test(n))return S.gmina();
   return _route(t);
