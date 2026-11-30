@@ -730,13 +730,12 @@ function gminaInit(){
      <div class="gzb"><div class="rows">${rowsH(wiecej)}</div>${o.uwaga?`<div class="note">${o.uwaga}</div>`:''}
      ${o.rada||o.dz?`<div class="actions"><button class="btn ghost gram" data-a="${o.rada?'lista':'dz'}">${o.rada?(jeden?'Zobacz swojego radnego':'Zobacz swoich radnych'):'Zobacz radnych dzielnicy'}</button></div>`:''}
      <div class="gdok"><ul><li>${lnk(W.bip+o.bip[1],o.bip[0],'BIP')}</li></ul></div></div></details>`};
-   const interp=swoi.flatMap(r=>r.interp||[]),czeka=interp.filter(x=>!x[3]).length,ob=swoi.map(r=>r.obec[0]/r.obec[1]);
+   const ob=swoi.map(r=>r.obec[0]/r.obec[1]);
    const obH=jeden?swoi[0].obec[0]+' z '+swoi[0].obec[1]+' sesji ('+procH(swoi[0].obec)+')':'od '+Math.round(100*Math.min(...ob))+'% do '+Math.round(100*Math.max(...ob))+'% sesji';
    const nd=swoi.filter(r=>r.dyzurKiedy!=='po umówieniu').length;
    const c=await card(`<div class="ui list glist gwl">${hd('id',GM.radaTyt)}
     <div class="gsek">Kto rządzi</div>${W.organy.map(organ).join('')}
     <div class="gsek">${jeden?'Co robi Twój radny':'Co robią Twoi radni'} w tej kadencji</div>
-    ${it('interp','doc','Interpelacje i zapytania',interp.length+' w tej kadencji'+(czeka?', '+czeka+' czeka na odpowiedź':''))}
     ${it('glosy','check','Głosy imienne i frekwencja','obecność: '+obH)}
     ${it('sesja','clock',SESJE[OS.id].etyk,'najbliższa '+GM.sesja.kiedy.split(',')[0]+', porządek obrad i wyniki głosowań')}
     ${it('zestaw','db','Cała rada: aktywność radnych',R.wszyscy.length+' radnych, do posortowania')}
@@ -748,21 +747,9 @@ function gminaInit(){
      ${W.linki.map(([t,u])=>`<li>${lnk(W.bip+u,t,(W.bip+u).replace(/^https:\/\//,''))}</li>`).join('')}
      <li>${lnk(PKW,'Pełne wyniki wyborów 2024','PKW, wybory.gov.pl')}</li></ul></details>
     ${srcH(GM.bip+', PKW (dane fikcyjne)')}</div>`);
-   const A={lista:()=>S.radniLista(1),dz:S.radniDz,interp:S.radniInterp,glosy:S.radniGlosy,sesja:S.gSesja,zestaw:()=>S.radaZestaw(),pisz:()=>S.doRadnego(0),dyzury:S.dyzury,glos:S.glos};
+   const A={lista:()=>S.radniLista(1),dz:S.radniDz,glosy:S.radniGlosy,sesja:S.gSesja,zestaw:()=>S.radaZestaw(),pisz:()=>S.doRadnego(0),dyzury:S.dyzury,glos:S.glos};
    c.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{e.preventDefault();act(()=>{addUser((b.querySelector('b')||b).textContent);A[b.dataset.a]()})});
    chips([{label:jeden?'Kim jest mój radny?':'Kim są moi radni?',go:()=>S.radniLista(1)},{label:jeden?'Napisz do radnego':'Napisz do radnych',go:()=>S.doRadnego(0)},{label:'Co się zmienia przy moim domu?',go:S.plan}]);
-  },
-  // interpelacje radnych z Twojego okręgu, najnowsze na górze, jak rejestr w BIP
-  async radniInterp(){
-   const swoi=R.wszyscy.filter(r=>r.okreg===+R.okregNr),K=BIPR[OS.id],lnk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-   const w=swoi.flatMap(r=>(r.interp||[]).map((x,i)=>[...x,r,r.interp.length-i])).sort((a,b)=>a[2]<b[2]?1:-1);
-   const pdf=(r,n,o)=>K.www+'/interpelacje/2026/'+slugB(r.kto)+'-'+n+(o?'-odpowiedz-'+o:'')+'.pdf';
-   await card(`<div class="ui gin">${hd('doc',`Interpelacje i zapytania<small>${swoi.length===1?swoi[0].kto:'radni z okręgu nr '+R.okregNr}</small>`)}
-    <div class="note"><b>I</b> – interpelacja, <b>Z</b> – zapytanie. Odpowiedź przychodzi w ciągu 14 dni.</div>
-    ${w.map(([t,s,d,o,r,n])=>`<div class="gip"><div class="gip-h"><span class="gtag">${t}</span><span>${d}</span>${swoi.length>1?`<span>· ${r.kto}</span>`:''}</div><p>w sprawie ${s}</p>
-     <div class="gip-l"><span>Treść: ${lnk(pdf(r,n),'PDF')}</span><span>Odpowiedź: ${o?Array.from({length:o},(_,j)=>lnk(pdf(r,n,j+1),'PDF')).join(' '):'<i>czeka, do 14 dni</i>'}</span></div></div>`).join('')}
-    ${srcH(K.bip+', rejestr interpelacji i zapytań (dane fikcyjne)')}</div>`);
-   chips([{label:'Cała rada: aktywność radnych',go:()=>S.radaZestaw()},{label:'Wróć do władz',go:S.gRada}]);
   },
   async dyzury(){
    const swoi=R.wszyscy.filter(r=>r.okreg===+R.okregNr);
