@@ -830,6 +830,12 @@ html:not([lang="pl"]) .quick button{flex:1 1 0;width:auto;min-width:0;font-size:
 .autor .mh{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 8px}
 .autor p{margin:0 0 12px;font-size:15px;line-height:24px;color:#3d404b}.autor p:last-child{margin:0}
 .autor b{color:var(--ink);font-weight:700}
+/* kontakt do autora: cały wiersz otwiera pocztę z gotowym tematem */
+.autor .kontakt{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 16px;border-radius:16px;background:var(--bg);color:var(--ink);text-decoration:none;transition:background .15s}
+.autor .kontakt:hover{background:var(--red-wash)}.autor .kontakt:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.autor .kontakt svg{flex:none;width:24px;height:24px;color:var(--red)}
+.autor .kontakt b{display:block;font-size:15px;line-height:21px}
+.autor .kontakt small{display:block;font-size:14px;line-height:20px;color:var(--red);font-weight:600}
 @media (max-width:1279px){.autor{position:static;width:390px;margin-top:40px;order:2;padding:22px 20px 18px}}   /* wybór osoby zostaje tuż pod telefonem */
 @media (max-width:520px){.autor{display:none}}
 /* komunikat po kliknięciu fikcyjnego odnośnika (.example) */
