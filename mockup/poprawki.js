@@ -2,7 +2,11 @@
    Rozmowa z Claude (serwer/poprawki.py) zbiera poprawki w koszyku, „Wyślij” zakłada z nich issues na GitHubie.
    Lokalnie rozmawia z serwerem (POPRAWKI=1), na GitHub Pages z Workerem Cloudflare (worker/), który trzyma klucze.
    Na Pages przycisk pojawia się dopiero po wejściu z ?poprawki=1 (przeglądarka to zapamiętuje), ?poprawki=0 go chowa.
-   Adres Workera i kod dostępu podaje się raz w panelu (zostają w tej przeglądarce). */
+   Adres Workera i kod dostępu podaje się raz w panelu (zostają w tej przeglądarce).
+   Domyślnie panel działa bez AI: każda wiadomość od razu staje się poprawką w koszyku (z ekranem, elementem i zrzutem),
+   więc nie zużywa tokenów API. Dopytuje i wdraża potem Claude Code na subskrypcji („sprawdź zgłoszenia”); regulamin
+   Anthropic nie pozwala logować się subskrypcją claude.ai w cudzych aplikacjach, więc czat w panelu to zawsze płatne API.
+   Przełącznik „Czat z Claude” w panelu włącza rozmowę z modelem, gdy serwer albo Worker ma klucz. */
 (()=>{
 const Q=new URLSearchParams(location.search),K='poprawki:';
 const wez=(k,d)=>{try{const v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -20,12 +24,14 @@ const ICO={x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',cel:'<circle cx="12" c
  spinacz:'<path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.3-8.3a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/>',
  wyslij:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',tryb:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',olowek:'<path d="M4 20h4L19.5 8.5a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'};
 const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICO[n]}</svg>`;
+const POWITANIE_BEZ_AI='Cześć! Opisz, co chcesz poprawić w prototypie, na tym albo innym ekranie. **Celownikiem** wskażesz element, **spinaczem** dodasz zrzut. Każda wiadomość od razu trafia do koszyka jako osobna poprawka, bez AI i bez kosztów. Gdy skończysz, wyślij wszystkie naraz, a Claude Code dopyta o szczegóły przy wdrażaniu.';
 const POWITANIE='Cześć! Opisz, co chcesz poprawić w prototypie, na tym albo innym ekranie. **Celownikiem** wskażesz element, **spinaczem** dodasz zrzut. Dopytam o szczegóły, zapiszę poprawkę w koszyku, a gdy skończysz, wyślesz wszystkie naraz.';
 
 /* stan rozmowy trzymamy w przeglądarce (serwer jest bezstanowy); zrzuty mogą nie zmieścić się w localStorage, wtedy giną po odświeżeniu */
 let S=wez('stan',null)||{api:[],widok:[],koszyk:[],zal:{},n:0};
 const zapisz=()=>{if(!daj('stan',S))daj('stan',Object.assign({},S,{zal:{}}))};
 let SRV=null,celEl=null,czeka=[],zajety=false,karta='rozmowa';
+const czyAI=()=>!!(wez('ai',false)&&SRV&&SRV.claude);   // czat z modelem tylko na życzenie i gdy jest klucz
 
 const css=`
 #pp-btn{position:fixed;right:20px;bottom:20px;z-index:9000;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:99px;
@@ -43,6 +49,7 @@ const css=`
 #pp nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid #e3e1dc;padding:0 8px}
 #pp nav button{padding:12px 10px 10px;font-weight:600;font-size:14px;color:#6b6d75;border-bottom:2px solid transparent}
 #pp nav button.on{color:#16171a;border-color:var(--red,#dc143c)}
+#pp nav .ai{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:#6b6d75;cursor:pointer}#pp nav .ai input{accent-color:#1d1f24;margin:0}
 #pp .wid{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
 #pp .b{max-width:88%;padding:10px 13px;border-radius:14px;background:#fff;border:1px solid #e6e3de;align-self:flex-start;overflow-wrap:anywhere}
 #pp .b.ja{align-self:flex-end;background:#1d1f24;color:#fff;border-color:#1d1f24}
@@ -95,7 +102,7 @@ function start(){
  b.onclick=otworz;document.body.append(b);
  const p=document.createElement('section');p.id='pp';p.setAttribute('aria-label','Poprawki do portalu');
  p.innerHTML=`<div class="gl"><div><b>Poprawki do portalu</b><small id="pp-ekran"></small></div><button type="button" id="pp-ustb" aria-label="Ustawienia połączenia" title="Ustawienia połączenia" hidden>${ico('tryb')}</button><button type="button" id="pp-zamknij" aria-label="Zamknij">${ico('x')}</button></div>
- <nav><button type="button" data-k="rozmowa" class="on">Rozmowa</button><button type="button" data-k="historia">Historia zgłoszeń</button></nav>
+ <nav><button type="button" data-k="rozmowa" class="on">Rozmowa</button><button type="button" data-k="historia">Historia zgłoszeń</button><label class="ai" id="pp-ai" title="Rozmowa z modelem przez płatne API (klucz serwera albo Workera)"><input type="checkbox" id="pp-aic">Czat z Claude</label></nav>
  <div class="wid" id="pp-wid" aria-live="polite"></div>
  <div class="kosz" id="pp-kosz" hidden><div class="w"><button type="button" class="l" id="pp-kl"></button><button type="button" class="wy" id="pp-wyslij">Wyślij</button></div><ol id="pp-lista" hidden></ol></div>
  <div class="dol" id="pp-dol"><div class="zal" id="pp-zal"></div>
@@ -119,6 +126,10 @@ function start(){
  $('#pp-cel').onclick=celuj;
  $('#pp-kl').onclick=()=>{const l=$('#pp-lista');l.hidden=!l.hidden};
  $('#pp-wyslij').onclick=wyslijKoszyk;
+ $('#pp-aic').onchange=e=>{daj('ai',e.target.checked);
+  // model nie zna pozycji zapisanych bez niego, więc mówimy mu o nich przy pierwszej wiadomości
+  if(e.target.checked&&S.koszyk.length)S.notka=(S.notka||'')+'\n(W koszyku są już pozycje zapisane bez rozmowy: '+S.koszyk.map((p,i)=>(i+1)+'. „'+p.tytul+'”').join(', ')+'.)';
+  zapisz();rysuj()};
  if(wez('otwarty',false))otworz();else licznik();
 }
 function otworz(){document.body.classList.add('pp-otwarte');document.getElementById('pp').classList.add('on');daj('otwarty',true);
@@ -231,8 +242,9 @@ function rysuj(){
   return}
  dol.hidden=false;
  const bl=blokada();
- w.innerHTML=[{kto:'bot',t:POWITANIE},...S.widok].map(m=>`<div class="b${m.kto==='ja'?' ja':m.kto==='blad'?' blad':''}">${m.html||MD(m.t)}${(m.zal||[]).map(z=>S.zal[z]?`<img src="${S.zal[z]}" alt="Załącznik ${z}">`:'').join('')}${m.el?`<small>🎯 ${H(m.el)}</small>`:''}</div>`).join('')+
-  (bl?`<div class="b blad">${H(bl)}</div>`:'')+(zajety?'<div class="pisze">Claude pisze…</div>':'');
+ const ai=czyAI(),aiEl=document.getElementById('pp-ai');aiEl.hidden=!SRV||!SRV.claude;document.getElementById('pp-aic').checked=ai;
+ w.innerHTML=[{kto:'bot',t:ai?POWITANIE:POWITANIE_BEZ_AI},...S.widok].map(m=>`<div class="b${m.kto==='ja'?' ja':m.kto==='blad'?' blad':''}">${m.html||MD(m.t)}${(m.zal||[]).map(z=>S.zal[z]?`<img src="${S.zal[z]}" alt="Załącznik ${z}">`:'').join('')}${m.el?`<small>🎯 ${H(m.el)}</small>`:''}</div>`).join('')+
+  (bl?`<div class="b blad">${H(bl)}</div>`:'')+(zajety?`<div class="pisze">${ai?'Claude pisze…':'Wysyłam…'}</div>`:'');
  w.scrollTop=w.scrollHeight;
  const txt=document.getElementById('pp-txt');txt.disabled=!!bl;document.querySelector('#pp .sl').disabled=!!bl||zajety;
  document.getElementById('pp-cel').disabled=document.getElementById('pp-plik').disabled=!!bl;
@@ -250,13 +262,13 @@ function rysuj(){
 function blokada(){
  if(!SRV)return BLAD||'Łączę…';
  if(!SRV.wlaczone)return 'Panel poprawek jest wyłączony. Dodaj POPRAWKI=1 do .env i uruchom serwer ponownie.';
- if(!SRV.claude)return LOK?'Brak ANTHROPIC_API_KEY w .env. Dodaj klucz i uruchom serwer ponownie.':'Worker nie ma klucza Claude (sekret ANTHROPIC_API_KEY).';
- return '';
+ return '';   // bez klucza Claude panel działa bez AI
 }
 async function wyslijWiad(){
  const txt=document.getElementById('pp-txt'),t=txt.value.trim();
  if(zajety||blokada()||(!t&&!czeka.length&&!celEl))return;
  const zal=czeka.map(z=>z.id),el=celEl&&celEl.krotko;
+ if(!czyAI())return notatka(t,zal,el);
  const tresc=[{type:'text',text:kontekst()+(S.notka?'\n'+S.notka.trim():'')+'\n\n'+(t||'(bez opisu, zobacz załącznik)')}];
  zal.forEach(id=>{const m=/^data:(image\/[a-z]+);base64,(.*)$/.exec(S.zal[id]||'');if(m)tresc.push({type:'text',text:'Załącznik '+id+':'},{type:'image',source:{type:'base64',media_type:m[1],data:m[2]}})});
  const hist=S.api.concat([{role:'user',content:tresc}]);
@@ -267,6 +279,18 @@ async function wyslijWiad(){
   S.api=j.messages;S.koszyk=j.koszyk||[];S.widok.push({kto:'bot',t:j.tekst||'Zapisane.'});
  }catch(e){S.widok.push({kto:'blad',t:'Nie udało się: '+e.message+'. Wiadomość nie trafiła do rozmowy, możesz ją wysłać jeszcze raz.'})}
  zajety=false;zapisz();rysuj();
+}
+/* tryb bez AI: wiadomość = poprawka; kontekst ekranu idzie do opisu, żeby Claude Code miał z czego pracować */
+function notatka(t,zal,el){
+ const txt=document.getElementById('pp-txt'),o=typeof OS!=='undefined'?OS.imie+' '+OS.nazwisko:'';
+ const pierwsza=(t.split('\n').find(x=>x.trim())||'').trim().replace(/[.:!?]+$/,'');
+ const tytul=pierwsza?(pierwsza.length>80?pierwsza.slice(0,79).replace(/\s+\S*$/,'')+'…':pierwsza):'Poprawka: '+(el||ekran());
+ const opis=(t||'(bez opisu, zobacz zrzut)')+'\n\n### Kontekst\n\n- Adres: `'+location.pathname+location.search+'`'+(o?'\n- Osoba w pokazie: '+o:'')+
+  '\n\nTekst widoczny na ekranie (fragment):\n\n```\n'+tekstEkranu().replace(/```/g,"'''")+'\n```';
+ const p={tytul,opis,ekran:ekran(),zrodlo:'notatka'};if(celEl)p.element=celEl.opis;if(zal.length)p.zalaczniki=zal;
+ S.koszyk.push(p);
+ S.widok.push({kto:'ja',t:t||'(załącznik)',zal,el},{kto:'bot',t:`Zapisane w koszyku jako pozycja ${S.koszyk.length}. Dopisz kolejną albo wyślij koszyk.`});
+ czeka=[];celEl=null;txt.value='';txt.style.height='auto';rysujZal();zapisz();rysuj();
 }
 async function wyslijKoszyk(){
  if(zajety||!S.koszyk.length)return;zajety=true;rysuj();

@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Panel „Poprawki do portalu” (tylko do pracy nad prototypem, nie część zgłoszenia konkursowego).
 Claude rozmawia z autorem, dopytuje i zbiera poprawki w koszyku; po „Wyślij” każda poprawka staje się issue na GitHubie
-(etykieta z-portalu), które potem wdraża Claude Code. Włączenie: POPRAWKI=1 oraz ANTHROPIC_API_KEY i GITHUB_TOKEN w .env.
+(etykieta z-portalu), które potem wdraża Claude Code. Włączenie: POPRAWKI=1 i GITHUB_TOKEN w .env; ANTHROPIC_API_KEY tylko
+dla czatu z Claude (bez klucza panel zapisuje notatki bez AI, a doprecyzowuje Claude Code na subskrypcji przy wdrażaniu).
 Tak jak reszta serwera: bez zależności, sama biblioteka standardowa (stąd surowe HTTP zamiast SDK)."""
 import json, os, re, time, urllib.request, urllib.error
 
@@ -100,7 +101,8 @@ def _tresc(p, kontekst, zrzuty):
     if kontekst.get('adres'): w.append('**Adres:** `%s`' % kontekst['adres'])
     w += ['', '### Opis', '', p.get('opis', '')]
     if zrzuty: w += ['', '### Zrzuty', ''] + ['![%s](%s)' % (n, u) for n, u in zrzuty]
-    w += ['', '---', '_Zgłoszone z panelu „Poprawki do portalu” (rozmowa z Claude), %s._' % time.strftime('%d.%m.%Y %H:%M')]
+    skad = 'notatka bez AI, doprecyzuj przy wdrażaniu' if p.get('zrodlo') == 'notatka' else 'rozmowa z Claude'
+    w += ['', '---', '_Zgłoszone z panelu „Poprawki do portalu” (%s), %s._' % (skad, time.strftime('%d.%m.%Y %H:%M'))]
     return '\n'.join(w)
 
 def wyslij(koszyk, zalaczniki, kontekst, log):

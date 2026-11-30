@@ -123,7 +123,7 @@ function tresc(p, zrzuty) {
   if (p.element) w.push('**Wskazany element:** ' + p.element);
   w.push('', '### Opis', '', p.opis || '');
   if (zrzuty.length) w.push('', '### Zrzuty', '', ...zrzuty.map(([n, u]) => `![${n}](${u})`));
-  w.push('', '---', `_Zgłoszone z panelu „Poprawki do portalu” (rozmowa z Claude), ${teraz()}._`);
+  w.push('', '---', `_Zgłoszone z panelu „Poprawki do portalu” (${p.zrodlo === 'notatka' ? 'notatka bez AI, doprecyzuj przy wdrażaniu' : 'rozmowa z Claude'}), ${teraz()}._`);
   return w.join('\n');
 }
 async function wyslij(cfg, koszyk, zalaczniki) {   // po jednym issue na poprawkę, wyniki w kolejności koszyka
