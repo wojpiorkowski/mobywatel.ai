@@ -393,6 +393,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 .title svg{width:18px;height:18px}
 @media (max-height:620px){.title{font-size:21px;line-height:40px}}
 #bellBtn{display:none}
+/* bez paska „Co chcesz załatwić?” i skrzynki: prototyp pokazuje tylko Moją gminę i Moją pracę, ogólne sprawy (skrzynka, „Do załatwienia”) myliły */
+#composer,#mailBtn,#newBtn,#hnew{display:none}   /* bez pola wpisywania „Nowa rozmowa” prowadziłaby do pustego ekranu */
 .phone:not(.chatting) #cam{display:none}
 .phone:not(.chatting) .bar{padding-left:14px}
 .acts{display:none}
