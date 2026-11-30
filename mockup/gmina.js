@@ -735,7 +735,7 @@ function gminaInit(){
    const nd=swoi.filter(r=>r.dyzurKiedy!=='po umówieniu').length;
    const c=await card(`<div class="ui list glist gwl">${hd('id',GM.radaTyt)}
     <div class="gsek">Kto rządzi</div>${W.organy.map(organ).join('')}
-    <div class="gsek">${jeden?'Co robi Twój radny':'Co robią Twoi radni'} w tej kadencji</div>
+    <div class="gsek">${jeden?'Aktywność radnego':'Aktywność radnych'}</div>
     ${it('glosy','check','Głosy imienne i frekwencja','obecność: '+obH)}
     ${it('sesja','clock',SESJE[OS.id].etyk,'najbliższa '+GM.sesja.kiedy.split(',')[0]+', porządek obrad i wyniki głosowań')}
     ${it('zestaw','db','Cała rada: aktywność radnych',R.wszyscy.length+' radnych, do posortowania')}
