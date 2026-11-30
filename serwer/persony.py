@@ -113,7 +113,7 @@ PERSONY['ewa'] = dict(
                    tresc='Wiek emerytalny osiągniesz 03.02.2029. Wniosek o emeryturę (EMP) złożysz najwcześniej 30 dni przed tą datą, czyli od 04.01.2029. Kapitał początkowy: 98 700 zł.', przeczytana=False),
               dict(id='UM-1', od='Urząd Gminy Lipowiec', temat='Decyzja w sprawie podatku od nieruchomości na 2026 r.', doreczono='2026-02-10', termin=None, tresc='Podatek na 2026 r.: 656 zł w 4 ratach.', przeczytana=True)],
     pliki=[dict(nazwa='Potwierdzenie upoważnienia od mamy (IKP).pdf', opis='Halina Kamińska upoważniła Cię w IKP do wglądu w jej konto, od 05.2024'),
-           dict(nazwa='Zaświadczenie o zatrudnieniu SP Lipowiec.pdf', opis='nauczycielka dyplomowana, od 09.1993')],
+           dict(nazwa='Zaświadczenie o zatrudnieniu SP Lipowiec.pdf', opis='nauczycielka matematyki, od 09.2001')],
     pesel_stan='niezastrzeżony', pesel_hist=[], pesel_spr=[['18.10.2026', 'PKO BP, wynik: niezastrzeżony']],
     sprawy=[['Dowód osobisty AXK 552190', 'traci ważność 02.01.2027, złóż wniosek do 03.12.2026'],
             ['Upoważnienie od mamy, Haliny Kamińskiej, w IKP', 'aktywne od 05.2024'], ['Karta Dużej Rodziny', 'zakończona 03.2019']],
@@ -135,13 +135,17 @@ PERSONY['ewa'] = dict(
 
 # Moja praca (e-teczka) Ewy; odpowiednik mockup/praca.js
 PERSONY['ewa']['praca'] = dict(
-    pracodawca='Szkoła Podstawowa w Lipowcu', stanowisko='nauczycielka matematyki', awans='nauczycielka dyplomowana', od='01.09.1993', staz='33 lata', wymiar='pełny etat',
-    historia=[['09.1993–08.2001', 'SP nr 24 w Lublinie, nauczycielka'], ['09.2001–obecnie', 'SP w Lipowcu, nauczycielka, od 2011 r. dyplomowana'], ['07.2015–08.2015', 'Obóz językowy „Lato”, umowa zlecenia']],
-    kwalifikacje=[['Magister matematyki', 'UMCS, 1993'], ['Studia podyplomowe z informatyki', 'UMCS, 2005'], ['Kierownik wycieczek szkolnych', 'kurs, 2018'], ['Pierwsza pomoc', 'ważne do 15.03.2027']],
+    pracodawca='Szkoła Podstawowa w Lipowcu', stanowisko='nauczycielka matematyki', umowa='umowa o pracę na czas nieokreślony', od='01.09.2001', staz='33 lata', wymiar='pełny etat',
+    zlecenie='Lingwa Plus sp. z o.o., korepetycje online z matematyki, umowa zlecenia od 01.10.2026',
+    historia=[['09.1993–08.2001', 'SP nr 24 w Lublinie, umowa o pracę'], ['09.2001–obecnie', 'SP w Lipowcu, umowa o pracę'], ['07.2015–08.2015', 'Biuro Turystyki Lato sp. z o.o., umowa zlecenia'],
+              ['10.2026–obecnie', 'Lingwa Plus sp. z o.o., umowa zlecenia']],
+    kwalifikacje=[['Magister matematyki z przygotowaniem pedagogicznym', 'UMCS, 1993'], ['Studia podyplomowe z informatyki', 'UMCS, 2005'],
+                  ['Stopień nauczyciela dyplomowanego', 'Lubelski Kurator Oświaty, 2011'], ['Egzaminator maturalny z matematyki', 'ewidencja OKE w Krakowie, od 2012']],
     wolontariat=[['Świetlica w Lipowcu Kolonii', 'korepetycje z matematyki, 46 h w 2026 r.'], ['OSP Lipowiec', 'festyn rodzinny, 12 h w 2026 r.']],
-    oferta=dict(firma='Lingwa Plus sp. z o.o.', co='korepetycje online z matematyki', umowa='umowa zlecenia', stawka='70 zł za godzinę, ok. 20 h miesięcznie',
+    oferta=dict(firma='Akademia Matura sp. z o.o.', co='zajęcia przygotowujące do matury z matematyki', umowa='umowa zlecenia', stawka='80 zł za godzinę, ok. 20 h miesięcznie',
+                skad='umowę dodała sama użytkowniczka (mObywatel nie zna cudzych ofert)',
                 rejestry='KRS aktywna od 2015 r., bez upadłości; Biała lista VAT: czynny, rachunek na liście; brak wpisów w rejestrach dłużników',
-                wyliczenie='1400 zł brutto; bez składek emerytalnej i rentowej (etat powyżej minimalnej); zdrowotna 126 zł; zaliczka PIT 134 zł; ok. 1140 zł na rękę (uproszczone)'))
+                wyliczenie='1600 zł brutto; bez składek emerytalnej i rentowej (etat powyżej minimalnej); zdrowotna 144 zł; zaliczka PIT 154 zł; ok. 1300 zł na rękę (uproszczone)'))
 
 DOMYSLNA = 'jan'
 _ctx = threading.local()

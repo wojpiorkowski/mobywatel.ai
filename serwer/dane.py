@@ -642,8 +642,9 @@ def r_finanse_gminy(a, s):
 
 def r_nabory_w_gminie(a, s):
     g = G()
-    return dict(nabory=g['nabory'], statystyka=g['nabory_statystyka']), \
-        dict(icon='bell', title='Otwarte nabory w gminie', source=g['bip'] + ', spółki gminne', rows=[[n + ' (' + k + ')', t] for n, k, t in g['nabory']], flag=g['nabory_statystyka'].capitalize() + '.')
+    return dict(nabory=g['nabory']), \
+        dict(icon='bell', title='Otwarte nabory w gminie', source=g['bip'] + ', spółki gminne (dane fikcyjne)',
+             rows=[[n['stanowisko'] + '<small class="gsm">' + n['gdzie'] + ' · ' + n['warunki'] + ' · ' + n['wynagrodzenie'] + '</small>', 'do ' + n['termin']] for n in g['nabory']])
 
 def r_jak_zabrac_glos(a, s):
     g = G(); i, db, w = g['inicjatywa'], g['debata'], g['wybory']
@@ -658,6 +659,6 @@ def r_moja_praca(a, s):
     w = P().get('praca')
     if not w: return dict(blad='W tej wersji pokazu e-teczkę ma tylko Ewa Nowak.'), None
     return w, dict(icon='id', title='Moja praca', source='ZUS, e-Akta, System Informacji Oświatowej (dane fikcyjne)',
-                   rows=[['Pracodawca', w['pracodawca']], ['Stanowisko', w['stanowisko'] + ', ' + w['awans']], ['Staż', w['staz']]] + w['kwalifikacje'] + w['wolontariat'])
+                   rows=[['Pracodawca', w['pracodawca']], ['Stanowisko', w['stanowisko']], ['Umowa', w['umowa']], ['Staż', w['staz']], ['Umowa zlecenia', w['zlecenie']]] + w['kwalifikacje'] + w['wolontariat'])
 
 READ = {k[2:]: v for k, v in list(globals().items()) if k.startswith('r_')}
