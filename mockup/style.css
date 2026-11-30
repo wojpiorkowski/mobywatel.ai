@@ -827,14 +827,9 @@ html:not([lang="pl"]) .quick button{flex:1 1 0;width:auto;min-width:0;font-size:
 .autor img{flex:none;width:80px;height:80px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--hair)}
 .autor h2{margin:0;font-size:22px;line-height:28px;font-weight:700}
 .autor .ak{margin:2px 0 0;font-size:15px;line-height:20px;font-weight:600;color:var(--red)}
-.autor .mh{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7a8196;margin:0 0 8px}
-.autor p{margin:0 0 14px;font-size:15px;line-height:24px;color:#3d404b}
-.autor .lead{font-size:16px;line-height:25px;color:var(--ink);font-weight:500}
+.autor .mh{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 8px}
+.autor p{margin:0 0 12px;font-size:15px;line-height:24px;color:#3d404b}.autor p:last-child{margin:0}
 .autor b{color:var(--ink);font-weight:700}
-/* akapity obszarów z paskiem w kolorze karty: zielony Moja gmina, niebieski Moja praca */
-.autor .ob{padding:2px 0 2px 14px;border-left:3px solid}
-.autor .ob-g{border-color:#2a9d63}.autor .ob-p{border-color:#4f6fa3}
-.autor .end{margin:0;color:var(--ink2);font-style:italic}
 @media (max-width:1279px){.autor{position:static;width:390px;margin-top:40px;order:2;padding:22px 20px 18px}}   /* wybór osoby zostaje tuż pod telefonem */
 @media (max-width:520px){.autor{display:none}}
 /* komunikat po kliknięciu fikcyjnego odnośnika (.example) */
