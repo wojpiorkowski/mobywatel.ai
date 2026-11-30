@@ -200,7 +200,7 @@ async function wybrany(e){
  const t=(e.innerText||e.getAttribute('aria-label')||e.getAttribute('alt')||e.getAttribute('placeholder')||'').replace(/\s+/g,' ').trim();
  const o=otoczenie(e);   // ekran i tekst zapamiętane w chwili wskazania, bo potem autor może przejść gdzie indziej
  celEl={opis:(t?'„'+(t.length>140?t.slice(0,140)+'…':t)+'”':e.tagName.toLowerCase())+(o.karta?' w karcie „'+o.karta+'”':'')+' (`'+sciezka(e)+'`)',
-  krotko:(t.length>60?t.slice(0,60)+'…':t)||e.tagName.toLowerCase(),ekran:ekran(),tekst:o.tekst||tekstEkranu()};
+  krotko:(t.length>60?t.slice(0,60)+'…':t)||e.tagName.toLowerCase(),ekran:o.karta&&e.closest('#chat')?'Rozmowa z asystentem: karta „'+o.karta+'”':ekran(),tekst:o.tekst||tekstEkranu()};
  document.getElementById('pp-ekran').textContent='Ekran: '+ekran();
  rysujZal();document.getElementById('pp-txt').focus();
  const z=await zrzut(e);if(z){celEl.zal=nowyZal(z);rysujZal()}

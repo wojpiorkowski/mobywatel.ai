@@ -115,10 +115,13 @@ const GMINY={
   naborStat:'W 2026 r. 11 naborów, w 7 z nich zgłosiła się jedna osoba.',
   glos:{adresat:'Przewodniczący Rady Gminy Lipowiec',kandLabel:'Kandyduj na radną albo sołtyskę',
    pytania:[['Ile ciężarówek będzie jeździć obok szkoły?','Ile ciężarówek na dobę ma jeździć ulicą Szkolną po zmianie planu i czy gmina rozważała inny dojazd?'],['Dlaczego komisje nie są nagrywane?','Dlaczego rada odrzuciła nagrywanie posiedzeń komisji i czy wróci do tej sprawy?']],
-   prog:200,progOpis:'200 podpisów (gmina do 20 tys. mieszkańców)',komitet:['Ewa Nowak','Piotr Sadowski','Agnieszka Lis'],
+   prog:200,progOpis:'200 podpisów (gmina do 20 tys. mieszkańców)',
+   // trwające zbiórki podpisów pod projektami innych mieszkańców (fikcyjne)
+   zbiorki:[{t:'Dopłaty do wymiany pieców węglowych',kto:'Koło Gospodyń Wiejskich w Woli Lipowieckiej',n:187,do:'31.12.2026',o:'do 5 tys. zł dla domu, z budżetu gminy, przez 3 lata'},
+    {t:'Gminna rada seniorów',kto:'komitet: Jadwiga Pietras i 4 osoby',n:96,do:'15.01.2027',o:'rada doradcza przy wójcie, 7 osób wybieranych przez seniorów'},
+    {t:'Bezpieczne przejście przy szkole w Lipowcu',kto:'komitet rodziców SP w Lipowcu',n:212,do:'10.01.2027',o:'wyniesione przejście i oświetlenie przy ul. Szkolnej'}],komitet:['Ewa Nowak','Piotr Sadowski','Agnieszka Lis'],
    projekt:{tytul:'Uchwała w sprawie panelu obywatelskiego o zmianie planu „Pola Południowe”',
     tresc:['§ 1. Przed uchwaleniem zmiany planu „Pola Południowe” przeprowadza się panel obywatelski: 24 mieszkańców gminy wylosowanych z rejestru mieszkańców, z zachowaniem proporcji wieku, płci i sołectw.','§ 2. Panel zapoznaje się ze stanowiskami wnioskodawcy, urzędu i mieszkańców oraz przyjmuje rekomendacje większością 80% głosów.','§ 3. Wójt przedstawia radzie rekomendacje panelu wraz z projektem planu i informacją, jak je uwzględniono.'],
-    skad:'Na podstawie sprawy planu „Pola Południowe” przygotowałem przykładowy projekt. Możesz go zmienić albo zacząć od własnego pomysłu.',
     uzas:'Zmiana planu dotyczy 42 ha i kilkuset gospodarstw w trzech sołectwach. Panel pozwala rozważyć argumenty za i przeciw przez mieszkańców, którzy nie są stroną sporu.'},
    sesjaProjektu:'28.01.2027',debata:{raport:'Raport o stanie gminy za 2026 r.',kiedy:'czerwiec 2027',podpisy:'20 podpisów mieszkańców'},
    wybory:{przyp:'po ogłoszeniu wyborów w 2029 r.',flag:'W 2024 r. w 9 z 15 okręgów był tylko jeden kandydat, a na wójta jeden kandydat.',
@@ -255,10 +258,12 @@ const GMINY={
   zamStat:'Dobrane do PKD 43.22.Z z CEIDG. W podobnych zamówieniach miasta w 2026 r. wpływały średnio 3 oferty.',
   glos:{adresat:'Przewodniczący Rady Miasta Krakowa',kandLabel:'Kandyduj do rady dzielnicy',
    pytania:[['Gdzie zaparkujemy po przebudowie Wielickiej?','Gdzie zaparkują mieszkańcy ul. Wielickiej po likwidacji 70 miejsc postojowych i czy miasto przewiduje miejsca zastępcze?'],['Czy małe firmy dostaną tańszy abonament?','Czy w strefie płatnego parkowania na Podgórzu przewidziano tańszą kartę dla małych firm usługowych z dzielnicy?']],
-   prog:300,progOpis:'300 podpisów (gmina powyżej 20 tys. mieszkańców)',komitet:['Jan Wiśniewski','Katarzyna Ryba','Paweł Kos'],
+   prog:300,progOpis:'300 podpisów (gmina powyżej 20 tys. mieszkańców)',
+   zbiorki:[{t:'Park kieszonkowy zamiast parkingu przy ul. Limanowskiego',kto:'komitet: Stowarzyszenie Zielone Podgórze',n:241,do:'20.12.2026',o:'drzewa i ławki na 30 miejscach postojowych'},
+    {t:'Nocna linia tramwajowa do Bieżanowa',kto:'komitet: Marta Kowal i 2 osoby',n:318,do:'09.01.2027',o:'kursy co 30 minut w piątki i soboty'},
+    {t:'Jawne nagrania posiedzeń komisji rady miasta',kto:'komitet: Fundacja Kraków Jawny',n:154,do:'31.01.2027',o:'transmisja i archiwum nagrań wszystkich komisji'}],komitet:['Jan Wiśniewski','Katarzyna Ryba','Paweł Kos'],
    projekt:{tytul:'Uchwała w sprawie strefy Tempo 30 wokół szkół w Dzielnicy XIII Podgórze',
     tresc:['§ 1. Rada Miasta Krakowa wzywa Prezydenta Miasta do wprowadzenia ograniczenia prędkości do 30 km/h na ulicach w promieniu 300 m od wejść do szkół podstawowych w Dzielnicy XIII, w dni nauki od 7:00 do 17:00.','§ 2. Prezydent w ciągu 6 miesięcy przedstawi radzie plan oznakowania i wyniesionych przejść dla pieszych przy każdej szkole.','§ 3. Po roku Zarząd Dróg Miasta Krakowa publikuje raport o prędkościach i zdarzeniach przy szkołach.'],
-    skad:'Na podstawie sprawy przejścia przy SP nr 34 przygotowałem przykładowy projekt. Możesz go zmienić albo zacząć od własnego pomysłu.',
     uzas:'Przy szkołach w dzielnicy w ciągu 3 lat doszło do 27 potrąceń pieszych, w tym 9 dzieci. Ograniczenie tylko w godzinach nauki nie utrudnia ruchu poza nimi.'},
    sesjaProjektu:'28.02.2027',debata:{raport:'Raport o stanie miasta za 2026 r.',kiedy:'czerwiec 2027',podpisy:'50 podpisów mieszkańców'},
    wybory:{przyp:'po ogłoszeniu wyborów do rad dzielnic',flag:'W ostatnich wyborach do Rady Dzielnicy XIII w 4 z 21 okręgów był tylko jeden kandydat, a frekwencja wyniosła 14%.',
@@ -364,7 +369,12 @@ const WLADZE={
  ewa:{bip:'https://bip.lipowiec.pl',
   organy:[
    {rola:'Wójt',kto:'Zbigniew Kordas',
-    wiecej:[['Kadencja','5. kadencja (od 2006), obecna do 2029'],['Wybory 2024','jedyny kandydat, 68% głosów „tak”'],['Zastępca wójta','Ryszard Pawlak: inwestycje i drogi gminne'],['Sekretarz i skarbnik','Iwona Kubik, Teresa Wrzos']],
+    wiecej:[['Kadencja','5. kadencja (od 2006), obecna do 2029'],['Wybory 2024','jedyny kandydat, 68% głosów „tak”'],['Zastępca wójta','Ryszard Pawlak: inwestycje i drogi gminne'],['Sekretarz i skarbnik','Iwona Kubik, Teresa Wrzos'],
+     ['Raport o stanie gminy','wotum zaufania za 2025: 11 za, 4 przeciw'],['Absolutorium za 2025','udzielone: 12 za, 3 przeciw']],
+    krotko:'4 decyzje w ostatnim miesiącu, wotum zaufania za 2025',
+    decyzje:[['12.11.2026','Projekt budżetu gminy na 2027 r.','zarządzenie nr 112/2026, przekazany radzie i RIO'],['05.11.2026','Przetarg na przebudowę ul. Szkolnej z kanalizacją','zarządzenie nr 109/2026, oferty do 15.12.2026'],
+     ['29.10.2026','Konsultacje zmiany planu „Pola Południowe”','zarządzenie nr 104/2026, uwagi do 18.01.2027'],['22.10.2026','Odmowa dopłaty do remontu świetlicy w Woli','wniosek sołectwa, brak pieniędzy w budżecie 2026']],
+    bipDec:['Zarządzenia wójta','/wojt/zarzadzenia'],
     uwaga:'Obecna kadencja jest ostatnią (limit dwóch kadencji liczonych od 2018 r.).',bip:['Wójt, zastępca, sekretarz, skarbnik','/wojt']},
    {rola:'Rada Gminy Lipowiec',rada:1,
     wiecej:[['Kadencja','IX, 2024–2029'],['Przewodniczący rady','Leszek Górny']],bip:['Rada Gminy: radni, komisje, sesje','/rada']},
@@ -374,7 +384,11 @@ const WLADZE={
  jan:{bip:'https://www.bip.krakow.pl',
   organy:[
    {rola:'Prezydent Miasta Krakowa',kto:'Marek Zawada',
-    wiecej:[['Kadencja','1. kadencja, 2024–2029'],['Wybory 2024','II tura, 51,2% głosów, frekwencja 41%'],['Zastępcy','Beata Szostak: rozwój i inwestycje<br>Michał Leśniak: komunikacja i drogi<br>Karolina Jurek: edukacja i sprawy społeczne']],
+    wiecej:[['Kadencja','1. kadencja, 2024–2029'],['Wybory 2024','II tura, 51,2% głosów, frekwencja 41%'],['Zastępcy','Beata Szostak: rozwój i inwestycje<br>Michał Leśniak: komunikacja i drogi<br>Karolina Jurek: edukacja i sprawy społeczne'],
+     ['Raport o stanie miasta','wotum zaufania za 2025: 24 za, 19 przeciw'],['Absolutorium za 2025','udzielone: 26 za, 15 przeciw, 2 wstrzymało się']],
+    krotko:'4 decyzje w ostatnim miesiącu, wotum zaufania za 2025',
+    decyzje:[['13.11.2026','Projekt budżetu Krakowa na 2027 r.','przekazany radzie miasta i RIO'],['06.11.2026','Strefa płatnego parkowania w Podgórzu od marca 2027 r.','konsultacje do 18.12.2026'],
+     ['30.10.2026','Konsultacje przebudowy ul. Wielickiej','uwagi do 30.12.2026'],['23.10.2026','Wyniki budżetu obywatelskiego 2026','projekty do realizacji w 2027 r.']],
     bip:['Prezydent, Zastępcy, Pełnomocnicy','/?bip_id=1&mmi=35305']},
    {rola:'Rada Miasta Krakowa',rada:1,
     wiecej:[['Kadencja','IX, 2024–2029'],['Przewodnicząca rady','Jolanta Wierzba']],bip:['Rada Miasta Krakowa','/?bip_id=1&mmi=26458']},
@@ -724,10 +738,11 @@ function gminaInit(){
    const it=(a,ic,t,sm)=>`<button class="it" data-a="${a}"><span class="gi">${svg(ic)}</span><span class="x"><b>${t}</b><small>${sm}</small></span>${svg('chev')}</button>`;
    const twoi=o=>o.rada?(jeden?'Twój radny: '+swoi[0].kto:'Twoi radni z okręgu nr '+moj+': '+swoi.length):o.dz&&D?'Twoi radni z okręgu: '+D.osoby.map(r=>r.kto).join(', '):'';
    const organ=(o,i)=>{const wiecej=o.rada?[['Skład',R.wszyscy.length+' radnych: '+skladH(R)],...o.wiecej]:o.wiecej;
-    return `<details class="gz gwo"><summary class="it"><span class="gi">${svg(o.rada||o.dz?'id':'dom')}</span><span class="x"><b>${o.kto?o.rola+': '+o.kto:o.rola}</b>${twoi(o)?`<small class="gtw">${twoi(o)}</small>`:''}</span>${svg('chev')}</summary>
+    return `<details class="gz gwo"><summary class="it"><span class="gi">${svg(o.rada||o.dz?'id':'dom')}</span><span class="x"><b>${o.kto?o.rola+': '+o.kto:o.rola}</b>${twoi(o)||o.krotko?`<small class="gtw">${twoi(o)||o.krotko}</small>`:''}</span>${svg('chev')}</summary>
      <div class="gzb"><div class="rows">${rowsH(wiecej)}</div>${o.uwaga?`<div class="note">${o.uwaga}</div>`:''}
+     ${o.decyzje?`<div class="gdec"><b>${o.rola.split(' ')[0]}: ostatnie decyzje</b><ul>${o.decyzje.map(([d,t,x])=>`<li><small>${d}</small><span>${t}</span><small>${x}</small></li>`).join('')}</ul></div>`:''}
      ${o.rada||o.dz?`<div class="actions"><button class="btn ghost gram" data-a="${o.rada?'lista':'dz'}">${o.rada?(jeden?'Zobacz swojego radnego':'Zobacz swoich radnych'):'Zobacz radnych dzielnicy'}</button></div>`:''}
-     <div class="gdok"><ul><li>${lnk(W.bip+o.bip[1],o.bip[0],'BIP')}</li></ul></div></div></details>`};
+     <div class="gdok"><ul>${[o.bip,o.bipDec].filter(Boolean).map(b=>`<li>${lnk(W.bip+b[1],b[0],'BIP')}</li>`).join('')}</ul></div></div></details>`};
    const ob=swoi.map(r=>r.obec[0]/r.obec[1]);
    const obH=jeden?swoi[0].obec[0]+' z '+swoi[0].obec[1]+' sesji ('+procH(swoi[0].obec)+')':'od '+Math.round(100*Math.min(...ob))+'% do '+Math.round(100*Math.max(...ob))+'% sesji';
    const nd=swoi.filter(r=>r.dyzurKiedy!=='po umówieniu').length;
@@ -876,7 +891,7 @@ function gminaInit(){
   },
   // Wiadomość do radnych jak uwaga: własne słowa, podpowiedzi tylko pomocnicze, podgląd przed wysłaniem.
   async pisz(i,R,szkic){
-   const U=GM.uchwaly,st=szkic||{t:'',u:i!=null?i:GM.uchwalaRadny};
+   const U=GM.uchwaly,st=szkic||{t:'',u:i!=null?i:GM.uchwalaRadny,tem:'',f:[]},MAX=500,MB=2;st.f=st.f||[];
    // adresat domyślnie z okręgu mieszkańca (R), ale można wybrać dowolnego radnego rady
    const RR=GM.rada,W=RR.wszyscy||[],swoi=W.filter(r=>r.okreg===+RR.okregNr);
    await say(szkic?'Popraw, co chcesz. Nic jeszcze nie zostało wysłane.':'Napisz własnymi słowami, co chcesz przekazać. Wiadomość od mieszkańca z konkretnym przykładem działa lepiej niż szablon. Podpowiedzi są pod polem.');
@@ -884,28 +899,39 @@ function gminaInit(){
    const c=await card(`<div class="ui guw">${hd('mail','Wiadomość do radnego')}<div class="body">
     ${W.length>1?`<label class="gl" for="rdD">Do</label><select id="rdD" class="gsel">${[[(swoi.length>1?'Twoi radni':'Twój radny')+' z okręgu nr '+RR.okregNr,swoi],['Pozostali radni',W.filter(r=>!swoi.includes(r))]].map(([t,l])=>l.length?`<optgroup label="${t}">${l.map(r=>`<option value="${W.indexOf(r)}"${r.kto===R.kto?' selected':''}>${r.kto} · okręg nr ${r.okreg}</option>`).join('')}</optgroup>`:'').join('')}</select>`:`<div class="gdo">Do: <b>${R.kto}</b></div>`}
     <label class="gl" for="rdS">Sprawa</label><select id="rdS" class="gsel">${U.map((x,k)=>`<option value="${k}"${k===st.u?' selected':''}>${x.tytul}</option>`).join('')}<option value="-1"${st.u===-1?' selected':''}>Inna sprawa</option></select>
-    <label class="gl" for="rdT">Twoja wiadomość</label><textarea id="rdT" rows="5" placeholder="Np. mieszkam w Pana okręgu i chciałbym zwrócić uwagę na…">${esc(st.t)}</textarea><div class="gcnt"></div>
+    <div class="gtem"${st.u<0?'':' hidden'}><label class="gl" for="rdTem">Temat</label><input id="rdTem" class="gsel" maxlength="120" placeholder="Np. dziury w chodniku przy ul. Szkolnej" value="${esc(st.tem||'')}"></div>
+    <label class="gl" for="rdT">Twoja wiadomość</label><textarea id="rdT" rows="5" maxlength="${MAX}" placeholder="Np. mieszkam w Pana okręgu i chciałbym zwrócić uwagę na…">${esc(st.t)}</textarea><div class="gcnt"></div>
     <details class="gdok"><summary>${svg('info')}<span>Podpowiedzi (opcjonalnie)</span>${svg('chev')}</summary><div class="gpod"></div><div class="note">Podpowiedź dopisuje zdanie na końcu tekstu. Zmień je po swojemu.</div></details>
+    <div class="gzalw"><div class="gzl"></div><label class="btn ghost gadd">${svg('doc')}Dodaj załącznik<input type="file" accept="image/*,application/pdf" hidden></label><small>jeden plik: zdjęcie, skan albo PDF, do ${MB} MB</small></div>
    </div><div class="actions"><button class="btn ghost gno">Anuluj</button><button class="btn primary">Podgląd</button></div>${srcH('przez skrzynkę rady w aplikacji')}</div>`);
-   const ta=c.querySelector('textarea'),sel=c.querySelector('select'),cnt=c.querySelector('.gcnt'),ok=c.querySelector('.btn.primary'),gp=c.querySelector('.gpod');
-   const odsw=()=>{const n=ta.value.trim().length;cnt.textContent=n<15?(n?'Napisz jeszcze kilka słów':''):n+' znaków';ok.disabled=n<15};
+   const ta=c.querySelector('textarea'),sel=c.querySelector('#rdS'),tem=c.querySelector('#rdTem'),cnt=c.querySelector('.gcnt'),ok=c.querySelector('.btn.primary'),gp=c.querySelector('.gpod');
+   const fin=c.querySelector('input[type=file]'),zl=c.querySelector('.gzl'),zh=c.querySelector('.gzalw small'),ZH=zh.textContent;
+   // limit znaków: maxlength pilnuje pisania, a obcięcie tutaj podpowiedzi, które dopisują się na końcu
+   const odsw=()=>{if(ta.value.length>MAX)ta.value=ta.value.slice(0,MAX);const n=ta.value.trim().length;
+    cnt.textContent=n<15?(n?'Napisz jeszcze kilka słów':''):n+' z '+MAX+' znaków';ok.disabled=n<15||(+sel.value<0&&!tem.value.trim())};
+   const rysujZ=()=>{zl.innerHTML=plikiH(st.f,1);zl.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{st.f=[];rysujZ()});c.querySelector('.gadd').hidden=st.f.length>0};
+   fin.onchange=()=>{const f=fin.files[0];fin.value='';if(!f)return;
+    if(f.size>MB*1e6){zh.textContent='Plik „'+f.name+'” ma '+rozm(f.size)+', a załącznik może mieć najwyżej '+MB+' MB.';zh.classList.add('gzle');return}
+    zh.textContent=ZH;zh.classList.remove('gzle');st.f=[{n:f.name,r:rozm(f.size)}];rysujZ()};
+   tem.oninput=odsw;rysujZ();
    const dopisz=t=>{ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+t;odsw()};
    const podp=()=>{const k=+sel.value;gp.innerHTML=k<0?'<small class="ghint">Przy innej sprawie napisz, czego dotyczy i czego oczekujesz.</small>':pod(k).map(([l],j)=>`<button type="button" data-j="${j}">+ ${l}</button>`).join('');
     gp.querySelectorAll('button').forEach(b=>b.onclick=()=>{dopisz(pod(k)[+b.dataset.j][1]);b.disabled=true})};
    const dsel=c.querySelector('#rdD');if(dsel)dsel.onchange=()=>{const r=W[+dsel.value];R.kto=r.kto;R.okreg='okręg nr '+r.okreg};
-   sel.onchange=()=>{st.u=+sel.value;podp()};ta.oninput=odsw;odsw();podp();
+   sel.onchange=()=>{st.u=+sel.value;c.querySelector('.gtem').hidden=st.u>=0;podp();odsw();if(st.u<0)tem.focus()};ta.oninput=odsw;odsw();podp();
    pending=t=>{dopisz(t);say('Dopisałem to do wiadomości.')};
-   const zamknij=()=>{pending=null;st.t=ta.value.trim();st.u=+sel.value;c.querySelector('.actions').remove();ta.readOnly=true;sel.disabled=true;if(dsel)dsel.disabled=true;c.querySelector('.gdok').remove()};
+   const zamknij=()=>{pending=null;st.t=ta.value.trim();st.u=+sel.value;st.tem=tem.value.trim();c.querySelector('.actions').remove();ta.readOnly=true;sel.disabled=true;tem.readOnly=true;if(dsel)dsel.disabled=true;c.querySelector('.gdok').remove();
+    c.querySelector('.gadd').remove();zh.remove();zl.querySelectorAll('[data-x]').forEach(b=>b.remove())};
    c.querySelector('.gno').onclick=()=>act(async()=>{zamknij();await say('Anulowałem. Nic nie zostało wysłane.');
     chips([{label:'Wróć do pisania',go:()=>S.pisz(i,R,st)},{label:'Wróć do listy radnych',go:()=>S.radniLista(1)}])});
-   ok.onclick=()=>act(async()=>{zamknij();const sprawa=st.u<0?'inna sprawa':U[st.u].tytul;
+   ok.onclick=()=>act(async()=>{zamknij();const sprawa=st.u<0?st.tem:U[st.u].tytul,zal=st.f[0];
     await say('Tak będzie wyglądać wiadomość. Sprawdź ją przed wysłaniem.');
     await confirmCard({icon:'mail',title:'Podgląd wiadomości',source:'Do: '+R.kto+', '+R.okreg+', przez skrzynkę rady',
-     body:`<div class="gpismo"><small>${today()} · do: ${R.kto}</small><b>${sprawa}</b><p>${esc(st.t).replace(/\n/g,'<br>')}</p><small>${OS.imie} ${OS.nazwisko}, ${rodz('mieszkanka','mieszkaniec')} ${R.okreg.replace('okręg','okręgu')}</small></div>`,
-     rows:[['Sprawa',sprawa],['Odpowiedź','do Twojej skrzynki']],label:'Wyślij',
+     body:`<div class="gpismo"><small>${today()} · do: ${R.kto}</small><b>${esc(sprawa)}</b><p>${esc(st.t).replace(/\n/g,'<br>')}</p>${zal?`<small>Załącznik: ${esc(zal.n)}</small>`:''}<small>${OS.imie} ${OS.nazwisko}, ${rodz('mieszkanka','mieszkaniec')} ${R.okreg.replace('okręg','okręgu')}</small></div>`,
+     rows:[['Sprawa',esc(sprawa)],['Załącznik',zal?esc(zal.n)+' ('+zal.r+')':'brak'],['Odpowiedź','do Twojej skrzynki']],label:'Wyślij',
      onCancel:async()=>{await say('Nic nie zostało wysłane.');chips([{label:'Popraw wiadomość',go:()=>S.pisz(i,R,st)},{label:'Napisz od nowa',go:()=>S.pisz(i,R)},{label:'Wróć do listy radnych',go:()=>S.radniLista(1)}])},
-     then:async()=>{await rez('mail','Wiadomość: '+sprawa,'do: '+R.kto,{title:'Wiadomość wysłana',rows:[['Do',R.kto],['Sprawa',sprawa],['Przypomnienie','jeśli nie odpowie w 14 dni']]},
-      {typ:'Wiadomość do radnego',status:'wysłana, czeka na odpowiedź',do:R.kto,tresc:['Twoja wiadomość: '+sprawa,esc(st.t)],przebieg:[['Wysłana',now()+', '+today(),'done'],['Doręczona do skrzynki rady','ten sam dzień','done'],['Odpowiedź','do 14 dni, przyjdzie do skrzynki','now'],...(st.u<0?[]:[['Sesja rady',GM.sesja.kiedy]])],dalej:[['Lista radnych',()=>S.radniLista(1)]]});
+     then:async()=>{await rez('mail','Wiadomość: '+esc(sprawa),'do: '+R.kto,{title:'Wiadomość wysłana',rows:[['Do',R.kto],['Sprawa',esc(sprawa)],['Przypomnienie','jeśli nie odpowie w 14 dni']]},
+      {typ:'Wiadomość do radnego',status:'wysłana, czeka na odpowiedź',do:R.kto,tresc:['Twoja wiadomość: '+esc(sprawa),esc(st.t)],przebieg:[['Wysłana',now()+', '+today(),'done'],['Doręczona do skrzynki rady','ten sam dzień','done'],['Odpowiedź','do 14 dni, przyjdzie do skrzynki','now'],...(st.u<0?[]:[['Sesja rady',GM.sesja.kiedy]])],dalej:[['Lista radnych',()=>S.radniLista(1)]]});
       await say(st.u<0?'Odpowiedź przyjdzie do Twojej skrzynki.':'Po sesji pokażę Ci, jak głosował radny w tej sprawie.')}});
    });
   },
@@ -947,36 +973,36 @@ function gminaInit(){
    await say('W gminie możesz zrobić więcej niż głosować raz na pięć lat. Co Cię interesuje?');
    chips([{label:'Złóż projekt uchwały obywatelskiej',go:S.inicjatywa},{label:'Zabierz głos o raporcie o stanie gminy',go:S.debata},{label:GM.glos.kandLabel,go:S.kandyduj}]);
   },
+  // Inicjatywa uchwałodawcza: najpierw zbiórki innych mieszkańców, które można poprzeć, a przykładowy projekt tylko jako wzór
+  // (podpisywanie i składanie przykładu nie ma sensu, zob. zgłoszenie #40).
   async inicjatywa(){
-   const G=GM.glos,J=G.projekt;
+   const G=GM.glos;
    await say(`Mieszkańcy mogą sami złożyć projekt uchwały. Potrzebny jest komitet i <b>${G.progOpis}</b>. Rada musi się nim zająć najpóźniej 3 miesiące po złożeniu.`);
-   await say(J.skad);
-   await info({icon:'doc',title:J.tytul,body:lista(J.tresc)+'<p class="gp"><b>Uzasadnienie.</b> '+J.uzas+'</p>',note:'Projekt sprawdzi radca prawny urzędu, ale rada nie może go odrzucić z powodów formalnych bez wezwania komitetu do poprawek.'});
-   chips([{label:'Utwórz komitet z sąsiadami',go:S.komitet},{label:'Mam własny pomysł',go:()=>say('Opisz go własnymi słowami, a przygotuję projekt uchwały i uzasadnienie. W tej wersji pokazu działa przykład z planem.')}]);
+   await S.zbiorki();
   },
-  async komitet(){
-   const G=GM.glos;
-   await confirmCard({icon:'id',title:'Komitet inicjatywy uchwałodawczej',source:'Rejestr mieszkańców gminy (tożsamość z mDowodu)',
-    rows:[[rodz('Pełnomocniczka','Pełnomocnik'),G.komitet[0]],['Członkowie',G.komitet.slice(1).join(', ')],['Zaproszenia','wysłane, wszyscy członkowie potwierdzili'],['Projekt',GM.glos.projekt.tytul.replace('Uchwała w sprawie ','')],['Zbiórka podpisów','w aplikacji, od dziś']],
-    note:ETYKIETA,label:'Podpisz i otwórz zbiórkę',then:S.zbiorka});
+  async zbiorki(){
+   const G=GM.glos,Z=G.zbiorki;
+   const zb=z=>{const p=Math.min(100,100*z.n/G.prog);return `<div class="gzbk${z.n>=G.prog?' ok':''}"><b>${z.t}</b><small>${z.kto}</small><small>${z.o}</small>
+    <div class="gprog"><i style="width:${p}%"></i></div><small class="gzbn"><b>${z.n}</b> z ${G.prog} podpisów${z.n>=G.prog?', próg osiągnięty':''} · zbiórka do ${z.do}${z.moj?' · <em>podpisany przez Ciebie</em>':''}</small></div>`};
+   await info({icon:'id',title:'Trwające zbiórki podpisów',source:GM.bip+', inicjatywy uchwałodawcze mieszkańców (dane fikcyjne)',body:Z.map(zb).join(''),
+    note:'Podpisać się może każdy pełnoletni mieszkaniec gminy, raz pod każdym projektem. Podpis składasz mDowodem.'});
+   chips([...Z.map((z,k)=>z.moj?null:{label:'Podpisz: '+z.t,go:()=>S.podpisz(k)}).filter(Boolean),{label:'Chcę złożyć własny projekt',go:S.wzor}]);
   },
-  async zbiorka(){
-   const G=GM.glos;
-   await say('Zbiórka otwarta. Mieszkańcy gminy, którzy obserwują sprawę planu, dostali powiadomienie i mogą podpisać się mDowodem.');
-   const c=await card(`<div class="ui">${hd('id','Podpisy pod projektem')}<div class="body"><div class="gcnt"><b>0</b> z ${G.prog}</div><div class="gprog"><i></i></div><small class="gsm2">Każdy podpis to zweryfikowany mieszkaniec gminy. Nazwiska widzi tylko komitet i urząd.</small></div>${srcH('Pokaz: sąsiedzi podpisują w kilka sekund')}</div>`);
-   const b=c.querySelector('.gcnt b'),i=c.querySelector('.gprog i'),N=G.prog+17;
-   for(let k=1;k<=14;k++){await sleep(230);const v=Math.round(N*k/14);b.textContent=v;i.style.width=Math.min(100,v/G.prog*100)+'%';if(v>=G.prog)c.classList.add('ok')}
-   await say(`Jest ${N} podpisów, więcej niż wymagane ${G.prog}. Złożyć projekt w urzędzie?`);
-   chips([{label:'Złóż projekt w urzędzie',go:()=>confirmCard({icon:'mail',title:'Złożenie projektu uchwały',source:'Do: '+G.adresat+', przez e-Doręczenia',
-    rows:[['Projekt',G.projekt.tytul.replace('Uchwała w sprawie ','')],['Komitet',G.komitet.length+' osoby'],['Podpisy',N+' (wymagane '+G.prog+')'],['Rada zajmie się projektem','najpóźniej 3 miesiące po złożeniu']],label:'Podpisz i złóż',then:S.sledz})}]);
+  async podpisz(k){
+   const G=GM.glos,z=G.zbiorki[k];
+   await confirmCard({icon:'id',title:'Podpis pod projektem uchwały',source:'Komitet: '+z.kto.replace(/^komitet: /,''),
+    rows:[['Projekt',z.t],['Na czym polega',z.o],['Podpisy',z.n+' z '+G.prog],['Podpisujesz jako',OS.imie+' '+OS.nazwisko+', '+rodz('mieszkanka','mieszkaniec')+' '+GM.jednostka]],
+    note:'Twoje nazwisko zobaczą tylko komitet i urząd, który sprawdza podpisy.',label:'Podpisz mDowodem',
+    then:async()=>{z.n++;z.moj=true;
+     await say(`Podpisane. Jesteś ${z.n}. osobą pod projektem „${z.t}”. `+(z.n>=G.prog?'Próg jest osiągnięty, komitet może złożyć projekt.':`Brakuje jeszcze ${G.prog-z.n} podpisów.`)+' Powiadomię Cię, gdy komitet złoży projekt i gdy rada się nim zajmie.');
+     chips([{label:'Pokaż zbiórki',go:S.zbiorki},{label:'Chcę złożyć własny projekt',go:S.wzor}])}});
   },
-  async sledz(){
-   const G=GM.glos;
-   await rez('doc','Projekt uchwały obywatelskiej złożony','BRG.0006.1.2026 · weryfikacja podpisów',{title:'Projekt złożony',source:'e-Doręczenia, dowód otrzymania',rows:[['Dowód otrzymania','godz. '+now()+', '+today()],['Numer','BRG.0006.1.2026']]},
-    {typ:'Obywatelski projekt uchwały',status:'złożony, weryfikacja podpisów',do:GM.rada.nazwa,nr:'BRG.0006.1.2026',przebieg:[['Złożony',now()+', '+today(),'done'],['Weryfikacja podpisów','urząd, do 14 dni','now'],['Opinia komisji rady','styczeń 2027'],['Sesja rady','najpóźniej 3 miesiące po złożeniu']],zrodla:'Projekt uchwały, uzasadnienie, lista podpisów'});
-   await info({icon:'clock',title:'Co dalej z projektem',body:kroki([['Złożony','dziś, '+(G.prog+17)+' podpisów','done'],['Weryfikacja podpisów','urząd, do 14 dni','now'],['Opinia komisji rady','styczeń 2027'],['Sesja rady','najpóźniej '+G.sesjaProjektu+', '+rodz('pełnomocniczka','pełnomocnik')+' może przedstawić projekt'],['Wynik głosowania','imiennie, każdy radny osobno']]),
-    note:'Powiadomię Ciebie i wszystkie osoby, które się podpisały, o każdym kroku.'});
-   chips([{label:GM.rada.radni?'Jak głosowali radni z mojego okręgu?':'Jak głosował mój radny w podobnych sprawach?',go:S.radniGlosy},{label:'Na razie wystarczy',go:()=>say('Gotowe. Projekt znajdziesz w zakładce Moja gmina.')}]);
+  async wzor(){
+   const G=GM.glos,J=G.projekt;
+   await say('Własny projekt składa komitet co najmniej trzech mieszkańców, a podpisy zbiera się w aplikacji, tak jak przy zbiórkach powyżej. Poniżej wzór, jak może wyglądać projekt uchwały.');
+   await info({icon:'doc',title:'Wzór: '+J.tytul.replace('Uchwała w sprawie ','uchwała w sprawie '),body:lista(J.tresc)+'<p class="gp"><b>Uzasadnienie.</b> '+J.uzas+'</p>',
+    note:'To wzór, nie trzeba go podpisywać. Projekt sprawdzi radca prawny urzędu, ale rada nie może go odrzucić z powodów formalnych bez wezwania komitetu do poprawek.'});
+   chips([{label:'Mam własny pomysł',go:()=>say('Opisz go własnymi słowami, a przygotuję projekt uchwały i uzasadnienie. W pokazie bez asystenta AI kończy się na wzorze.')},{label:'Pokaż zbiórki',go:S.zbiorki}]);
   },
   async pytanie(){
    await say('Napisz pytanie do rady. Rada i urząd zobaczą tylko, że pyta zweryfikowany mieszkaniec '+GM.twojaJedn+', a nie kto.');
