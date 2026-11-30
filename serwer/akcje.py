@@ -642,17 +642,7 @@ def podglad(a, s):
 @akcja('napisz_do_radnego')
 def wykonaj(a, s):
     r = G()['rada']['twoj_radny']
-    return dict(wyslano=True), dict(icon='check', tone='ok', title='Wiadomość wysłana', rows=[['Do', r['kto']], ['Przypomnienie', 'jeśli nie odpowie w 14 dni']])
-
-@akcja('pytanie_do_rady')
-def podglad(a, s):
-    g = G()
-    return dict(icon='mail', title='Pytanie do Rady Gminy', source='Rada %s, publiczna lista pytań mieszkańców' % g['dop'], body='„%s”' % a.get('tresc', ''),
-                rows=[['Podpis', '%s sołectwa %s, %s mObywatelem' % (rodz('Mieszkanka', 'Mieszkaniec'), g['solectwo'], rodz('zweryfikowana', 'zweryfikowany'))], ['Twoje dane', 'nie trafiają do urzędu ani rady'], ['Odpowiedź', 'publicznie, termin 14 dni']],
-                note='Tak mogłoby działać. Wymaga zmiany regulaminu rady albo przepisów; dziś pytania zadaje się z imienia i nazwiska.', label='Wyślij pod pseudonimem')
-@akcja('pytanie_do_rady')
-def wykonaj(a, s):
-    return dict(opublikowano=True), dict(icon='check', tone='ok', title='Pytanie opublikowane', rows=[['Podpis', rodz('Mieszkanka', 'Mieszkaniec') + ' ' + G()['solectwo']], ['Odpowiedź', 'do 14 dni, dostaniesz powiadomienie']])
+    return dict(wyslano=True), dict(icon='check', tone='ok', title='Wiadomość wysłana', rows=[['Do', r['kto']], ['Przypomnienie', 'po 14 dniach, jeśli nie będzie odpowiedzi (radny nie ma ustawowego terminu)']])
 
 @akcja('zloz_projekt_uchwaly')
 def podglad(a, s):

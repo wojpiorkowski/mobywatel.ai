@@ -631,14 +631,9 @@ def r_finanse_gminy(a, s):
     if z == 'budzet': return r_budzet_gminy({}, s)
     g = G()
     if z == 'umowy':
-        return dict(umowy=g['umowy'], uwaga='w 2 z 3 przetargów drogowych wpłynęła jedna oferta'), \
+        return dict(umowy=g['umowy'], uwaga='we wszystkich 3 przetargach drogowych wpłynęła tylko jedna oferta'), \
             dict(icon='db', title='Najwięksi wykonawcy w 2026 r.', source='Centralny Rejestr Umów jednostek sektora finansów publicznych (dane fikcyjne)', rows=[[k + ' (' + o + ')', v] for k, v, o in g['umowy']],
                  note='Wszystkie umowy: <a href="https://www.gov.pl/web/finanse/rejestr-umow-jsfp" target="_blank" rel="noopener">Centralny Rejestr Umów</a>.')
-    if z == 'darczyncy':
-        d_ = g['darczyncy']
-        return dict(d_, uwaga='to jawne dane, nie dowód nieprawidłowości; nie sugeruj związku między wpłatami a umowami'), \
-            dict(icon='doc', title='Wpłaty na komitet wójta', source='Sprawozdanie finansowe komitetu, PKW (dane fikcyjne)', rows=[['Komitet', d_['komitet']], ['Razem', d_['suma']]] + d_['najwieksze'],
-                 note='To nie jest dowód nieprawidłowości. Jawne dane pokazane obok siebie.')
 
 def r_nabory_w_gminie(a, s):
     g = G()
@@ -649,16 +644,16 @@ def r_nabory_w_gminie(a, s):
 def r_jak_zabrac_glos(a, s):
     g = G(); i, db, w = g['inicjatywa'], g['debata'], g['wybory']
     return dict(inicjatywa_uchwalodawcza=dict(i, uwaga='dziś podpisy zbiera się na papierze; zbiórka w aplikacji to proponowana zmiana'),
-                debata_o_raporcie=db, kandydowanie=w, pytanie_do_rady='pod pseudonimem: proponowana zmiana regulaminu lub przepisów; dziś z imienia i nazwiska'), \
+                debata_o_raporcie=db, kandydowanie=w), \
         dict(icon='mail', title='Jak zabrać głos w gminie', source='Ustawa o samorządzie gminnym, Kodeks wyborczy (progi do sprawdzenia)',
              rows=[['Projekt uchwały mieszkańców', '%d podpisów, rada zajmie się nim najpóźniej %s' % (i['podpisow'], i['sesja_najpozniej'])],
                    ['Debata o raporcie o stanie gminy', '%s, %d podpisów pod zgłoszeniem' % (db['kiedy'], db['podpisow'])],
-                   ['Kandydowanie do rady', w['radny'] + ', wybory ' + w['kiedy']], ['Kandydowanie na wójta', w['wojt']], ['Pytanie do rady', 'pod pseudonimem (proponowana zmiana)']])
+                   ['Kandydowanie do rady', w['radny'] + ', wybory ' + w['kiedy']], ['Kandydowanie na wójta', w['wojt']]])
 
 def r_moja_praca(a, s):
     w = P().get('praca')
     if not w: return dict(blad='W tej wersji pokazu e-teczkę ma tylko Ewa Nowak.'), None
-    return w, dict(icon='id', title='Moja praca', source='ZUS, e-Akta, System Informacji Oświatowej (dane fikcyjne)',
-                   rows=[['Pracodawca', w['pracodawca']], ['Stanowisko', w['stanowisko']], ['Umowa', w['umowa']], ['Staż', w['staz']], ['Umowa zlecenia', w['zlecenie']]] + w['kwalifikacje'] + w['wolontariat'])
+    return w, dict(icon='id', title='Moja praca', source='ZUS, System Informacji Oświatowej (dane fikcyjne)',
+                   rows=[['Pracodawca', w['pracodawca']], ['Stanowisko', w['stanowisko']], ['Umowa', w['umowa']], ['Staż', w['staz']], ['Umowa zlecenia', w['zlecenie']]] + w['kwalifikacje'])
 
 READ = {k[2:]: v for k, v in list(globals().items()) if k.startswith('r_')}

@@ -112,7 +112,7 @@ function openDoc(id){
  const hero=id==='dowod'&&d.screen
   ?`<div class="idcard"><div class="crop"><img src="${d.screen}" alt="mDowód: ${OS.imie} ${OS.nazwisko}">${window.LANG&&window.LANG!=='pl'?`<div class="valid idv">${svg('check')}Dokument ważny</div>`:''}</div></div>`
   :`<div class="bigcard" style="background-image:url(${d.img})">${faceHTML(d)}</div><div class="valid">${svg('check')}Dokument ważny</div><div class="ui"><div class="rows" style="padding-top:2px">${rowsH(d.rows)}</div></div>`;
- const q=id==='dowod'?[['scan','Potwierdź swoje dane','qr'],['id','Dane dowodu','data'],['shield','Zastrzeż PESEL','pesel'],['dots','Zapytaj asystenta','ask']]
+ const q=id==='dowod'?[['scan','Potwierdź swoje dane','qr'],['shield',OS.pesel&&OS.pesel.zastrz?'Twój PESEL':'Zastrzeż PESEL','pesel'],['alert','Zgubiony dowód','lost'],['dots','Zapytaj asystenta','ask']]
                      :[['scan','Potwierdź dane','qr'],['doc','Szczegóły','data'],['shield','Zgubiony portfel','lost'],['dots','Zapytaj asystenta','ask']];
  det.innerHTML=`<div style="height:${top}px;flex:none"></div><div class="nav"><button class="back" id="dclose">${svg('back')}Wróć</button><b>${d.name}</b><span></span></div>
   <div class="clock" id="dclock"></div>
@@ -123,7 +123,7 @@ function openDoc(id){
   const a=b.dataset.a;
   if(a==='qr'){qrFlow({doc:id});return}
   if(a==='data')$('#qrbox').innerHTML=`<div class="ui"><div class="rows" style="padding-top:4px">${rowsH(d.rows)}</div></div>`;
-  if(a==='pesel'||a==='lost'){det.classList.remove('on');startTopic(a==='pesel'?'Zastrzeż mój PESEL':rodz('Zgubiłam portfel','Zgubiłem portfel'))}
+  if(a==='pesel'||a==='lost'){det.classList.remove('on');startTopic(a==='pesel'?(OS.pesel&&OS.pesel.zastrz?'Czy mój PESEL jest zastrzeżony?':'Zastrzeż mój PESEL'):rodz('Zgubiłam portfel','Zgubiłem portfel'))}
   if(a==='ask'){det.classList.remove('on');startTopic(OS.ask[id]||'Opowiedz mi o tym dokumencie')}
  });
 }
@@ -228,7 +228,7 @@ app.addEventListener('scroll',()=>{if(app.scrollTop||app.scrollLeft){app.scrollT
 function openTodo(){
  const t=$('#todo');
  t.querySelector('.tl').innerHTML=TILES.map((x,i)=>`<button data-i="${i}" class="${x.u?'urgent':''}"><span class="ti">${svg(x.i)}</span><span class="tx"><b>${x.h}</b><small>${x.d}</small><em>${x.s||''}</em></span>${svg('chev')}</button>`).join('');
- t.querySelectorAll('.tl button').forEach(b=>b.onclick=()=>{const x=TILES[+b.dataset.i];closeTodo();setTimeout(()=>startTopic(x.q||x.h,()=>S[x.k]()),180)});
+ t.querySelectorAll('.tl button').forEach(b=>b.onclick=()=>{const x=TILES[+b.dataset.i];closeTodo();setTimeout(()=>startTopic(x.q||x.h,()=>S[x.k](x.p)),180)});
  app.classList.add('todo');t.setAttribute('aria-hidden','false');
 }
 function closeTodo(){app.classList.remove('todo');$('#todo').setAttribute('aria-hidden','true')}
