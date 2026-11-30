@@ -109,7 +109,7 @@ const GMINY={
     potem:'Gotowe. Dam Ci znać, gdy projekt przyłącza będzie do uzgodnienia.',
     spotkanieTyt:'Zebranie wiejskie o kanalizacji',spotkanieKiedy:'07.01.2027, godz. 18:00',spotkanieGdzie:'świetlica w Lipowcu Kolonii',spotkaniePrzyp:'07.01, 16:00',spotkaniePyt:'możesz wysłać teraz, odpowie projektant sieci',
     przyp:['08.01.2027, 9:00','deklaracja przyłączenia do 15.01.2027']}],
-  umowy:[['Drogbud sp. z o.o.','4,82 mln zł','3 umowy na drogi, przetargi, po 1 ofercie'],['Eko-Wywóz sp. z o.o.','2,10 mln zł','odbiór odpadów, przetarg, 2 oferty'],['Lipa Media','186 tys. zł','biuletyn „Wieści Lipowieckie”, zamówienie z wolnej ręki'],['Kancelaria radcy prawnego','96 tys. zł','obsługa urzędu, zapytanie ofertowe']],
+  umowy:[['Drogbud sp. z o.o.','4,82 mln zł','3 umowy na drogi, przetargi, po 1 ofercie'],['Eko-Wywóz sp. z o.o.','2,10 mln zł','odbiór odpadów, przetarg, 2 oferty'],['Lipa Media','186 tys. zł','biuletyn „Wieści Lipowieckie”, zamówienie z wolnej ręki'],['Kancelaria radcy prawnego','96 tys. zł','obsługa urzędu, zapytanie ofertowe'],['Remontbud Małopolska sp. z o.o.','1,38 mln zł','remont szkoły w Woli, przetarg, 2 oferty'],['Zieleń-Serwis sp. z o.o.','742 tys. zł','utrzymanie zieleni i skwerów, przetarg, 3 oferty'],['Inwest-Projekt Biuro Projektowe','618 tys. zł','dokumentacja kanalizacji, zapytanie ofertowe'],['Energo-Lux sp. z o.o.','540 tys. zł','oświetlenie ulic, przetarg, 1 oferta'],['Zimowe Drogi sp. j.','402 tys. zł','zimowe utrzymanie dróg, przetarg, 2 oferty'],['Gminny Zakład Komunalny sp. z o.o.','380 tys. zł','spółka gminy, zlecenie in-house']],
   darczyncy:{komitet:'KWW Razem dla Lipowca (wybory 2024)',suma:'48 600 zł od 21 osób',najwieksze:[['Członek zarządu Drogbud sp. z o.o.','12 000 zł'],['Właściciel Lipa Media','8 000 zł'],['Pozostałe 19 wpłat','28 600 zł']]},
   nabory:[['Inspektor ds. zamówień publicznych','Urząd Gminy','do 14.12.2026'],['Nauczyciel matematyki','SP w Lipowcu','do 21.12.2026'],['Kierowca, operator koparki','Gminny Zakład Komunalny sp. z o.o.','do 30.12.2026']],
   naborStat:'W 2026 r. 11 naborów, w 7 z nich zgłosiła się jedna osoba.',
@@ -924,12 +924,10 @@ function gminaInit(){
   // gLiczby (budżet) jest w budzet.js
   async gUmowy(){
    await info({icon:'db',title:'Najwięksi wykonawcy w 2026 r.',source:'Centralny Rejestr Umów jednostek sektora finansów publicznych (dane fikcyjne)',
-    rows:GM.umowy.map(([k,v,o])=>[k+'<small class="gsm">'+o+'</small>',v])});
-   await say('W dwóch z trzech przetargów drogowych wpłynęła tylko jedna oferta. Mogę pokazać obok darczyńców komitetów wyborczych z jawnych sprawozdań PKW.');
-   chips([{label:'Pokaż darczyńców komitetów',go:async()=>{
-    await info({icon:'doc',title:'Wpłaty na komitet wójta',source:'Sprawozdanie finansowe komitetu, PKW (dane fikcyjne)',rows:[['Komitet',GM.darczyncy.komitet],['Razem',GM.darczyncy.suma],...GM.darczyncy.najwieksze],
-     note:'To nie jest dowód nieprawidłowości. Pokazuję jawne dane obok siebie, ocena należy do Ciebie.'});
-   }},{label:'Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),go:S.gLiczby}]);
+    rows:GM.umowy.map(([k,v,o])=>[k+'<small class="gsm">'+o+'</small>',v]),
+    note:'Wszystkie umowy znajdziesz w <a href="https://crur.mf.gov.pl/" target="_blank" rel="noopener">Centralnym Rejestrze Umów</a>.'});
+   await say('W dwóch z trzech przetargów drogowych wpłynęła tylko jedna oferta.');
+   chips([{label:'Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),go:S.gLiczby}]);
   },
   async gNabory(){
    await info({icon:'bell',title:'Otwarte nabory w gminie',source:GM.bip+', spółki gminne',rows:GM.nabory.map(([s,g,t])=>[s+'<small class="gsm">'+g+'</small>',t]),flag:GM.naborStat});
