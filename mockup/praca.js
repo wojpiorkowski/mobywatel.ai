@@ -12,7 +12,6 @@ const PRACE={
   menu:[['doc','E-teczka',[
     ['pHistoria','clock','Historia zatrudnienia','4 okresy z ZUS, świadectwa pracy','Pokaż moją historię zatrudnienia'],
     ['pKwalif','id','Kwalifikacje i uprawnienia','4 pozycje · przekażesz znakiem mObywatela','Jakie mam kwalifikacje?'],
-    ['pWolont','check','Wolontariat','2 potwierdzone · do CV','Mój wolontariat'],
     ['pEmerytura','coin','Emerytura','wiek emerytalny 60 lat, 03.02.2029','Ile będę miała emerytury?']]],
    ['shield','Zanim podpiszesz, gdy coś się zmienia',[
     ['pUmowa','doc','Sprawdź pracodawcę i umowę','rejestry i ile dostaniesz na rękę','Dostałam ofertę pracy, sprawdź umowę'],
@@ -24,7 +23,6 @@ const PRACE={
    ['Nauczyciel dyplomowany','akt nadania, Lubelski Kurator Oświaty, 2011'],['Egzaminator maturalny','matematyka, ewidencja OKE w Krakowie, od 2012']],
   kwalifSrc:'POL-on (dyplomy uczelni), System Informacji Oświatowej, ewidencja egzaminatorów OKE (dane fikcyjne)',
   przekazLabel:'Przekaż pracodawcy',przekazOdbiorca:'Akademia Matura sp. z o.o. (przykład)',
-  wolont:[['Świetlica w Lipowcu Kolonii','korepetycje z matematyki, 46 h w 2026 r.'],['OSP Lipowiec','festyn rodzinny, 12 h w 2026 r.']],
   oferta:{firma:'Akademia Matura sp. z o.o.',co:'zajęcia przygotowujące do matury z matematyki',umowa:'umowa zlecenia',stawka:'80 zł za godzinę',zl:80,godz:20,brutto:1600,zdrowotna:144,pit:154,netto:1300,
    krs:[['KRS','aktywna od 2015 r., bez upadłości i likwidacji'],['Biała lista VAT','czynny podatnik, rachunek z umowy jest na liście'],['Zaległości','brak wpisów w rejestrach dłużników (stan na dziś)']]},
   emerytura:{rows:[['Wiek emerytalny','60 lat, 03.02.2029'],['Składki','512 300 zł'],['Kapitał początkowy','98 700 zł'],['W wieku 60 lat','ok. 3 980 zł brutto'],['W wieku 62 lat','ok. 4 730 zł brutto'],['W wieku 65 lat','ok. 6 120 zł brutto']],
@@ -35,16 +33,16 @@ const PRACE={
  /* Jan: jednoosobowa firma instalacyjna z dwoma pracownikami; dane zgodne z serwer/persony.py (CEIDG, emerytura) */
  jan:{
   pracodawca:'Wiśniewski Instalacje',stanowisko:'własna firma, instalacje sanitarne i grzewcze',
-  alert:'Badania pracownika do 08.01',f:[['Forma','jednoosobowa działalność'],['Od','03.2012']],
+  alert:'Świadectwo G3 do 12.01',f:[['Forma','jednoosobowa działalność'],['Od','03.2012']],
   rows:[['Firma','Wiśniewski Instalacje Jan Wiśniewski'],['Forma','jednoosobowa działalność (CEIDG)'],['Działa od','03.2012'],['NIP','679 234 56 79'],['Podatek','liniowy od 01.2026'],['Pracownicy','2 osoby']],
   zrodlo:'CEIDG, ZUS, KSeF (dane fikcyjne)',
   menu:[['doc','E-teczka firmy',[
     ['pHistoria','clock','Historia zawodowa','etat, potem własna firma · z ZUS','Pokaż moją historię zawodową'],
     ['pKwalif','id','Kwalifikacje i uprawnienia','4 pozycje · jedna wygasa w styczniu','Jakie mam uprawnienia?'],
-    ['pPracownicy','check','Twoi pracownicy','2 osoby · badania okresowe do 08.01','Co muszę zrobić dla moich pracowników?'],
+    ['pPracownicy','check','Twoi pracownicy','2 osoby zgłoszone w ZUS','Kogo mam zgłoszonego w ZUS?'],
     ['pEmerytura','coin','Emerytura','prognoza przy składkach przedsiębiorcy','Ile będę miał emerytury?']]],
    ['shield','Zanim podpiszesz, gdy coś się zmienia',[
-    ['pKontrahent','doc','Sprawdź kontrahenta','zlecenie podwykonawcze na 48 000 zł netto','Dostałem zlecenie, sprawdź kontrahenta'],
+    ['pKontrahent','doc','Sprawdź kontrahenta','dodaj umowę, sprawdzę firmę w KRS i rejestrach','Dostałem zlecenie, sprawdź kontrahenta'],
     ['pChoroba','alert','Gdy zachorujesz','zasiłek, składki, kto poprowadzi firmę','Co, jeśli zachoruję i nie będę mógł pracować?']]],
    // zlecenia od miasta przeniesione z „Mojej gminy”: to sprawa firmy, nie mieszkańca
    ['bell','Zlecenia dla Twojej firmy',[
@@ -52,10 +50,10 @@ const PRACE={
   historia:[['09.2002–06.2005','Instal-Bud sp. z o.o., monter instalacji, umowa o pracę'],['07.2005–02.2012','Ciepło-Serwis s.c., monter, od 2009 r. brygadzista'],['03.2012–obecnie','własna firma: Wiśniewski Instalacje']],
   historiaNote:'Świadectwa pracy z obu firm są w Twoich plikach. Okres prowadzenia firmy ZUS liczy z Twoich deklaracji.',
   kwalif:[['Świadectwo kwalifikacyjne G1 (elektryczne), eksploatacja','ważne do 14.06.2029'],['Świadectwo kwalifikacyjne G3 (gazowe), eksploatacja i dozór','ważne do 12.01.2027'],['Certyfikat F-gazowy (klimatyzacje)','UDT, bezterminowy'],['Mistrz w zawodzie monter instalacji','Izba Rzemieślnicza w Krakowie, 2014']],
-  kwalifSrc:'Centralny rejestr świadectw kwalifikacyjnych, UDT, Izba Rzemieślnicza (dane fikcyjne)',
+  kwalifSrc:'Twoje skany świadectw i dyplomu (G1, G3, mistrz), Centralny Rejestr Operatorów UDT (F-gazy) (dane fikcyjne)',
   kwalifFlag:'Świadectwo G3 wygasa 12.01.2027. Bez niego nie zrobisz przeglądów instalacji gazowych ani nie złożysz oferty w takim przetargu.',
-  kwalifAkcja:['Zapisz mnie na egzamin G3','pEgzamin'],przekazLabel:'Przekaż zamawiającemu',przekazOdbiorca:'Zarząd Budynków Komunalnych w Krakowie (przykład)',
-  pracownicy:[['Paweł Mazur, monter','umowa o pracę od 04.2019; badania okresowe do <b>08.01.2027</b>; urlop: zostało 12 z 26 dni'],['Kamil Nowicki, pomocnik','umowa zlecenia od 09.2026; szkolenie BHP wstępne zrobione']],
+  kwalifAkcja:['Jak przedłużyć G3?','pEgzamin'],przekazLabel:'Przekaż zamawiającemu',przekazOdbiorca:'Zarząd Budynków Komunalnych w Krakowie (przykład)',
+  pracownicy:[['Paweł Mazur','zgłoszony do ubezpieczeń od 04.2019, umowa o pracę'],['Kamil Nowicki','zgłoszony do ubezpieczeń od 09.2026, umowa zlecenia']],
   oferta:{firma:'Budmax Inwestycje sp. z o.o.',co:'instalacje wodne i c.o. w budynku mieszkalnym na Prokocimiu, jako podwykonawca',kwota:'48 000 zł netto',termin:'płatność 90 dni od faktury',inwestor:'Prokocim Park sp. z o.o.',
    krs:[['KRS','aktywna od 2021 r., kapitał 5 000 zł, zarząd zmieniany 2 razy w 2026 r.'],['Biała lista VAT','czynny podatnik, rachunek jest na liście'],['Krajowy Rejestr Zadłużonych','<b>otwarte postępowanie restrukturyzacyjne</b> (09.2026)']]},
   emerytura:{rows:[['Wiek emerytalny','65 lat, 12.05.2048'],['Konto w ZUS','386 940 zł'],['Subkonto','72 410 zł'],['Składki od 2012 r.','od najniższej podstawy dla firm'],['W wieku 65 lat','ok. 4 380 zł brutto'],['W wieku 67 lat','ok. 5 200 zł brutto'],['W wieku 70 lat','ok. 6 740 zł brutto']],
@@ -96,7 +94,7 @@ function pracaInit(){
  const O=PR.oferta,emerQ='Ile będę '+rodz('miała','miał')+' emerytury?';
  Object.assign(S,{
   async pHistoria(){
-   await info({icon:'clock',title:PR.pracownicy?'Historia zawodowa':'Historia zatrudnienia',source:'ZUS, e-Akta (dane fikcyjne)',rows:PR.historia,note:PR.historiaNote});
+   await info({icon:'clock',title:PR.pracownicy?'Historia zawodowa':'Historia zatrudnienia',source:'ZUS (dane fikcyjne)',rows:PR.historia,note:PR.historiaNote});
    chips([{label:'Kwalifikacje i uprawnienia',go:S.pKwalif},{label:emerQ,go:S.pEmerytura}]);
   },
   async pKwalif(){
@@ -111,23 +109,13 @@ function pracaInit(){
    });
   },
   async pEgzamin(){
-   await say('Świadectwo przedłużysz, zdając egzamin przed komisją kwalifikacyjną. Najbliższe wolne terminy w Krakowie są przed 12 stycznia.');
-   await confirmCard({icon:'id',title:'Egzamin kwalifikacyjny G3',source:'Komisja kwalifikacyjna, Kraków (dane fikcyjne)',
-    rows:[['Grupa','G3 (gazowe), eksploatacja i dozór'],['Termin','04.01.2027, 9:00'],['Miejsce','ul. Lubicz 25, Kraków'],['Opłata','ok. 280 zł, tutaj przez ePłatności'],['Dokumenty','dane z mDowodu i obecne świadectwo pobiorę z rejestru']],
-    label:'Zapisz i zapłać',then:()=>result({title:'Zapisano na egzamin',source:'Potwierdzenie wpłaty w Twoich sprawach',rows:[['Kiedy','04.01.2027, 9:00'],['Przypomnienie','03.01, 18:00'],['Nowe świadectwo','trafi tu po egzaminie, ważne 5 lat']]})});
-  },
-  async pWolont(){
-   await info({icon:'check',title:'Wolontariat',source:'Potwierdzenia organizacji (dane fikcyjne)',rows:PR.wolont,note:'Godziny potwierdziły organizacje. Możesz dołączyć je do CV albo e-teczki jako doświadczenie.'});
-   chips([{label:'Dodaj do e-teczki',go:()=>result({title:'Dodano do e-teczki',rows:[['Wolontariat','58 h w 2026 r.'],['Widoczne','w CV z mObywatela']]})},{label:'Pobierz zaświadczenie',go:()=>result({title:'Zaświadczenie gotowe',rows:[['Plik','Zaświadczenie o wolontariacie 2026.pdf'],['Gdzie','w Twoich plikach']]})}]);
+   await say('Świadectwo przedłużysz, zdając egzamin przed komisją kwalifikacyjną. Komisje działają przy stowarzyszeniach technicznych, a zapisujesz się bezpośrednio u nich, z obecnym świadectwem. W aplikacji przypomnę Ci o terminie.');
+   chips([{label:'Przypomnij o świadectwie G3',go:()=>result({title:'Przypomnienie ustawione',rows:[['Kiedy','14.12.2026, 9:00, czyli 4 tygodnie przed końcem ważności'],['O czym','świadectwo G3 ważne do 12.01.2027']]})},{label:'Na razie wystarczy'}]);
   },
   async pPracownicy(){
-   await info({icon:'check',title:'Twoi pracownicy',source:'ZUS (zgłoszenia do ubezpieczeń), e-Akta pracownicze (dane fikcyjne)',rows:PR.pracownicy,
-    flag:'Pawłowi kończą się badania okresowe 08.01.2027. Bez aktualnego orzeczenia nie możesz dopuścić go do pracy.'});
-   await say('Mogę wystawić skierowanie na badania. Paweł dostanie je w aplikacji, a przychodnia medycyny pracy elektronicznie.');
-   chips([{label:'Wystaw skierowanie na badania',go:()=>confirmCard({icon:'doc',title:'Skierowanie na badania okresowe',source:'Pracodawca: '+PR.rows[0][1],
-     rows:[['Pracownik','Paweł Mazur, monter instalacji'],['Rodzaj','badania okresowe'],['Warunki pracy','praca na wysokości do 3 m, lutowanie, kierowanie autem firmowym'],['Gdzie','przychodnia medycyny pracy, z którą masz umowę'],['Koszt','pokrywa pracodawca']],
-     label:'Podpisz i wyślij',then:()=>result({title:'Skierowanie wysłane',rows:[['Do','Paweł Mazur i przychodnia medycyny pracy'],['Przypomnienie','dam Ci znać, gdy orzeczenie wróci do e-akt']]})})},
-    {label:'Na razie wystarczy'}]);
+   await info({icon:'check',title:'Twoi pracownicy',source:'ZUS, zgłoszenia do ubezpieczeń (dane fikcyjne)',rows:PR.pracownicy,
+    note:'Tu widać to, co jest w ZUS. Badania, urlopy i szkolenia BHP prowadzisz w dokumentacji pracowniczej firmy, państwo tych danych nie zbiera.'});
+   chips([{label:'Gdy zachorujesz',go:S.pChoroba},{label:'Na razie wystarczy'}]);
   },
   async pEmerytura(){
    const E=PR.emerytura;
@@ -191,7 +179,7 @@ function pracaInit(){
  // trasy tylko do spraw, które ma bieżąca osoba (np. „zwolnienie” to u Ewy utrata pracy, u Jana choroba)
  const klucze=new Set(PR.menu.flatMap(g=>g[2].map(x=>x[0])));
  const TRASY=[[/kwalifikac|uprawnien|pierwsz\w* pomoc|egzamin|\bg3\b/,'pKwalif'],[/histori\w* (zatrudnienia|zawodow)|swiadectw\w* pracy/,'pHistoria'],
-  [/wolontaria/,'pWolont'],[/pracownik|badani\w* okresow|skierowani\w* na badani/,'pPracownicy'],[/emerytur|ikze/,'pEmerytura'],
+  [/pracownik|badani\w* okresow|skierowani\w* na badani/,'pPracownicy'],[/emerytur|ikze/,'pEmerytura'],
   [/kontrahent|podwykonaw|sprawdz firm|dostalem zleceni/,'pKontrahent'],[/ofert\w* pracy|sprawdz umow|umow\w* zlecen|na reke|pracodawc/,'pUmowa'],
   [/chorob|zachoruj|\bl4\b|zwolnieni\w* lekarsk|pelnomocnik|zawies\w* (firm|dzialaln)/,'pChoroba'],[/strac\w* prac|zwolni|bezroboc|urzad pracy/,'pUtrata']];
  const _route=route;

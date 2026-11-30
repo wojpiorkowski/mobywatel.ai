@@ -12,7 +12,7 @@
  let T=qm?dn(+qm[1],+qm[2],+qm[3]):dn(t.getFullYear(),t.getMonth()+1,t.getDate());
  T=Math.min(Math.max(T,BAZA),KONIEC);
  const O=Math.floor((T-BAZA)/7)*7;                     // przesunięcie danych, w pełnych tygodniach
- const SW=['01-01','01-06','05-01','05-03','08-15','11-01','11-11','12-24','12-25','12-26'];
+ const SW=['01-01','01-06','05-01','05-03','08-15','11-01','11-11','12-24','12-25','12-26','12-31'];  // 31.12 nie jest świętem, ale sesji ani terminów wtedy nie przesuwamy
  const md=n=>{const x=odDn(n);return String(x.getUTCMonth()+1).padStart(2,'0')+'-'+String(x.getUTCDate()).padStart(2,'0')};
  const roboczy=n=>{const w=odDn(n).getUTCDay();return w>0&&w<6&&!SW.includes(md(n))};
  // dzień roboczy, który po przesunięciu wypadłby w święto, idzie na następny dzień roboczy (sesja rady nie w Wigilię)

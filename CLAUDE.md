@@ -13,6 +13,8 @@ Rozmawiamy, piszemy komentarze, nazwy i commity **po polsku**, tak jak w kodzie 
   Brak zależności: sama biblioteka standardowa Pythona 3.9+, front to czysty HTML/CSS/JS bez budowania.
 - `python3 testy/smoke.py`: test dymny, uruchamia serwer bez kluczy API na wolnym porcie i sprawdza najważniejsze adresy.
   Uruchamia go też hook `SessionStart` (`.claude/hooks/session-start.sh`).
+- `python3 testy/sciezki.py`: test ścieżek trybu klikalnego (Playwright, kilka minut): każda sugestia, sprawa, koperta i przycisk w panelach obu osób;
+  szuka danych z prototypu bazowego (Marta Kowalska), odpowiedzi „Tego w tej wersji jeszcze nie załatwię” i błędów JS. Scenariusze w `scenarios.js` biorą dane z `OS` (osoby.js).
 - Bez kluczy aplikacja działa w trybie skryptowym (gotowe scenariusze z `mockup/scenarios.js`), jak na mobywatel.ai.
   Asystent AI wymaga `OPENAI_API_KEY` (domyślnie), `ANTHROPIC_API_KEY` z `PROVIDER=anthropic` albo `PROVIDER=zgodny`
   z `OPENAI_BASE_URL` i `MODEL` (dowolne API zgodne z OpenAI Chat Completions, np. Bielik w vLLM/Ollama). Pełna lista zmiennych w README.md.

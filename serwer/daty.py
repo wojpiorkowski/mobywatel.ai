@@ -15,7 +15,7 @@ DZIS = min(max(_dzis(), BAZA), KONIEC)                         # prawdziwe dziś
 O = datetime.timedelta(days=(DZIS - BAZA).days // 7 * 7)      # przesunięcie danych, w pełnych tygodniach
 BAZOWY = DZIS - O                                              # ten sam dzień w kalendarzu danych
 
-SW = {(1, 1), (1, 6), (5, 1), (5, 3), (8, 15), (11, 1), (11, 11), (12, 24), (12, 25), (12, 26)}
+SW = {(1, 1), (1, 6), (5, 1), (5, 3), (8, 15), (11, 1), (11, 11), (12, 24), (12, 25), (12, 26), (12, 31)}  # 31.12 nie jest świętem, ale sesji ani terminów wtedy nie przesuwamy
 def roboczy(x): return x.weekday() < 5 and (x.month, x.day) not in SW
 def na_roboczy(x):
     while not roboczy(x): x += datetime.timedelta(days=1)

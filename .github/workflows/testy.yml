@@ -1,4 +1,5 @@
-# Sprawdzenia przy każdym PR-ze i pushu do main: lint Pythona (ruff), składnia JS (node --check) i test dymny serwera (bez kluczy API).
+# Sprawdzenia przy każdym PR-ze i pushu do main: lint Pythona (ruff), składnia JS (node --check), test dymny serwera (bez kluczy API)
+# i test ścieżek trybu klikalnego (Playwright: cudze dane, odpowiedzi „nie załatwię”, błędy JS).
 name: Lint i testy
 
 on:
@@ -37,3 +38,19 @@ jobs:
           python-version: '3.11'
       - name: Test dymny (bez kluczy API)
         run: python3 testy/smoke.py
+
+  sciezki:
+    name: Ścieżki trybu klikalnego
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright z Chromium
+        run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Każda sugestia, sprawa i przycisk obu osób (bez kluczy API)
+        run: python3 testy/sciezki.py
