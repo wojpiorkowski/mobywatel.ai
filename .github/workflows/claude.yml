@@ -1,13 +1,12 @@
 # Claude Code na subskrypcji Wojtka dla zgłoszeń z panelu „Poprawki do portalu”.
-# Nowe issue z etykietą z-portalu: Claude Code czyta je, w razie wątpliwości zadaje jedno pytanie w komentarzu,
-# a gdy wszystko jasne, wdraża poprawkę i otwiera PR. Odpowiedź Wojtka z „@claude” w komentarzu (issue albo PR) wznawia pracę.
+# Nowe zgłoszenia (etykieta z-portalu) zostają w repo jako issues, nic nie wdraża się samo: Wojtek woli zebrać poprawki
+# i zdecydować, kiedy je wdrożyć (30.11.2026). Wdrożenie rusza dopiero komentarzem Wojtka z „@claude” w issue albo PR;
+# wtedy Claude Code wdraża poprawkę na gałęzi albo dopytuje. Drugą drogą jest „sprawdź zgłoszenia” w projekcie Claude.
 # Subskrypcja jest tu dozwolona, bo działa niezmieniony Claude Code (oficjalna akcja anthropics/claude-code-action),
 # a nie cudza aplikacja. Wymaga sekretu CLAUDE_CODE_OAUTH_TOKEN (z `claude setup-token`) i zainstalowanej aplikacji Claude na GitHubie.
 name: Claude do zgłoszeń
 
 on:
-  issues:
-    types: [labeled]
   issue_comment:
     types: [created]
   pull_request_review_comment:
@@ -25,40 +24,6 @@ concurrency:   # jedna praca naraz na zgłoszenie, kolejne komentarze czekają
   cancel-in-progress: false
 
 jobs:
-  zgloszenie:   # nowe issue z panelu
-    if: github.event_name == 'issues' && github.event.label.name == 'z-portalu' && github.event.sender.login == 'wojpiorkowski'
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - name: Czy jest token subskrypcji
-        id: t
-        env:
-          T: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: if [ -n "$T" ]; then echo "jest=tak" >> "$GITHUB_OUTPUT"; else echo "::notice::Brak sekretu CLAUDE_CODE_OAUTH_TOKEN, pomijam."; fi
-      - uses: actions/checkout@v4
-        if: steps.t.outputs.jest == 'tak'
-        with:
-          fetch-depth: 1
-      - uses: anthropics/claude-code-action@v1
-        if: steps.t.outputs.jest == 'tak'
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          # bez tego akcja zostawia tylko gałąź i link „Create PR”
-          claude_args: '--allowedTools "Bash(gh pr create:*),Bash(gh pr view:*),Bash(python3 testy/smoke.py),Bash(node --check:*)"'
-          label_trigger: z-portalu
-          track_progress: true
-          prompt: |
-            To zgłoszenie (issue #${{ github.event.issue.number }}) Wojtek wysłał z panelu „Poprawki do portalu” w prototypie mObywatel.ai.
-            Pracuj po polsku i według CLAUDE.md. Zgłoszenie ze stopką „notatka bez AI” to surowa notatka: tytuł i opis napisał Wojtek
-            sam, a niżej jest kontekst ekranu (adres, osoba, fragment tekstu) i ewentualnie zrzut z zaznaczonym elementem.
-            1. Ustal, co dokładnie ma się zmienić i gdzie w kodzie. Drobiazgi rozstrzygnij sam.
-            2. Jeśli bez odpowiedzi Wojtka naprawdę nie da się zrobić tego dobrze, zadaj jedno konkretne pytanie (z propozycją
-               domyślnej odpowiedzi) i zakończ. Dopisz, że odpowiada komentarzem zaczynającym się od @claude.
-            3. W przeciwnym razie wdroż najmniejszą zmianę, która to załatwia, podbij wersję zmienionego pliku w mockup/index.html,
-               uruchom `python3 testy/smoke.py` i `node --check` na zmienionych plikach JS, a potem otwórz PR poleceniem `gh pr create --base main` z „Closes #${{ github.event.issue.number }}” w opisie
-               (sam link „Create PR” nie wystarczy, Wojtek chce gotowe PR-y).
-            Nie wywołuj /api/agent, /api/stt ani /api/tts i nie dotykaj sekretów ani workflowów.
-
   odpowiedz:   # Wojtek pisze „@claude …” w issue albo PR
     if: >-
       github.event.sender.login == 'wojpiorkowski' &&
@@ -80,5 +45,3 @@ jobs:
         if: steps.t.outputs.jest == 'tak'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          # bez tego akcja zostawia tylko gałąź i link „Create PR”
-          claude_args: '--allowedTools "Bash(gh pr create:*),Bash(gh pr view:*),Bash(python3 testy/smoke.py),Bash(node --check:*)"'
