@@ -116,6 +116,13 @@ i `KOD_DOSTEPU` (dowolne hasło do panelu). Worker przyjmuje tylko zapytania z `
 z poprawnym kodem. Przycisk pokazuje się po wejściu na podgląd z `?poprawki=1` (przeglądarka to zapamiętuje, `?poprawki=0` chowa);
 przy pierwszym otwarciu panel prosi o adres Workera i kod dostępu.
 
+**Claude Code na subskrypcji do zgłoszeń** (workflow `.github/workflows/claude.yml`, oficjalna akcja `anthropics/claude-code-action@v1`):
+każde nowe issue `z-portalu` uruchamia Claude Code, który w razie wątpliwości pyta w komentarzu, a gdy wszystko jasne, wdraża poprawkę jako PR.
+Odpowiedź w komentarzu zaczynająca się od `@claude` (w issue albo PR) wznawia pracę. Zużywa limity subskrypcji, nie API.
+Jednorazowo: zainstaluj aplikację [Claude na GitHubie](https://github.com/apps/claude) w tym repozytorium, w terminalu z Claude Code
+uruchom `claude setup-token` (loguje przez przeglądarkę i wypisuje token) i dodaj go jako sekret repozytorium `CLAUDE_CODE_OAUTH_TOKEN`.
+Bez sekretu workflow niczego nie robi.
+
 **Lokalnie** w `.env`: `POPRAWKI=1`, `GITHUB_TOKEN` i (dla czatu z Claude) `ANTHROPIC_API_KEY`; wtedy panel rozmawia z serwerem prototypu.
 
 ## Polskie modele (Bielik, PLLuM i inne)
