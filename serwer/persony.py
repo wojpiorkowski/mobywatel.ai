@@ -135,7 +135,7 @@ PERSONY['ewa'] = dict(
 
 # Moja praca (e-teczka) Ewy; odpowiednik mockup/praca.js
 PERSONY['ewa']['praca'] = dict(
-    pracodawca='Szkoła Podstawowa w Lipowcu', stanowisko='nauczycielka matematyki', umowa='umowa o pracę na czas nieokreślony', od='01.09.2001', staz='33 lata', wymiar='pełny etat',
+    pracodawca='Szkoła Podstawowa w Lipowcu', stanowisko='nauczycielka matematyki', umowa='mianowanie (Karta Nauczyciela), nauczycielka dyplomowana', od='01.09.2001', staz='33 lata', wymiar='pełny etat',
     zlecenie='Lingwa Plus sp. z o.o., korepetycje online z matematyki, umowa zlecenia od 01.10.2026',
     historia=[['09.1993–08.2001', 'SP nr 24 w Lublinie, umowa o pracę'], ['09.2001–obecnie', 'SP w Lipowcu, umowa o pracę'], ['07.2015–08.2015', 'Biuro Turystyki Lato sp. z o.o., umowa zlecenia'],
               ['10.2026–obecnie', 'Lingwa Plus sp. z o.o., umowa zlecenia']],
