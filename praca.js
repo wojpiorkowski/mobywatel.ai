@@ -3,30 +3,34 @@
    Menu karty pochodzi z danych osoby: Ewa ma etat w szkole, Jan prowadzi firmę, więc pokazują inne sprawy. */
 const PRACE={
  ewa:{
-  pracodawca:'Szkoła Podstawowa w Lipowcu',stanowisko:'nauczycielka matematyki',awans:'nauczycielka dyplomowana',od:'01.09.1993',staz:'33 lata',wymiar:'pełny etat (18 godzin przy tablicy)',
-  alert:'Pierwsza pomoc do 15.03.2027',f:[['Stanowisko','nauczycielka dyplomowana'],['Staż','33 lata']],
-  rows:[['Pracodawca','Szkoła Podstawowa w Lipowcu'],['Stanowisko','nauczycielka matematyki'],['Stopień awansu','nauczycielka dyplomowana'],['Zatrudnienie od','01.09.1993'],['Wymiar','pełny etat (18 godzin przy tablicy)']],
+  // te same pola, co u każdego pracownika (ZUS, umowa); stopień awansu jest w kwalifikacjach, nie tutaj
+  pracodawca:'Szkoła Podstawowa w Lipowcu',stanowisko:'nauczycielka matematyki',od:'01.09.1993',staz:'33 lata',
+  f:[['Stanowisko','nauczycielka matematyki'],['Staż','33 lata']],
+  rows:[['Pracodawca','Szkoła Podstawowa w Lipowcu'],['Stanowisko','nauczycielka matematyki'],['Umowa','umowa o pracę na czas nieokreślony'],['Zatrudnienie od','01.09.2001 (staż od 01.09.1993)'],['Wymiar','pełny etat'],
+   ['Umowa zlecenia','Lingwa Plus sp. z o.o., korepetycje online z matematyki, od 01.10.2026']],
   zrodlo:'ZUS, System Informacji Oświatowej (dane fikcyjne)',
   menu:[['doc','E-teczka',[
-    ['pHistoria','clock','Historia zatrudnienia','3 okresy z ZUS, świadectwa pracy','Pokaż moją historię zatrudnienia'],
+    ['pHistoria','clock','Historia zatrudnienia','4 okresy z ZUS, świadectwa pracy','Pokaż moją historię zatrudnienia'],
     ['pKwalif','id','Kwalifikacje i uprawnienia','4 pozycje · przekażesz znakiem mObywatela','Jakie mam kwalifikacje?'],
     ['pWolont','check','Wolontariat','2 potwierdzone · do CV','Mój wolontariat'],
     ['pEmerytura','coin','Emerytura','wiek emerytalny 60 lat, 03.02.2029','Ile będę miała emerytury?']]],
    ['shield','Zanim podpiszesz, gdy coś się zmienia',[
     ['pUmowa','doc','Sprawdź pracodawcę i umowę','rejestry i ile dostaniesz na rękę','Dostałam ofertę pracy, sprawdź umowę'],
     ['pUtrata','alert','Gdy stracisz pracę','krok po kroku, bez przerwy w ubezpieczeniu','Co zrobić, gdy stracę pracę?'],
-    ['gNabory','bell','Praca w gminie','3 otwarte nabory','Jakie są nabory do pracy w gminie?']]]],
-  historia:[['09.1993–08.2001','SP nr 24 w Lublinie, nauczycielka'],['09.2001–obecnie','SP w Lipowcu, nauczycielka, od 2011 r. dyplomowana'],['07.2015–08.2015','Obóz językowy „Lato”, umowa zlecenia']],
-  historiaNote:'Świadectwa pracy z obu szkół są w Twoich plikach. Nowe świadectwo pracodawca doda tu sam.',
-  kwalif:[['Magister matematyki','UMCS, 1993'],['Studia podyplomowe z informatyki','UMCS, 2005'],['Kierownik wycieczek szkolnych','kurs, 2018'],['Pierwsza pomoc','ważne do 15.03.2027']],
-  kwalifSrc:'Rejestry uczelni (POL-on), ewidencja kursów (dane fikcyjne)',kwalifFlag:'Zaświadczenie z pierwszej pomocy wygasa 15.03.2027.',
-  kwalifAkcja:['Przypomnij o kursie pierwszej pomocy','pPrzypKurs'],przekazLabel:'Przekaż pracodawcy',przekazOdbiorca:'Lingwa Plus sp. z o.o. (przykład)',
+    ['gNabory','bell','Praca w gminie','6 otwartych naborów','Jakie są nabory do pracy w gminie?']]]],
+  historia:[['09.1993–08.2001','SP nr 24 w Lublinie, umowa o pracę'],['09.2001–obecnie','SP w Lipowcu, umowa o pracę'],['07.2015–08.2015','Biuro Turystyki Lato sp. z o.o., umowa zlecenia'],['10.2026–obecnie','Lingwa Plus sp. z o.o., umowa zlecenia']],
+  historiaNote:'Świadectwa pracy z obu szkół są w Twoich plikach. Nowe świadectwo pracodawca doda tu sam, a umowy zlecenia widać ze zgłoszeń do ZUS.',
+  kwalif:[['Magister matematyki','UMCS, 1993, z przygotowaniem pedagogicznym'],['Studia podyplomowe z informatyki','UMCS, 2005, uprawniają do nauczania informatyki'],
+   ['Nauczyciel dyplomowany','akt nadania, Lubelski Kurator Oświaty, 2011'],['Egzaminator maturalny','matematyka, ewidencja OKE w Krakowie, od 2012']],
+  kwalifSrc:'POL-on (dyplomy uczelni), System Informacji Oświatowej, ewidencja egzaminatorów OKE (dane fikcyjne)',
+  przekazLabel:'Przekaż pracodawcy',przekazOdbiorca:'Akademia Matura sp. z o.o. (przykład)',
   wolont:[['Świetlica w Lipowcu Kolonii','korepetycje z matematyki, 46 h w 2026 r.'],['OSP Lipowiec','festyn rodzinny, 12 h w 2026 r.']],
-  oferta:{firma:'Lingwa Plus sp. z o.o.',co:'korepetycje online z matematyki',umowa:'umowa zlecenia',stawka:'70 zł za godzinę',godz:20,brutto:1400,zdrowotna:126,pit:134,netto:1140,
+  oferta:{firma:'Akademia Matura sp. z o.o.',co:'zajęcia przygotowujące do matury z matematyki',umowa:'umowa zlecenia',stawka:'80 zł za godzinę',zl:80,godz:20,brutto:1600,zdrowotna:144,pit:154,netto:1300,
    krs:[['KRS','aktywna od 2015 r., bez upadłości i likwidacji'],['Biała lista VAT','czynny podatnik, rachunek z umowy jest na liście'],['Zaległości','brak wpisów w rejestrach dłużników (stan na dziś)']]},
   emerytura:{rows:[['Wiek emerytalny','60 lat, 03.02.2029'],['Składki','512 300 zł'],['Kapitał początkowy','98 700 zł'],['W wieku 60 lat','ok. 3 980 zł brutto'],['W wieku 62 lat','ok. 4 730 zł brutto'],['W wieku 65 lat','ok. 6 120 zł brutto']],
    note:'Każdy rok dłużej podnosi emeryturę, bo rośnie kapitał i skraca się średnie dalsze trwanie życia.',
-   przyp:['Przypomnij o wniosku',[['Kiedy','04.01.2029'],['O czym','wniosek o emeryturę (EMP) można złożyć od tego dnia']]]}
+   skladki:[['2026 (I–X)','18 260 zł'],['2025','21 480 zł'],['2024','20 310 zł'],['2023','18 750 zł'],['2022','16 900 zł']],
+   skladkiNote:'Składki na emeryturę płaci szkoła od pensji. Z umowy zlecenia w Lingwa Plus ich nie ma, bo pensja z etatu jest wyższa od minimalnej; jest tylko zdrowotna.'}
  },
  /* Jan: jednoosobowa firma instalacyjna z dwoma pracownikami; dane zgodne z serwer/persony.py (CEIDG, emerytura) */
  jan:{
@@ -56,10 +60,18 @@ const PRACE={
    krs:[['KRS','aktywna od 2021 r., kapitał 5 000 zł, zarząd zmieniany 2 razy w 2026 r.'],['Biała lista VAT','czynny podatnik, rachunek jest na liście'],['Krajowy Rejestr Zadłużonych','<b>otwarte postępowanie restrukturyzacyjne</b> (09.2026)']]},
   emerytura:{rows:[['Wiek emerytalny','65 lat, 12.05.2048'],['Konto w ZUS','386 940 zł'],['Subkonto','72 410 zł'],['Składki od 2012 r.','od najniższej podstawy dla firm'],['W wieku 65 lat','ok. 4 380 zł brutto'],['W wieku 67 lat','ok. 5 200 zł brutto'],['W wieku 70 lat','ok. 6 740 zł brutto']],
    note:'Prognoza zakłada, że do końca płacisz składki od najniższej podstawy. Wyższa podstawa to wyższa emerytura, ale też wyższe składki teraz. Wpłaty na IKZE odliczysz od dochodu także przy podatku liniowym, a przedsiębiorca ma wyższy limit.',
+   skladki:[['2026 (I–X)','10 100 zł'],['2025','11 000 zł'],['2024','9 750 zł'],['2023','9 330 zł'],['2022','7 860 zł']],
+   skladkiNote:'Płacisz od najniższej podstawy dla firm, więc co roku wpływa mniej więcej tyle samo; rośnie tylko z płacą minimalną.',
    przyp:['Przypomnij o wpłacie na IKZE',[['Kiedy',DATY.ikze().przyp+', 9:00'],['O czym','wpłata na IKZE do @31.12, odliczysz ją w PIT za '+DATY.ikze().rok+' r.']]]}
  }
 };
 const PR=PRACE[OS.id]||null;
+// mObywatel nie zna cudzych ofert ani umów: użytkownik sam dodaje plik (w pokazie można wziąć przykładową umowę)
+function dodajUmowe(tekst){return new Promise(async ok=>{
+ await say(tekst);
+ const plik=()=>{const f=document.createElement('input');f.type='file';f.accept='image/*,application/pdf';f.onchange=()=>{if(f.files[0]){addUser('Załącznik: '+f.files[0].name);ok(true)}};f.click()};
+ chips([{label:'Dodaj plik z umową',go:plik},{label:'Użyj przykładowej umowy (pokaz)',go:()=>ok(true)}]);
+})}
 if(PR)OS.docs.push({id:'praca',name:'Moja praca',img:'assets/card-praca.svg',sub:PR.pracodawca,alert:PR.alert,holder:(OS.imie+' '+OS.nazwisko).toUpperCase(),line:PR.stanowisko,
  f:PR.f,rows:[]});
 
@@ -89,7 +101,7 @@ function pracaInit(){
   },
   async pKwalif(){
    await info({icon:'id',title:'Kwalifikacje i uprawnienia',source:PR.kwalifSrc,rows:PR.kwalif,flag:PR.kwalifFlag});
-   chips([{label:PR.przekazLabel,go:S.pPrzekaz},{label:PR.kwalifAkcja[0],go:S[PR.kwalifAkcja[1]]}]);
+   chips([{label:PR.przekazLabel,go:S.pPrzekaz},PR.kwalifAkcja&&{label:PR.kwalifAkcja[0],go:S[PR.kwalifAkcja[1]]}].filter(Boolean));
   },
   async pPrzekaz(){
    await say('Co przekazać? Odbiorca zobaczy tylko to, co zaznaczysz.');
@@ -98,7 +110,6 @@ function pracaInit(){
      then:()=>result({title:'Kwalifikacje przekazane',rows:[['Pozycji',String(sel.length)],['Odbiorca',PR.przekazOdbiorca],['Historia','w Twoich sprawach']]})});
    });
   },
-  pPrzypKurs:()=>result({title:'Przypomnienie ustawione',rows:[['Kiedy','15.02.2027, 9:00'],['O czym','odnowienie kursu pierwszej pomocy']]}),
   async pEgzamin(){
    await say('Świadectwo przedłużysz, zdając egzamin przed komisją kwalifikacyjną. Najbliższe wolne terminy w Krakowie są przed 12 stycznia.');
    await confirmCard({icon:'id',title:'Egzamin kwalifikacyjny G3',source:'Komisja kwalifikacyjna, Kraków (dane fikcyjne)',
@@ -121,19 +132,27 @@ function pracaInit(){
   async pEmerytura(){
    const E=PR.emerytura;
    await info({icon:'coin',title:'Prognoza emerytury',source:'ZUS, informacja o stanie konta (dane fikcyjne)',rows:E.rows,note:E.note});
-   chips([{label:E.przyp[0],go:()=>result({title:'Przypomnienie ustawione',rows:E.przyp[1]})},{label:'Umów e-wizytę w ZUS',go:()=>say('Najbliższy wolny termin e-wizyty w ZUS to 7 grudnia o 10:30. Napisz „umów”, a zarezerwuję.')}]);
+   chips([{label:'Historia składek',go:S.pSkladki},E.przyp&&{label:E.przyp[0],go:()=>result({title:'Przypomnienie ustawione',rows:E.przyp[1]})},{label:'Umów e-wizytę w ZUS',go:()=>say('Najbliższy wolny termin e-wizyty w ZUS to 7 grudnia o 10:30. Napisz „umów”, a zarezerwuję.')}].filter(Boolean));
+  },
+  async pSkladki(){
+   const E=PR.emerytura;
+   await info({icon:'coin',title:'Historia składek na emeryturę',source:'ZUS, konto ubezpieczonego (dane fikcyjne)',rows:E.skladki,
+    note:E.skladkiNote+' Wszystkie lata i każdy miesiąc osobno zobaczysz na swoim koncie w <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>.'});
+   chips([{label:emerQ,go:S.pEmerytura},{label:'Na razie wystarczy'}]);
   },
   async pUmowa(){
-   await say(`Sprawdzę ofertę z Twojej skrzynki: ${O.firma}, ${O.co}, ${O.umowa}, ${O.stawka}.`);
+   if(!await dodajUmowe('Dodaj umowę albo ofertę, którą dostałaś (zdjęcie, skan albo PDF). Odczytam z niej firmę i warunki, a firmę sprawdzę w publicznych rejestrach.'))return;
+   await say(`Z umowy: ${O.firma}, ${O.co}, ${O.umowa}, ${O.stawka}.`);
    await info({icon:'shield',title:O.firma,source:'KRS, Biała lista VAT, rejestry dłużników (dane fikcyjne)',rows:O.krs,tone:'ok'});
    await info({icon:'coin',title:'Ile dostaniesz na rękę',source:'Wyliczenie uproszczone, stawki 2026',
-    rows:[['Miesięcznie',O.godz+' h × 70 zł = '+O.brutto+' zł brutto'],['Składki emerytalna i rentowa','nie, masz etat z pensją powyżej minimalnej'],['Składka zdrowotna (9%)','−'+O.zdrowotna+' zł'],['Zaliczka na PIT','−'+O.pit+' zł (koszty 20%)'],['Na rękę','<b>ok. '+O.netto+' zł</b>']],
+    rows:[['Miesięcznie',O.godz+' h × '+O.zl+' zł = '+O.brutto+' zł brutto'],['Składki emerytalna i rentowa','nie, masz etat z pensją powyżej minimalnej'],['Składka zdrowotna (9%)','−'+O.zdrowotna+' zł'],['Zaliczka na PIT','−'+O.pit+' zł (koszty 20%)'],['Na rękę','<b>ok. '+O.netto+' zł</b>']],
     note:'Karta Nauczyciela: dodatkowa praca nie może utrudniać obowiązków w szkole, a korepetycji dla własnych uczniów lepiej unikać.'});
    await say('Firma wygląda w rejestrach w porządku. W umowie sprawdź jeszcze termin płatności i okres wypowiedzenia.');
    chips([{label:'Przekaż kwalifikacje firmie',go:S.pPrzekaz},{label:'Na razie wystarczy'}]);
   },
   async pKontrahent(){
-   await say(`Sprawdzę zlecenie z Twojej skrzynki: ${O.firma}, ${O.co}, ${O.kwota}, ${O.termin}.`);
+   if(!await dodajUmowe('Dodaj umowę albo zlecenie od kontrahenta (zdjęcie, skan albo PDF). Odczytam z niej strony i warunki, a kontrahenta sprawdzę w publicznych rejestrach.'))return;
+   await say(`Z umowy: ${O.firma}, ${O.co}, ${O.kwota}, ${O.termin}.`);
    await info({icon:'shield',title:O.firma,source:'KRS, Biała lista VAT, Krajowy Rejestr Zadłużonych (dane fikcyjne)',rows:O.krs,
     flag:'Spółka jest w restrukturyzacji. To nie wyklucza współpracy, ale zwiększa ryzyko, że zapłata się opóźni.'});
    await info({icon:'doc',title:'Jak się zabezpieczyć',source:'Kodeks cywilny, ustawa o VAT (uproszczone)',
@@ -149,7 +168,12 @@ function pracaInit(){
   },
   async pUtrata(){
    await info({icon:'alert',title:'Gdy stracisz pracę',source:'Ustawa o rynku pracy, NFZ, karty usług gov.pl',
-    rows:[['Świadectwo pracy','pracodawca wystawia w dniu rozwiązania umowy, trafi do e-teczki'],['Ubezpieczenie zdrowotne','jeszcze 30 dni, potem przez urząd pracy'],['Rejestracja','online w urzędzie pracy, zalogujesz się mObywatelem'],['Zasiłek','gdy w ostatnich 18 miesiącach pracowałaś co najmniej 365 dni; liczy się od dnia rejestracji'],['Oferty w okolicy','nabory w urzędach i spółkach gminy, oferty z urzędu pracy']]});
+    rows:[['Wypowiedzenie','przy umowie na czas nieokreślony po 3 latach pracy 3 miesiące; odwołanie do sądu pracy w ciągu 21 dni od doręczenia, bez opłaty'],
+     ['Świadectwo pracy','pracodawca wystawia w dniu rozwiązania umowy, trafi do e-teczki'],['Pieniądze na koniec','ekwiwalent za niewykorzystany urlop; odprawa 1–3 pensji, gdy zwalnia Cię pracodawca z przyczyn niedotyczących pracownika'],
+     ['Ubezpieczenie zdrowotne','jeszcze 30 dni, potem przez urząd pracy'],['Rejestracja','online w urzędzie pracy, zalogujesz się mObywatelem; zasiłek liczy się od dnia rejestracji, więc nie zwlekaj'],
+     ['Zasiłek dla bezrobotnych','gdy w ostatnich 18 miesiącach pracowałaś co najmniej 365 dni; przy ponad 20 latach stażu 120% kwoty podstawowej, a po pięćdziesiątce wypłacany do 12 miesięcy'],
+     ['Dodatkowa umowa zlecenia','możesz ją dalej wykonywać, ale przychód powyżej połowy płacy minimalnej wyklucza status bezrobotnego']],
+    note:'Zarejestrujesz się na <a href="https://www.praca.gov.pl" target="_blank" rel="noopener">praca.gov.pl</a>, a pozostałe usługi urzędów pracy online opisuje <a href="https://www.gov.pl/web/gov/praca-portal-uslugowy-i-portal-informacyjny" target="_blank" rel="noopener">gov.pl</a>.'});
    chips(GM?[{label:'Nabory w gminie',go:S.gNabory},{label:'Na razie wystarczy'}]:[{label:'Na razie wystarczy'}]);
   },
   async pChoroba(){
