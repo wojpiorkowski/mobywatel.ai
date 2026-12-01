@@ -132,6 +132,21 @@ function panelOsob(){
  document.body.append(a);
 }
 panelOsob();
+/* na telefonie panele obok/pod telefonem nie mieszczą się: przycisk z twarzą osoby w nagłówku
+   otwiera arkusz z wyborem osoby i opisem autora (te same elementy, przenoszone na czas otwarcia) */
+function arkuszPokazu(){
+ const b=$('#pokazBtn');if(!b)return;
+ b.querySelector('.oav').style.backgroundImage=`url(assets/foto-${OS.id}.jpg)`;
+ const w=document.createElement('div');w.className='pokaz';w.id='pokaz';w.setAttribute('aria-hidden','true');
+ w.innerHTML='<div class="scrim"></div><div class="ppanel" role="dialog" aria-modal="true" aria-label="Osoba w pokazie i opis prototypu"><div class="grab"></div><button class="tx-close" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><div class="pin"></div></div>';
+ document.body.append(w);
+ const pin=w.querySelector('.pin'),zamknij=()=>{w.classList.remove('on');w.setAttribute('aria-hidden','true');document.body.append(...['.autor','.osoby'].map(s=>$(s)).filter(Boolean));b.focus()};
+ b.onclick=()=>{pin.append(...['.osoby','.autor'].map(s=>$(s)).filter(Boolean));pin.scrollTop=0;w.classList.add('on');w.setAttribute('aria-hidden','false')};
+ w.querySelector('.scrim').onclick=zamknij;w.querySelector('.tx-close').onclick=zamknij;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('on'))zamknij()});
+ matchMedia('(min-width:521px)').addEventListener('change',e=>{if(e.matches&&w.classList.contains('on'))zamknij()});
+}
+arkuszPokazu();
 function openMenu(){if(app.classList.contains('chatting'))return;closeHist();renderMenu();app.classList.add('menu');$('#title').setAttribute('aria-expanded','true')}
 function closeMenu(){app.classList.remove('menu');$('#title').setAttribute('aria-expanded','false')}
 $('#title').onclick=()=>app.classList.contains('menu')?closeMenu():openMenu();
