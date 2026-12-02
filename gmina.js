@@ -591,9 +591,16 @@ const gdzieA=()=>GM.wladza==='Wójt'?'gminy':'miasta';
 function aktualnosciH(){
  const A=GM.aktualnosci;if(!A)return '';
  const lnk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener"><b>${t}</b><small class="u">${u.replace('https://','')}</small></a>`;
- return `<div class="ui list glist gwl gnews">${hd('bell','Aktualności')}${A.lista.map(x=>`<details class="gz gwo"><summary class="it"><span class="gi">${svg(x.ikona)}</span><span class="x"><b>${x.t}</b><small>${x.d} · ${x.k}${x.przy?' · <em class="gprzy">'+x.przy+'</em>':''}</small></span>${svg('chev')}</summary>
-  <div class="gzb"><p class="gnt">${x.o}</p><div class="gdok"><ul><li>${lnk(A.www+x.u,'Czytaj na stronie '+gdzieA())}</li></ul></div></div></details>`).join('')}
+ const wpis=x=>`<details class="gz gwo"><summary class="it"><span class="gi">${svg(x.ikona)}</span><span class="x"><b>${x.t}</b><small>${x.d} · ${x.k}${x.przy?' · <em class="gprzy">'+x.przy+'</em>':''}</small></span>${svg('chev')}</summary>
+  <div class="gzb"><p class="gnt">${x.o}</p><div class="gdok"><ul><li>${lnk(A.www+x.u,'Czytaj na stronie '+gdzieA())}</li></ul></div></div></details>`;
+ // widać 3 najnowsze; reszta po „Pokaż więcej” (zwykłe rozwinięcie listy, bez nowych działań)
+ const N=3,reszta=A.lista.slice(N);
+ return `<div class="ui list glist gwl gnews">${hd('bell','Aktualności')}${A.lista.slice(0,N).map(wpis).join('')}
+  ${reszta.length?`<div class="gnw-wiecej" hidden>${reszta.map(wpis).join('')}</div><button type="button" class="gnw-pokaz" aria-expanded="false">Pokaż więcej (${reszta.length})</button>`:''}
   <div class="gdok gbip"><ul><li>${lnk(A.www+'/aktualnosci','Wszystkie aktualności '+gdzieA())}</li></ul></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.gnw-pokaz');if(!b)return;
+ const w=b.previousElementSibling,ukr=!w.hidden;w.hidden=ukr;b.setAttribute('aria-expanded',String(!ukr));
+ b.textContent=ukr?'Pokaż więcej ('+w.children.length+')':'Pokaż mniej'});
 
 /* ---------- panel „Moja gmina” (zamiast zwykłych szczegółów dokumentu) ---------- */
 function openGmina(){
@@ -601,12 +608,12 @@ function openGmina(){
  const it=(k,ic,h,s)=>`<button class="it" data-k="${k}"><span class="gi">${svg(ic)}</span><span class="x"><b>${h}</b><small>${s}</small></span>${svg('chev')}</button>`;
  det.innerHTML=`<div style="height:${top}px;flex:none"></div><div class="nav"><button class="back" id="dclose">${svg('back')}Wróć</button><b>Moja gmina</b><span></span></div>
   <div class="body"><div class="bigcard" style="background-image:url(${d.img})">${faceHTML(d)}</div>
+  ${aktualnosciH()}
   <div class="ui galert glist">${hd('dom','Zmienia się coś przy Tobie')}
    ${ZMIANY().map((Z,i)=>`<details class="gz"><summary class="it"><span class="gi">${svg(Z.ikona||'info')}</span><span class="x"><b>${Z.nazwa}</b><small>${Z.odl} · ${Z.krotko||'uwagi do '+Z.uwagi}${ZLOZ[kluczU(Z)]?' · <b class="gok">uwaga złożona</b>':''}</small></span>${svg('chev')}</summary>
     <div class="gzb">${mapaZ(Z)}${rowsH([['Teraz',Z.teraz],['Projekt',Z.projekt],[Z.uwagaLabel?'Termin':'Uwagi do','<em>'+Z.uwagi+'</em>']])}
     <div class="actions"><button class="btn primary" data-k="z${i}">Zobacz i ${(Z.uwagaLabel||'zgłoś uwagę').replace(/^./,c=>c.toLowerCase())}</button></div>${etapyH(Z)}${dokumentyH(Z)}</div></details>`).join('')}</div>
   ${(A=>A.length?`<div class="ui list glist gakt">${hd('clock','Moja aktywność')}${A.slice(0,4).map((a,j)=>it('a'+j,a.ikona,a.h,a.kiedy+' · '+a.s)).join('')}${A.length>4?it('aWszystko','dots','Cała aktywność',A.length+' wpisów'):''}</div>`:'')(aktyw())}
-  ${aktualnosciH()}
   <div class="ui list glist">${hd('doc','Twoja gmina')}
    ${it('gRada','id',GM.etykRada,GM.wojt.kto+', '+GM.wojt.kad.split(' (')[0]+' · '+radniPod())}
    ${it('gLiczby','coin','Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),'na co idą pieniądze, wykonanie, dług · zapytaj o budżet')}
