@@ -596,11 +596,11 @@ function aktualnosciH(){
  // widać 3 najnowsze; reszta po „Pokaż więcej” (zwykłe rozwinięcie listy, bez nowych działań)
  const N=3,reszta=A.lista.slice(N);
  return `<div class="ui list glist gwl gnews">${hd('bell','Aktualności')}${A.lista.slice(0,N).map(wpis).join('')}
-  ${reszta.length?`<div class="gnw-wiecej" hidden>${reszta.map(wpis).join('')}</div><button type="button" class="gnw-pokaz" aria-expanded="false">Pokaż więcej (${reszta.length})</button>`:''}
-  <div class="gdok gbip"><ul><li>${lnk(A.www+'/aktualnosci','Wszystkie aktualności '+gdzieA())}</li></ul></div></div>`}
+  ${(w=>reszta.length?`<div class="gnw-wiecej" hidden>${reszta.map(wpis).join('')}${w}</div><button type="button" class="gnw-pokaz" aria-expanded="false">Pokaż więcej (${reszta.length})</button>`:w)
+   (`<div class="gdok gbip"><ul><li>${lnk(A.www+'/aktualnosci','Wszystkie aktualności '+gdzieA())}</li></ul></div>`)}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('.gnw-pokaz');if(!b)return;
  const w=b.previousElementSibling,ukr=!w.hidden;w.hidden=ukr;b.setAttribute('aria-expanded',String(!ukr));
- b.textContent=ukr?'Pokaż więcej ('+w.children.length+')':'Pokaż mniej'});
+ b.textContent=ukr?'Pokaż więcej ('+w.querySelectorAll('details').length+')':'Pokaż mniej'});
 
 /* ---------- panel „Moja gmina” (zamiast zwykłych szczegółów dokumentu) ---------- */
 function openGmina(){
