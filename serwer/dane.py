@@ -631,7 +631,7 @@ def r_finanse_gminy(a, s):
     if z == 'budzet': return r_budzet_gminy({}, s)
     g = G()
     if z == 'umowy':
-        return dict(umowy=g['umowy'], uwaga='we wszystkich 3 przetargach drogowych wpłynęła tylko jedna oferta'), \
+        return dict(umowy=g['umowy']), \
             dict(icon='db', title='Najwięksi wykonawcy w 2026 r.', source='Centralny Rejestr Umów jednostek sektora finansów publicznych (dane fikcyjne)', rows=[[k + ' (' + o + ')', v] for k, v, o in g['umowy']],
                  note='Wszystkie umowy: <a href="https://www.gov.pl/web/finanse/rejestr-umow-jsfp" target="_blank" rel="noopener">Centralny Rejestr Umów</a>.')
 

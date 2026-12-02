@@ -105,7 +105,9 @@ function qrSVG(seed=7){
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;if(r()>.52)p+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
  return `<svg viewBox="-1 -1 27 27" fill="currentColor" shape-rendering="crispEdges">${p}${fin(0.5,0.5)}${fin(18.5,0.5)}${fin(0.5,18.5)}</svg>`;
 }
-function rowsH(rows){return rows.map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join('')}
+/* Gdy któraś wartość to całe zdanie, wąska kolumna z prawej robi z niej słupek: wtedy cała lista idzie pod nagłówkami. */
+function rowsH(rows){const dl=rows.some(([,v])=>String(v).replace(/<[^>]+>/g,'').length>70);
+ return rows.map(([k,v])=>`<div class="row${dl?' pod':''}"><span>${k}</span><b>${v}</b></div>`).join('')}
 function openDoc(id){
  const d=DOCS.find(x=>x.id===id),det=$('#detail');
  const top=getComputedStyle($('.status')).display!=='none'?50:6;
