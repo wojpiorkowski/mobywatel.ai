@@ -64,7 +64,9 @@ function openPraca(){
  const det=$('#detail'),top=getComputedStyle($('.status')).display!=='none'?50:6,d=DOCS.find(x=>x.id==='praca');
  const it=(k,ic,h,s)=>`<button class="it" data-k="${k}"><span class="gi">${svg(ic)}</span><span class="x"><b>${h}</b><small>${s}</small></span>${svg('chev')}</button>`;
  const Q={};
- const grupy=PR.menu.map(([ic,h,a])=>`<div class="ui list glist">${hd(ic,h)}
+ // każda grupa w innym kolorze: e-teczka zielona, zmiany żółte, zlecenia niebieskie
+ const kolor={shield:' gzm',bell:' gakt'};
+ const grupy=PR.menu.map(([ic,h,a])=>`<div class="ui list glist${kolor[ic]||''}">${hd(ic,h)}
    ${a.filter(([k])=>GM||k[0]!=='g').map(([k,i,t,s,q])=>{Q[k]=q;return it(k,i,t,s)}).join('\n   ')}</div>`).join('\n  ');
  det.innerHTML=`<div style="height:${top}px;flex:none"></div><div class="nav"><button class="back" id="dclose">${svg('back')}Wróć</button><b>Moja praca</b><span></span></div>
   <div class="body"><div class="bigcard" style="background-image:url(${d.img})">${faceHTML(d)}</div>
