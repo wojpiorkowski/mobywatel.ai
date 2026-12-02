@@ -955,7 +955,6 @@ function gminaInit(){
    await info({icon:'db',title:'Najwięksi wykonawcy w 2026 r.',source:'Centralny Rejestr Umów jednostek sektora finansów publicznych (dane fikcyjne)',
     rows:GM.umowy.map(([k,v,o])=>[k+'<small class="gsm">'+o+'</small>',v]),
     note:'Wszystkie umowy znajdziesz w <a href="https://www.gov.pl/web/finanse/rejestr-umow-jsfp" target="_blank" rel="noopener">Centralnym Rejestrze Umów</a>.'});
-   await say('We wszystkich trzech przetargach drogowych wpłynęła tylko jedna oferta.');
    chips([{label:'Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),go:S.gLiczby}]);
   },
   async gNabory(){
