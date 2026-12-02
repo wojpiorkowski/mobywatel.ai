@@ -73,7 +73,10 @@ const PRACE={
     ['pPracownicy','check','Twoi pracownicy','2 osoby zgłoszone w ZUS','Kogo mam zgłoszonego w ZUS?'],
     ['pEmerytura','coin','Emerytura','prognoza przy składkach przedsiębiorcy','Ile będę miał emerytury?']]],
    ['shield','Gdy coś się zmienia',[
-    ['pChoroba','alert','Gdy zachorujesz','zasiłek, składki, kto poprowadzi firmę','Co, jeśli zachoruję i nie będę mógł pracować?']]],
+    ['pChoroba','alert','Gdy zachorujesz','zasiłek, składki, kto poprowadzi firmę','Co, jeśli zachoruję i nie będę mógł pracować?'],
+    ['pZawieszenie','clock','Gdy chcesz zawiesić firmę','składki, na jak długo, co z pracownikami','Czy mogę zawiesić firmę?'],
+    ['pBrakNaSkladki','coin','Gdy brakuje pieniędzy na składki','wakacje składkowe, odroczenie, raty','Co zrobić, gdy nie mam na składki?'],
+    ['pRodzic','baby','Gdy w rodzinie pojawi się dziecko','zasiłek ojcowski i rodzicielski dla przedsiębiorcy','Co mi przysługuje, gdy urodzi mi się dziecko?']]],
    // zlecenia od miasta przeniesione z „Mojej gminy”: to sprawa firmy, nie mieszkańca
    ['bell','Zlecenia dla Twojej firmy',[
     ['gZam','bell','Zlecenia od miasta','3 zamówienia z Twojej branży · najbliższy termin ofert 12.12','Jakie zlecenia od miasta są dla mojej firmy?']]]],
@@ -198,6 +201,42 @@ function pracaInit(){
     note:'Zarejestrujesz się na <a href="https://www.praca.gov.pl" target="_blank" rel="noopener">praca.gov.pl</a>. Świadczenie kompensacyjne wypłaca ZUS, wniosek złożysz na <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>.'});
    chips([{label:'Na razie wystarczy'}]);
   },
+  async pZawieszenie(){
+   await info({icon:'clock',title:'Gdy chcesz zawiesić firmę',source:'Prawo przedsiębiorców (art. 22–25), ustawa o systemie ubezpieczeń społecznych, karty usług biznes.gov.pl',
+    rows:[['Czy możesz teraz','nie, dopóki zatrudniasz Pawła Mazura na umowę o pracę; zlecenie Kamila Nowickiego trzeba by wcześniej zakończyć'],
+     ['Na jak długo','od 30 dni do odwołania, bez górnej granicy; wznowić możesz w każdej chwili'],
+     ['Składki','nie płacisz ani społecznych, ani zdrowotnej; ZUS dostaje informację z CEIDG sam'],
+     ['Ubezpieczenie zdrowotne','wygasa po 30 dniach; potem jako członek rodziny żony, jeśli ona jest ubezpieczona, albo przez urząd pracy'],
+     ['Podatki','bez zaliczek na PIT i bez JPK za miesiące bez sprzedaży; VAT dopiero za okres po wznowieniu'],
+     ['W czasie zawieszenia','możesz kończyć rozpoczęte zlecenia, przyjmować zapłatę i bronić się w sądzie, ale nie wystawiasz nowych faktur za usługi'],
+     ['Kto odpowiada','CEIDG (wniosek o zawieszenie i wznowienie, bezpłatnie), ZUS i urząd skarbowy dostają dane z CEIDG']],
+    note:'Zawieszenie i wznowienie zgłosisz w <a href="https://www.biznes.gov.pl" target="_blank" rel="noopener">CEIDG na biznes.gov.pl</a>.'});
+   chips([{label:'Twoi pracownicy',go:S.pPracownicy},{label:'Na razie wystarczy'}]);
+  },
+  async pBrakNaSkladki(){
+   await info({icon:'coin',title:'Gdy brakuje pieniędzy na składki',source:'Ustawa o systemie ubezpieczeń społecznych (art. 29, 31a), karty usług ZUS',
+    rows:[['Wakacje składkowe','raz w roku jeden miesiąc bez składek społecznych za siebie; przysługują, bo zgłaszasz do ubezpieczeń mniej niż 10 osób; wniosek RWS złożysz w miesiącu wcześniej'],
+     ['Czego nie obejmują','składki zdrowotnej i składek za pracowników'],
+     ['Ile zyskasz','ok. 1 790 zł za ten miesiąc; składki na emeryturę za Ciebie zapłaci budżet, więc konto w ZUS rośnie dalej'],
+     ['Odroczenie terminu','ZUS może przesunąć termin płatności, gdy przejściowo brakuje Ci pieniędzy, z opłatą prolongacyjną zamiast odsetek'],
+     ['Układ ratalny','zaległe składki rozłożysz na raty; dopóki płacisz raty, ZUS nie prowadzi egzekucji, a zaświadczenie o niezaleganiu dostaniesz'],
+     ['Zaświadczenie a przetargi','zaległość bez układu ratalnego blokuje zaświadczenie o niezaleganiu, którego wymagają zamawiający w przetargach'],
+     ['Kto odpowiada','ZUS: wnioski RWS, RDU (odroczenie) i RSR (raty) złożysz na eZUS; pomoże opiekun klienta w ZUS']],
+    note:'Wnioski i stan rozliczeń zobaczysz na <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>. Lepiej złożyć wniosek o raty przed terminem płatności niż czekać na upomnienie.'});
+   chips([{label:'Składki i konto w ZUS',go:S.pSkladki},{label:'Na razie wystarczy'}]);
+  },
+  async pRodzic(){
+   await info({icon:'baby',title:'Gdy w rodzinie pojawi się dziecko',source:'Ustawa o świadczeniach z ubezpieczenia chorobowego, Kodeks pracy (wymiar urlopów), karty usług ZUS',
+    rows:[['Czy Ci przysługuje','tak, bo od 2012 r. płacisz dobrowolną składkę chorobową; bez niej przedsiębiorca nie dostaje zasiłku'],
+     ['Zasiłek ojcowski','2 tygodnie, 100% podstawy, do ukończenia przez dziecko 12 miesięcy: ok. 2 280 zł'],
+     ['Zasiłek rodzicielski','9 tygodni tylko dla ojca, 70% podstawy: ok. 3 410 zł miesięcznie; resztę rodzice dzielą między siebie'],
+     ['Od czego zależy','od podstawy składki chorobowej z ostatnich 12 miesięcy; płacisz od najniższej, więc zasiłek też jest najniższy możliwy dla firmy'],
+     ['Składki w tym czasie','składki na emeryturę i rentę za Ciebie płaci budżet, zdrowotną płacisz sam'],
+     ['Firma','działa dalej; sprawy poprowadzi pełnomocnik albo pracownicy'],
+     ['Kto odpowiada','ZUS: wniosek o zasiłek złożysz na eZUS; urząd stanu cywilnego sam nada dziecku PESEL i powiadomi ZUS']],
+    note:'Kwoty to wyliczenie uproszczone przy najniższej podstawie w 2026 r. Szczegóły i wnioski są na <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>.'});
+   chips([{label:'Gdy zachorujesz',go:S.pChoroba},{label:'Na razie wystarczy'}]);
+  },
   async pChoroba(){
    await info({icon:'alert',title:'Gdy zachorujesz',source:'Ustawa o systemie ubezpieczeń społecznych, CEIDG, karty usług gov.pl',
     rows:[['Zwolnienie lekarskie','lekarz wystawia e-ZLA, trafi do ZUS i tutaj'],['Zasiłek chorobowy','przysługuje, bo od 2012 r. płacisz dobrowolną składkę chorobową; 80% podstawy'],
@@ -214,12 +253,14 @@ function pracaInit(){
  });
  // trasy tylko do spraw, które ma bieżąca osoba (np. „zwolnienie” to u Ewy utrata pracy, u Jana choroba)
  const klucze=new Set(PR.menu.flatMap(g=>g[2].map(x=>x[0])));
- const TRASY=[[/kwalifikac|uprawnien|pierwsz\w* pomoc|egzamin|\bg3\b/,'pKwalif'],[/histori\w* (zatrudnienia|zawodow)|swiadectw\w* pracy/,'pHistoria'],
+ const TRASY=[[/zawies\w* (firm|dzialaln)|wznow\w* (firm|dzialaln)/,'pZawieszenie'],[/wakacj\w* skladkow|nie mam (pieniedzy )?na skladk|brak\w* (pieniedzy )?na skladk|rozloz\w* na raty|uklad ratalny|odroczeni/,'pBrakNaSkladki'],
+  [/zasilek (ojcowsk|macierzynsk|rodzicielsk)|urodzi\w* (mi )?(sie )?dzieck|urlop (ojcowsk|rodzicielsk)/,'pRodzic'],
+  [/kwalifikac|uprawnien|pierwsz\w* pomoc|egzamin|\bg3\b/,'pKwalif'],[/histori\w* (zatrudnienia|zawodow)|swiadectw\w* pracy/,'pHistoria'],
   [/pracownik|badani\w* okresow|skierowani\w* na badani/,'pPracownicy'],
   [/przejs\w* na emerytur|kompensac|odpraw\w* emerytal|wczesniejsz\w* emerytur/,'pPrzejscie'],[/skladk|konto w zus|kapital/,'pSkladki'],[/emerytur|ikze/,'pEmerytura'],
   [/chorob|zachoruj|\bl4\b|zwolnieni\w* lekarsk|poratowani/,'pZdrowie'],[/zmien\w* szkol|zmian\w* szkoly|przenies|uzupelni\w* etat|lacz\w* etat|dw(och|u) szkol/,'pSzkola'],
   [/ofert\w* pracy|szukam pracy|wolne etaty|prac\w* dla nauczyciel/,'pOferty'],
-  [/chorob|zachoruj|\bl4\b|zwolnieni\w* lekarsk|pelnomocnik|zawies\w* (firm|dzialaln)/,'pChoroba'],[/strac\w* prac|zwolni|bezroboc|urzad pracy|stan nieczynn/,'pUtrata']];
+  [/chorob|zachoruj|\bl4\b|zwolnieni\w* lekarsk|pelnomocnik/,'pChoroba'],[/strac\w* prac|zwolni|bezroboc|urzad pracy|stan nieczynn/,'pUtrata']];
  const _route=route;
  route=function(t){
   if(pending)return _route(t);
