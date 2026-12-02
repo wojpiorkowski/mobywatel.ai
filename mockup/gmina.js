@@ -110,6 +110,19 @@ const GMINY={
     spotkanieTyt:'Spotkanie informacyjne o kanalizacji',spotkanieKiedy:'07.01.2027, godz. 18:00',spotkanieGdzie:'świetlica w Lipowcu Kolonii',spotkaniePrzyp:'07.01, 16:00',spotkaniePyt:'możesz wysłać teraz, odpowie projektant sieci',
     przyp:['08.01.2027, 9:00','deklaracja przyłączenia do 15.01.2027']}],
   umowy:[['Drogbud sp. z o.o.','4,82 mln zł','3 umowy na drogi, przetargi, po 1 ofercie'],['Eko-Wywóz sp. z o.o.','2,10 mln zł','odbiór odpadów, przetarg, 2 oferty'],['Remontbud Małopolska sp. z o.o.','1,38 mln zł','remont szkoły w Woli, przetarg, 2 oferty'],['Zieleń-Serwis sp. z o.o.','742 tys. zł','utrzymanie zieleni i skwerów, przetarg, 3 oferty'],['Inwest-Projekt Biuro Projektowe','618 tys. zł','dokumentacja kanalizacji, zapytanie ofertowe'],['Energo-Lux sp. z o.o.','540 tys. zł','oświetlenie ulic, przetarg, 1 oferta'],['Zimowe Drogi sp. j.','402 tys. zł','zimowe utrzymanie dróg, przetarg, 2 oferty'],['Gminny Zakład Komunalny sp. z o.o.','380 tys. zł','spółka gminy, zlecenie in-house'],['Lipa Media','186 tys. zł','biuletyn „Wieści Lipowieckie”, zamówienie z wolnej ręki'],['Kancelaria radcy prawnego','96 tys. zł','obsługa urzędu, zapytanie ofertowe']],
+  /* aktualności jak w newsletterze gminy: komunikaty, utrudnienia, konsultacje, ogłoszenia, wydarzenia; krótko, całość na stronie gminy (fikcyjnej).
+     `przy` wyróżnia wpis, który dotyczy miejsca zamieszkania osoby. */
+  aktualnosci:{www:'https://www.lipowiec.example',lista:[
+   {d:'13.11.2026',k:'Utrudnienia',ikona:'alert',t:'Przerwa w dostawie wody w Lipowcu Kolonii, 19.11',przy:'Twoja ulica',
+    o:'19.11 od 8:00 do 14:00 nie będzie wody przy ul. Szkolnej i Polnej. Gminny Zakład Komunalny wymienia zasuwę na wodociągu. Beczkowóz stanie przy świetlicy w Lipowcu Kolonii.',u:'/aktualnosci/2026/przerwa-w-dostawie-wody-lipowiec-kolonia'},
+   {d:'12.11.2026',k:'Konsultacje',ikona:'mail',t:'Program współpracy z organizacjami pozarządowymi na 2027 r.',
+    o:'Wójt zaprasza do opiniowania projektu programu: na jakie zadania gmina da dotacje kołom gospodyń, klubom sportowym i stowarzyszeniom. Uwagi do 26.11, na formularzu z BIP albo w sekretariacie urzędu.',u:'/aktualnosci/2026/konsultacje-programu-wspolpracy-2027'},
+   {d:'10.11.2026',k:'Ogłoszenie wójta',ikona:'doc',t:'Przetarg na dzierżawę działki 112/5 w Woli Lipowieckiej',
+    o:'Grunt rolny 1,2 ha, dzierżawa na 3 lata. Przetarg ustny 04.12.2026 o 10:00 w urzędzie gminy, pok. 8. Czynsz wywoławczy 1 400 zł rocznie, wadium 140 zł do 30.11.',u:'/aktualnosci/2026/przetarg-dzierzawa-dzialki-112-5-wola-lipowiecka'},
+   {d:'06.11.2026',k:'Komunikat',ikona:'info',t:'Nieodpłatna pomoc prawna w GOK: nowe godziny',
+    o:'Od 16.11 prawnik przyjmuje we wtorki od 14:00 do 18:00 w GOK, ul. Lubelska 2. Zapisy pod numerem +48 81 000 04 20. Porada jest bezpłatna dla każdego, kto oświadczy, że nie stać go na odpłatną.',u:'/aktualnosci/2026/nieodplatna-pomoc-prawna-nowe-godziny'},
+   {d:'03.11.2026',k:'Wydarzenie',ikona:'clock',t:'Zbiórka elektroodpadów i opon, 21.11',
+    o:'W sobotę 21.11 od 9:00 do 13:00 na placu Gminnego Zakładu Komunalnego, ul. Polna 3, oddasz zużyty sprzęt, baterie i do 4 opon z gospodarstwa domowego. Bez opłat.',u:'/aktualnosci/2026/zbiorka-elektroodpadow-i-opon'}]},
   // ogłoszenia jak w BIP: stanowisko, gdzie, warunki, wymagania, termin, odnośnik do ogłoszenia (fikcyjny BIP)
   nabory:[{s:'Inspektor ds. zamówień publicznych',g:'Urząd Gminy Lipowiec',do:'14.12.2026',wym:'pełny etat, umowa o pracę',pensja:'6 200–6 800 zł brutto',wymagania:'wyższe wykształcenie, 2 lata pracy przy zamówieniach publicznych',url:'/nabory/2026/14-inspektor-zamowien-publicznych'},
    {s:'Nauczyciel języka angielskiego',g:'Szkoła Podstawowa w Woli Lipowieckiej',do:'21.12.2026',wym:'12/18 etatu od 01.02.2027, zastępstwo do końca roku szkolnego',pensja:'według Karty Nauczyciela',wymagania:'kwalifikacje do nauczania języka angielskiego w szkole podstawowej',url:'/nabory/2026/15-nauczyciel-angielskiego-sp-wola'},
@@ -256,6 +269,17 @@ const GMINY={
   bo:{edycja:'Budżet obywatelski Krakowa 2027',do:'30.12.2026',pula:'40 mln zł, w tym 2,1 mln zł na projekty w Dzielnicy XIII',ile:3,
    zasady:'Wybierasz do 3 projektów w swojej dzielnicy. Głosować może każdy mieszkaniec Krakowa.',
    dzielnica:[['Plac zabaw i siłownia przy ul. Wielickiej 24','420 tys. zł','50 m od Ciebie'],['Ogród deszczowy przy SP nr 34','260 tys. zł','600 m od Ciebie'],['Zajęcia sportowe dla seniorów','90 tys. zł','cała dzielnica'],['Oświetlenie alejek w parku Bednarskiego','150 tys. zł','1,2 km od Ciebie'],['Tor rowerowy (pumptrack) na Kurdwanowie','610 tys. zł','2,4 km od Ciebie']]},
+  aktualnosci:{www:'https://www.krakow.example',lista:[
+   {d:'14.11.2026',k:'Utrudnienia',ikona:'alert',t:'Tramwaje na ul. Wielickiej: objazd w weekend 21.11',przy:'Twoja ulica',
+    o:'Wymiana torowiska przy ul. Wielickiej. Od soboty 21.11, 5:00, do niedzieli 22.11, 23:00, tramwaje jadą objazdem, a wzdłuż Wielickiej kursują autobusy zastępcze z przystanków tramwajowych.',u:'/aktualnosci/2026/wielicka-objazd-tramwajow'},
+   {d:'12.11.2026',k:'Dla przedsiębiorców',ikona:'coin',t:'KSeF od @1 stycznia: bezpłatne spotkanie dla małych firm',
+    o:'Od @1 stycznia 2027 r. faktury w Krajowym Systemie e-Faktur wystawiają wszystkie firmy, także najmniejsze. Doradca z urzędu skarbowego odpowie na pytania 26.11 o 17:00 w siedzibie Rady Dzielnicy XIII. Wstęp wolny.',u:'/aktualnosci/2026/ksef-spotkanie-dla-malych-firm'},
+   {d:'10.11.2026',k:'Konsultacje',ikona:'mail',t:'Plan adaptacji Krakowa do zmian klimatu',
+    o:'Miasto zbiera uwagi do aktualizacji planu: więcej zieleni i zatrzymywania deszczówki na osiedlach, mapa miejsc narażonych na upał. Uwagi do 10.12 przez formularz na stronie konsultacji albo na spotkaniu online 25.11 o 18:00.',u:'/aktualnosci/2026/konsultacje-planu-adaptacji-do-zmian-klimatu'},
+   {d:'06.11.2026',k:'Komunikat',ikona:'info',t:'Mobilny punkt paszportowy na Podgórzu, 27.11',
+    o:'27.11 od 9:00 do 15:00 wniosek o paszport złożysz w Domu Kultury Podgórze, bez wizyty w urzędzie wojewódzkim. Obowiązują zapisy przez stronę miasta. Zabierz dowód osobisty i aktualne zdjęcie; dziecko musi przyjść z rodzicem.',u:'/aktualnosci/2026/mobilny-punkt-paszportowy-podgorze'},
+   {d:'04.11.2026',k:'Pomoc',ikona:'bell',t:'Akcja Zima: noclegownie i ogrzewalnie',
+    o:'Gdy na mrozie widzisz osobę, która może potrzebować pomocy, zadzwoń pod 112 albo do Straży Miejskiej, 986. Adresy noclegowni, ogrzewalni i punktów z ciepłym posiłkiem są na stronie miasta.',u:'/aktualnosci/2026/akcja-zima-noclegownie-ogrzewalnie'}]},
   zamowienia:[['Wymiana instalacji c.o. w SP nr 34','Zarząd Inwestycji Miejskich, przetarg','ok. 680 tys. zł','oferty do 23.12.2026'],['Przeglądy instalacji gazowych w 312 lokalach komunalnych','Zarząd Budynków Komunalnych, przetarg','ok. 140 tys. zł','oferty do 18.12.2026'],['Klimatyzacja w domu kultury na Podgórzu','zapytanie ofertowe','ok. 85 tys. zł','do 12.12.2026']],
   zamStat:'Dobrane do PKD 43.22.Z z CEIDG. W podobnych zamówieniach miasta w 2026 r. wpływały średnio 3 oferty.',
   glos:{adresat:'Przewodniczący Rady Miasta Krakowa',kandLabel:'Kandyduj do rady dzielnicy',
@@ -561,6 +585,14 @@ const pismoH=(P,st,kiedy)=>`<div class="gpismo"><small>${kiedy||today()} · ${P.
 
 // wszystkie sprawy „przy Tobie”: główna (plan) i pozostałe, każda zwinięta w karcie
 const ZMIANY=()=>[GM.plan,...(GM.inne||[])];
+// aktualności gminy (jak newsletter): krótka lista, treść po rozwinięciu, całość na stronie gminy; bez nowych działań
+const gdzieA=()=>GM.wladza==='Wójt'?'gminy':'miasta';
+function aktualnosciH(){
+ const A=GM.aktualnosci;if(!A)return '';
+ const lnk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener"><b>${t}</b><small class="u">${u.replace('https://','')}</small></a>`;
+ return `<div class="ui list glist gwl gnews">${hd('bell','Aktualności')}${A.lista.map(x=>`<details class="gz gwo"><summary class="it"><span class="gi">${svg(x.ikona)}</span><span class="x"><b>${x.t}</b><small>${x.d} · ${x.k}${x.przy?' · <em class="gprzy">'+x.przy+'</em>':''}</small></span>${svg('chev')}</summary>
+  <div class="gzb"><p class="gnt">${x.o}</p><div class="gdok"><ul><li>${lnk(A.www+x.u,'Czytaj na stronie '+gdzieA())}</li></ul></div></div></details>`).join('')}
+  <div class="gdok gbip"><ul><li>${lnk(A.www+'/aktualnosci','Wszystkie aktualności '+gdzieA())}</li></ul></div></div>`}
 
 /* ---------- panel „Moja gmina” (zamiast zwykłych szczegółów dokumentu) ---------- */
 function openGmina(){
@@ -573,6 +605,7 @@ function openGmina(){
     <div class="gzb">${mapaZ(Z)}${rowsH([['Teraz',Z.teraz],['Projekt',Z.projekt],[Z.uwagaLabel?'Termin':'Uwagi do','<em>'+Z.uwagi+'</em>']])}
     <div class="actions"><button class="btn primary" data-k="z${i}">Zobacz i ${(Z.uwagaLabel||'zgłoś uwagę').replace(/^./,c=>c.toLowerCase())}</button></div>${etapyH(Z)}${dokumentyH(Z)}</div></details>`).join('')}</div>
   ${(A=>A.length?`<div class="ui list glist gakt">${hd('clock','Moja aktywność')}${A.slice(0,4).map((a,j)=>it('a'+j,a.ikona,a.h,a.kiedy+' · '+a.s)).join('')}${A.length>4?it('aWszystko','dots','Cała aktywność',A.length+' wpisów'):''}</div>`:'')(aktyw())}
+  ${aktualnosciH()}
   <div class="ui list glist">${hd('doc','Twoja gmina')}
    ${it('gRada','id',GM.etykRada,GM.wojt.kto+', '+GM.wojt.kad.split(' (')[0]+' · '+radniPod())}
    ${it('gLiczby','coin','Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),'na co idą pieniądze, wykonanie, dług · zapytaj o budżet')}
@@ -964,6 +997,12 @@ function gminaInit(){
     note:'Nabory do urzędu i jednostek gminy, z wynikami, są w <a href="'+bip+'/nabory" target="_blank" rel="noopener">BIP w dziale „Nabory na wolne stanowiska”</a>. Szkoły i spółki gminne nie muszą prowadzić naborów w tym trybie, ale gmina zbiera tu ich ogłoszenia. Odnośniki są fikcyjne (prototyp).'});
    chips([{label:'Powiadamiaj o nowych naborach',go:()=>rez('bell','Powiadomienia o naborach do pracy','włączone',{title:'Powiadomienia włączone',rows:[['Co','nabory w urzędzie, szkołach i spółkach gminy'],['Wyniki naborów','też dostaniesz']]})},{label:'Na razie wystarczy'}]);
   },
+  async gAktualnosci(){
+   const A=GM.aktualnosci,nb=x=>`<div class="gzbk"><b>${x.t}</b><small>${x.d} · ${x.k}${x.przy?' · '+x.przy:''}</small><small>${x.o}</small>
+    <small class="gzbn"><a href="${A.www+x.u}" target="_blank" rel="noopener">czytaj na stronie ${gdzieA()}</a></small></div>`;
+   await info({icon:'bell',title:'Aktualności '+gdzieA(),source:GM.urzad+', aktualności (dane fikcyjne)',body:A.lista.map(nb).join(''),
+    note:'Wszystkie komunikaty, ogłoszenia i wydarzenia są na <a href="'+A.www+'/aktualnosci" target="_blank" rel="noopener">stronie '+gdzieA()+' w dziale „Aktualności”</a>. Odnośniki są fikcyjne (prototyp).'});
+  },
   async gBO(){
    const B=GM.bo;
    await info({icon:'check',title:B.edycja,source:GM.bip+', budżet obywatelski (dane fikcyjne)',rows:[['Głosowanie','do '+B.do+', tutaj w aplikacji'],['Pula',B.pula],['Zasady',B.zasady]]});
@@ -1052,6 +1091,7 @@ function gminaInit(){
   if(/budze[tc]|zadluz|w liczbach|wydatk/.test(n))return S.gLiczby();
   if(GM.zamowienia&&/zlecen\w* (od|z|dla)|zamowien|przetarg/.test(n))return S.gZam();
   if(GM.umowy&&/umow|przetarg|zamowien|placi najwiecej|pieniadze gminy/.test(n))return S.gUmowy();
+  if(GM.aktualnosci&&/aktualnos|co nowego w (gminie|miescie)|komunikat\w* (gminy|miasta|urzedu)|utrudnien/.test(n))return S.gAktualnosci();
   if(GM.nabory&&/nabor|praca w gminie|prace? w urzedzie/.test(n))return S.gNabory();
   if(/gmin|soltys|solectw|dzielnic|moje miasto|moim miescie/.test(n))return S.gmina();
   return _route(t);
