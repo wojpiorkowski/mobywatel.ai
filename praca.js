@@ -17,7 +17,6 @@ const PRACE={
    ['shield','Gdy coś się zmienia',[
     ['pPrzejscie','coin','Chcę przejść na emeryturę','świadczenie kompensacyjne już teraz albo emerytura w 2029','Kiedy mogę przejść na emeryturę?'],
     ['pZdrowie','alert','Choroba i urlop dla poratowania zdrowia','zwolnienie lekarskie, zasiłek, do roku urlopu','Co mi przysługuje, gdy zachoruję?'],
-    ['pSzkola','dom','Zmiana szkoły albo łączenie etatów','przeniesienie z mianowaniem, uzupełnienie etatu','Czy mogę zmienić szkołę albo uczyć w dwóch?'],
     ['pUtrata','alert','Gdy szkoła rozwiąże stosunek pracy','Karta Nauczyciela: odprawa albo stan nieczynny','Co zrobić, gdy stracę pracę?']]],
    // same ogłoszenia z kuratorium i urzędu pracy; aplikuje się u pracodawcy, nie przez portal
    ['bell','Praca dla nauczycieli',[
@@ -51,11 +50,6 @@ const PRACE={
     ['Pensja na urlopie','wynagrodzenie zasadnicze, dodatek za wysługę lat i dodatek wiejski; w tym czasie nie możesz pracować zarobkowo, także na zleceniu'],
     ['Przed emeryturą','gdy do emerytury zostanie mniej niż rok, urlop skończy się z końcem miesiąca przed jej nabyciem'],
     ['Kto odpowiada','dyrektor szkoły kieruje na badanie i udziela urlopu; lekarz medycyny pracy orzeka, czy jest potrzebny; ZUS kontroluje zwolnienia']],
-   szkola:[['Przeniesienie do innej szkoły','na własną prośbę, za zgodą dyrektora nowej szkoły; zachowujesz mianowanie, stopień dyplomowany i staż'],
-    ['Gdy brakuje godzin','gmina może uzupełnić Ci etat w innej szkole w gminie, np. w SP w Woli Lipowieckiej; pensja liczy się z obu szkół jak z jednego etatu'],
-    ['Zamiast zwolnienia','przy braku godzin dyrektor może też za Twoją zgodą ograniczyć etat, ale nie mniej niż do połowy'],
-    ['Druga szkoła','możesz uczyć dodatkowo w innej szkole na osobnej umowie, jeśli nie koliduje to z planem lekcji'],
-    ['Kto odpowiada','dyrektor szkoły (przydział godzin, zgoda na przeniesienie), Wójt Gminy Lipowiec jako organ prowadzący (uzupełnienie etatu), Lubelski Kurator Oświaty (nadzór)']],
    oferty:[{s:'Nauczyciel matematyki',g:'Szkoła Podstawowa w Woli Lipowieckiej, gmina Lipowiec',wym:'6/18 etatu od @01.02.2027, na stałe',do:'18.12.2026',zr:'Lubelski Kurator Oświaty, oferty pracy'},
     {s:'Nauczyciel informatyki',g:'Zespół Szkół Ponadpodstawowych w Lipowcu, powiat lubelski',wym:'8/18 etatu od @01.02.2027',do:'08.01.2027',zr:'Lubelski Kurator Oświaty, oferty pracy'},
     {s:'Nauczyciel matematyki w kursach maturalnych',g:'Centrum Edukacji Plus, Lublin (szkoła niepubliczna)',wym:'umowa zlecenia, weekendy',do:'31.01.2027',zr:'Powiatowy Urząd Pracy w Lublinie'}]}
@@ -75,8 +69,7 @@ const PRACE={
    ['shield','Gdy coś się zmienia',[
     ['pChoroba','alert','Gdy zachorujesz','zasiłek, składki, kto poprowadzi firmę','Co, jeśli zachoruję i nie będę mógł pracować?'],
     ['pZawieszenie','clock','Gdy chcesz zawiesić firmę','składki, na jak długo, co z pracownikami','Czy mogę zawiesić firmę?'],
-    ['pBrakNaSkladki','coin','Gdy brakuje pieniędzy na składki','wakacje składkowe, odroczenie, raty','Co zrobić, gdy nie mam na składki?'],
-    ['pRodzic','baby','Gdy w rodzinie pojawi się dziecko','zasiłek ojcowski i rodzicielski dla przedsiębiorcy','Co mi przysługuje, gdy urodzi mi się dziecko?']]],
+    ['pBrakNaSkladki','coin','Gdy brakuje pieniędzy na składki','wakacje składkowe, odroczenie, raty','Co zrobić, gdy nie mam na składki?']]],
    // zlecenia od miasta przeniesione z „Mojej gminy”: to sprawa firmy, nie mieszkańca
    ['bell','Zlecenia dla Twojej firmy',[
     ['gZam','bell','Zlecenia od miasta','3 zamówienia z Twojej branży · najbliższy termin ofert 12.12','Jakie zlecenia od miasta są dla mojej firmy?']]]],
@@ -200,11 +193,6 @@ function pracaInit(){
    await info({icon:'alert',title:'Choroba i urlop dla poratowania zdrowia',source:'Karta Nauczyciela (art. 73), ustawa o świadczeniach z ubezpieczenia chorobowego',rows:PR.emerytura.zdrowie});
    chips([{label:'Na razie wystarczy'}]);
   },
-  async pSzkola(){
-   await info({icon:'dom',title:'Zmiana szkoły albo łączenie etatów',source:'Karta Nauczyciela (art. 18 i 22)',rows:PR.emerytura.szkola,
-    note:'Wolne etaty w szkołach w okolicy są w ofertach pracy dla nauczycieli.'});
-   chips([{label:'Oferty dla nauczycieli',go:S.pOferty},{label:'Na razie wystarczy'}]);
-  },
   async pOferty(){
    const nb=x=>`<div class="gzbk"><b>${x.s}</b><small>${x.g}</small><small>${x.wym}</small><small class="gzbn">zgłoszenia do <b>${x.do}</b> · ${x.zr}</small></div>`;
    await info({icon:'bell',title:'Oferty pracy dla nauczycieli',source:'Lubelski Kurator Oświaty, Powiatowy Urząd Pracy w Lublinie (dane fikcyjne)',body:PR.emerytura.oferty.map(nb).join(''),
@@ -249,18 +237,6 @@ function pracaInit(){
     note:'Wnioski i stan rozliczeń zobaczysz na <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>. Lepiej złożyć wniosek o raty przed terminem płatności niż czekać na upomnienie.'});
    chips([{label:'Składki i konto w ZUS',go:S.pSkladki},{label:'Na razie wystarczy'}]);
   },
-  async pRodzic(){
-   await info({icon:'baby',title:'Gdy w rodzinie pojawi się dziecko',source:'Ustawa o świadczeniach z ubezpieczenia chorobowego, Kodeks pracy (wymiar urlopów), karty usług ZUS',
-    rows:[['Czy Ci przysługuje','tak, bo od 2012 r. płacisz dobrowolną składkę chorobową; bez niej przedsiębiorca nie dostaje zasiłku'],
-     ['Zasiłek ojcowski','2 tygodnie, 100% podstawy, do ukończenia przez dziecko 12 miesięcy: ok. 2 280 zł'],
-     ['Zasiłek rodzicielski','9 tygodni tylko dla ojca, 70% podstawy: ok. 3 410 zł miesięcznie; resztę rodzice dzielą między siebie'],
-     ['Od czego zależy','od podstawy składki chorobowej z ostatnich 12 miesięcy; płacisz od najniższej, więc zasiłek też jest najniższy możliwy dla firmy'],
-     ['Składki w tym czasie','składki na emeryturę i rentę za Ciebie płaci budżet, zdrowotną płacisz sam'],
-     ['Firma','działa dalej; sprawy poprowadzi pełnomocnik albo pracownicy'],
-     ['Kto odpowiada','ZUS: wniosek o zasiłek złożysz na eZUS; urząd stanu cywilnego sam nada dziecku PESEL i powiadomi ZUS']],
-    note:'Kwoty to wyliczenie uproszczone przy najniższej podstawie w 2026 r. Szczegóły i wnioski są na <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>.'});
-   chips([{label:'Gdy zachorujesz',go:S.pChoroba},{label:'Na razie wystarczy'}]);
-  },
   async pChoroba(){
    await info({icon:'alert',title:'Gdy zachorujesz',source:'Ustawa o systemie ubezpieczeń społecznych, CEIDG, karty usług gov.pl',
     rows:[['Zwolnienie lekarskie','lekarz wystawia e-ZLA, trafi do ZUS i tutaj'],['Zasiłek chorobowy','przysługuje, bo od 2012 r. płacisz dobrowolną składkę chorobową; 80% podstawy'],
@@ -278,11 +254,10 @@ function pracaInit(){
  // trasy tylko do spraw, które ma bieżąca osoba (np. „zwolnienie” to u Ewy utrata pracy, u Jana choroba)
  const klucze=new Set(PR.menu.flatMap(g=>g[2].map(x=>x[0])));
  const TRASY=[[/zawies\w* (firm|dzialaln)|wznow\w* (firm|dzialaln)/,'pZawieszenie'],[/wakacj\w* skladkow|nie mam (pieniedzy )?na skladk|brak\w* (pieniedzy )?na skladk|rozloz\w* na raty|uklad ratalny|odroczeni/,'pBrakNaSkladki'],
-  [/zasilek (ojcowsk|macierzynsk|rodzicielsk)|urodzi\w* (mi )?(sie )?dzieck|urlop (ojcowsk|rodzicielsk)/,'pRodzic'],
   [/kwalifikac|uprawnien|pierwsz\w* pomoc|egzamin|\bg3\b/,'pKwalif'],[/histori\w* (zatrudnienia|zawodow)|swiadectw\w* pracy/,'pHistoria'],
   [/pracownik|badani\w* okresow|skierowani\w* na badani/,'pPracownicy'],
   [/przejs\w* na emerytur|kompensac|odpraw\w* emerytal|wczesniejsz\w* emerytur/,'pPrzejscie'],[/skladk|konto w zus|kapital/,'pSkladki'],[/emerytur|ikze/,'pEmerytura'],
-  [/chorob|zachoruj|\bl4\b|zwolnieni\w* lekarsk|poratowani/,'pZdrowie'],[/zmien\w* szkol|zmian\w* szkoly|przenies|uzupelni\w* etat|lacz\w* etat|dw(och|u) szkol/,'pSzkola'],
+  [/chorob|zachoruj|\bl4\b|zwolnieni\w* lekarsk|poratowani/,'pZdrowie'],
   [/ofert\w* pracy|szukam pracy|wolne etaty|prac\w* dla nauczyciel/,'pOferty'],
   [/chorob|zachoruj|\bl4\b|zwolnieni\w* lekarsk|pelnomocnik/,'pChoroba'],[/strac\w* prac|zwolni|bezroboc|urzad pracy|stan nieczynn/,'pUtrata']];
  const _route=route;
