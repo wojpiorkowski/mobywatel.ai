@@ -586,7 +586,7 @@ const pismoH=(P,st,kiedy)=>`<div class="gpismo"><small>${kiedy||today()} · ${P.
 
 // wszystkie sprawy „przy Tobie”: główna (plan) i pozostałe, każda zwinięta w karcie
 const ZMIANY=()=>[GM.plan,...(GM.inne||[])];
-// aktualności gminy (jak newsletter): krótka lista, treść po rozwinięciu, całość na stronie gminy; bez nowych działań
+// aktualności gminy (jak newsletter): pierwsza, zwinięta pozycja w „Twojej gminie”; treść po rozwinięciu, całość na stronie gminy; bez nowych działań
 const gdzieA=()=>GM.wladza==='Wójt'?'gminy':'miasta';
 function aktualnosciH(){
  const A=GM.aktualnosci;if(!A)return '';
@@ -594,10 +594,11 @@ function aktualnosciH(){
  const wpis=x=>`<details class="gz gwo"><summary class="it"><span class="gi">${svg(x.ikona)}</span><span class="x"><b>${x.t}</b><small>${x.d} · ${x.k}${x.przy?' · <em class="gprzy">'+x.przy+'</em>':''}</small></span>${svg('chev')}</summary>
   <div class="gzb"><p class="gnt">${x.o}</p><div class="gdok"><ul><li>${lnk(A.www+x.u,'Czytaj na stronie '+gdzieA())}</li></ul></div></div></details>`;
  // widać 3 najnowsze; reszta po „Pokaż więcej” (zwykłe rozwinięcie listy, bez nowych działań)
- const N=3,reszta=A.lista.slice(N);
- return `<div class="ui list glist gwl gnews">${hd('bell','Aktualności')}${A.lista.slice(0,N).map(wpis).join('')}
+ const N=3,reszta=A.lista.slice(N),n=A.lista.length;
+ return `<details class="gz gwo gnews"><summary class="it"><span class="gi">${svg('bell')}</span><span class="x"><b>Aktualności</b><small>${n} ${n<5?'wpisy':'wpisów'} · najnowszy ${A.lista[0].d}</small></span>${svg('chev')}</summary>
+  <div class="gnw-lista">${A.lista.slice(0,N).map(wpis).join('')}
   ${(w=>reszta.length?`<div class="gnw-wiecej" hidden>${reszta.map(wpis).join('')}${w}</div><button type="button" class="gnw-pokaz" aria-expanded="false">Pokaż więcej (${reszta.length})</button>`:w)
-   (`<div class="gdok gbip"><ul><li>${lnk(A.www+'/aktualnosci','Wszystkie aktualności '+gdzieA())}</li></ul></div>`)}</div>`}
+   (`<div class="gdok gbip"><ul><li>${lnk(A.www+'/aktualnosci','Wszystkie aktualności '+gdzieA())}</li></ul></div>`)}</div></details>`}
 document.addEventListener('click',e=>{const b=e.target.closest('.gnw-pokaz');if(!b)return;
  const w=b.previousElementSibling,ukr=!w.hidden;w.hidden=ukr;b.setAttribute('aria-expanded',String(!ukr));
  b.textContent=ukr?'Pokaż więcej ('+w.querySelectorAll('details').length+')':'Pokaż mniej'});
@@ -608,13 +609,13 @@ function openGmina(){
  const it=(k,ic,h,s)=>`<button class="it" data-k="${k}"><span class="gi">${svg(ic)}</span><span class="x"><b>${h}</b><small>${s}</small></span>${svg('chev')}</button>`;
  det.innerHTML=`<div style="height:${top}px;flex:none"></div><div class="nav"><button class="back" id="dclose">${svg('back')}Wróć</button><b>Moja gmina</b><span></span></div>
   <div class="body"><div class="bigcard" style="background-image:url(${d.img})">${faceHTML(d)}</div>
-  ${aktualnosciH()}
   <div class="ui galert glist">${hd('dom','Zmienia się coś przy Tobie')}
    ${ZMIANY().map((Z,i)=>`<details class="gz"><summary class="it"><span class="gi">${svg(Z.ikona||'info')}</span><span class="x"><b>${Z.nazwa}</b><small>${Z.odl} · ${Z.krotko||'uwagi do '+Z.uwagi}${ZLOZ[kluczU(Z)]?' · <b class="gok">uwaga złożona</b>':''}</small></span>${svg('chev')}</summary>
     <div class="gzb">${mapaZ(Z)}${rowsH([['Teraz',Z.teraz],['Projekt',Z.projekt],[Z.uwagaLabel?'Termin':'Uwagi do','<em>'+Z.uwagi+'</em>']])}
     <div class="actions"><button class="btn primary" data-k="z${i}">Zobacz i ${(Z.uwagaLabel||'zgłoś uwagę').replace(/^./,c=>c.toLowerCase())}</button></div>${etapyH(Z)}${dokumentyH(Z)}</div></details>`).join('')}</div>
   ${(A=>A.length?`<div class="ui list glist gakt">${hd('clock','Moja aktywność')}${A.slice(0,4).map((a,j)=>it('a'+j,a.ikona,a.h,a.kiedy+' · '+a.s)).join('')}${A.length>4?it('aWszystko','dots','Cała aktywność',A.length+' wpisów'):''}</div>`:'')(aktyw())}
-  <div class="ui list glist">${hd('doc','Twoja gmina')}
+  <div class="ui list glist gwl">${hd('doc','Twoja gmina')}
+   ${aktualnosciH()}
    ${it('gRada','id',GM.etykRada,GM.wojt.kto+', '+GM.wojt.kad.split(' (')[0]+' · '+radniPod())}
    ${it('gLiczby','coin','Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),'na co idą pieniądze, wykonanie, dług · zapytaj o budżet')}
    ${GM.bo?it('gBO','check','Budżet obywatelski','głosowanie do '+GM.bo.do+' · '+GM.bo.dzielnica.length+' projektów w dzielnicy'):''}
