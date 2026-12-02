@@ -69,6 +69,7 @@ const PRACE={
   menu:[['doc','E-teczka firmy',[
     ['pHistoria','clock','Historia zawodowa','etat, potem własna firma · z ZUS','Pokaż moją historię zawodową'],
     ['pKwalif','id','Kwalifikacje i uprawnienia','4 pozycje · jedna wygasa w styczniu','Jakie mam uprawnienia?'],
+    ['pSkladki','db','Składki i konto w ZUS','ostatnia składka za 10.2026 · 459 tys. zł na koncie','Pokaż moje składki w ZUS'],
     ['pPracownicy','check','Twoi pracownicy','2 osoby zgłoszone w ZUS','Kogo mam zgłoszonego w ZUS?'],
     ['pEmerytura','coin','Emerytura','prognoza przy składkach przedsiębiorcy','Ile będę miał emerytury?']]],
    ['shield','Gdy coś się zmienia',[
@@ -85,8 +86,13 @@ const PRACE={
   pracownicy:[['Paweł Mazur','zgłoszony do ubezpieczeń od 04.2019, umowa o pracę'],['Kamil Nowicki','zgłoszony do ubezpieczeń od 09.2026, umowa zlecenia']],
   emerytura:{rows:[['Wiek emerytalny','65 lat, 12.05.2048'],['Konto w ZUS','386 940 zł'],['Subkonto','72 410 zł'],['Składki od 2012 r.','od najniższej podstawy dla firm'],['W wieku 65 lat','ok. 4 380 zł brutto'],['W wieku 67 lat','ok. 5 200 zł brutto'],['W wieku 70 lat','ok. 6 740 zł brutto']],
    note:'Prognoza zakłada, że do końca płacisz składki od najniższej podstawy. Wyższa podstawa to wyższa emerytura, ale też wyższe składki teraz. Wpłaty na IKZE odliczysz od dochodu także przy podatku liniowym, a przedsiębiorca ma wyższy limit.',
-   skladki:[['2026 (I–X)','10 100 zł'],['2025','11 000 zł'],['2024','9 750 zł'],['2023','9 330 zł'],['2022','7 860 zł']],
-   skladkiNote:'Płacisz od najniższej podstawy dla firm, więc co roku wpływa mniej więcej tyle samo; rośnie tylko z płacą minimalną.',
+   // Jan zaczął pracę w 2002 r., więc nie ma kapitału początkowego; płaci od najniższej podstawy (60% prognozowanej przeciętnej pensji)
+   konto:[['Konto w ZUS','386 940 zł'],['Subkonto','72 410 zł'],['Kapitał początkowy','brak<small class="gsm">pracujesz od 2002 r., wszystko jest na koncie</small>'],['Razem po waloryzacji 01.06.2026','459 350 zł']],
+   skladki:[['10.2026','1 103 zł'],['09.2026','1 103 zł'],['08.2026','1 103 zł'],['07.2026','1 103 zł'],['06.2026','1 103 zł'],['05.2026','1 103 zł']],
+   skladkiTytul:'Ostatnie miesiące',
+   lata:[['2026 (I–X)','11 030 zł'],['2025','11 000 zł'],['2024','9 750 zł']],
+   prognoza:[['W wieku 65 lat, 12.05.2048','ok. 4 380 zł brutto'],['Przy podstawie o 1 000 zł wyższej','ok. 4 750 zł brutto<small class="gsm">składka o 195 zł wyższa</small>']],
+   skladkiNote:'Płacisz od najniższej podstawy dla firm, w 2026 r. 5 652 zł, więc na emeryturę idzie co miesiąc 1 103 zł (19,52%). Od stycznia podstawa rośnie razem z prognozowaną przeciętną pensją. Składkę za listopad, razem ze składkami pracowników, zapłacisz do @15 grudnia. Składki pracowników są na ich kontach, nie na Twoim.',
    przyp:['Przypomnij o wpłacie na IKZE',[['Kiedy',DATY.ikze().przyp+', 9:00'],['O czym','wpłata na IKZE do @31.12, odliczysz ją w PIT za '+DATY.ikze().rok+' r.']]]}
  }
 };
@@ -150,9 +156,9 @@ function pracaInit(){
    if(E.konto){
     const sek=(t,r)=>`<div class="row pod"><span><b>${t}</b></span></div>`+rowsH(r);
     await info({icon:'db',title:'Składki i konto w ZUS',source:'ZUS, konto ubezpieczonego (dane fikcyjne)',rows:[],
-     body:`<div class="rows">${rowsH(E.konto)}${sek(E.skladkiTytul,E.skladki)}${sek('Prognoza emerytury',E.prognoza)}</div>`,
-     note:E.skladkiNote+' Starsze miesiące, od 1999 r., i każdą wpłatę osobno zobaczysz na swoim koncie w <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>.'});
-    return chips([{label:emerQ,go:S.pEmerytura},{label:'Chcę przejść na emeryturę',go:S.pPrzejscie}]);
+     body:`<div class="rows">${rowsH(E.konto)}${sek(E.skladkiTytul,E.skladki)}${E.lata?sek('Rocznie',E.lata):''}${sek('Prognoza emerytury',E.prognoza)}</div>`,
+     note:E.skladkiNote+' Starsze miesiące i każdą wpłatę osobno zobaczysz na swoim koncie w <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>.'});
+    return chips([{label:emerQ,go:S.pEmerytura},PR.emerytura.przejscie?{label:'Chcę przejść na emeryturę',go:S.pPrzejscie}:E.przyp&&{label:E.przyp[0],go:()=>result({title:'Przypomnienie ustawione',rows:E.przyp[1]})}].filter(Boolean));
    }
    await info({icon:'coin',title:'Historia składek na emeryturę',source:'ZUS, konto ubezpieczonego (dane fikcyjne)',rows:E.skladki,
     note:E.skladkiNote+' Wszystkie lata i każdy miesiąc osobno zobaczysz na swoim koncie w <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>.'});
