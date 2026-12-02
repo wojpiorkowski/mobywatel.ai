@@ -14,7 +14,7 @@ def T(name, desc, props=None, req=None):
 DOK = ['dowod', 'paszport']
 
 ODCZYTY = [
-    T('moja_praca', 'E-teczka: pracodawca, stanowisko, historia zatrudnienia z ZUS, kwalifikacje i uprawnienia (z datami ważności), umowa zlecenia.'),
+    T('moja_praca', 'E-teczka: pracodawca, stanowisko, historia zatrudnienia z ZUS, kwalifikacje i uprawnienia (z datami ważności), umowa zlecenia; konto w ZUS z ostatnimi składkami, co przysługuje przy przejściu na emeryturę (świadczenie kompensacyjne, odprawa), chorobie i zmianie szkoły, oferty pracy dla nauczycieli w okolicy.'),
     T('moja_gmina', 'Gmina, w której mieszka użytkowniczka: wójt (kadencje, wybory), rada (skład, Twój radny: kontakt, lista, klub, komisje, interpelacje, oświadczenia majątkowe, dyżur i imienne głosowania), sołectwo, najbliższa sesja i zmiana planu przy jej domu. Użyj na pytania o gminę, wójta, radnego, sołtysa.'),
     T('plan_miejscowy', 'Projekt zmiany planu miejscowego przy domu użytkowniczki: co się zmienia, dojazd, terminy konsultacji i uwag, argumenty za i przeciw ze źródłami. Uwagę złożysz akcją zloz_uwage_do_planu.'),
     T('uchwaly_sesji', 'Projekty uchwał na najbliższej sesji rady gminy. Bez parametru: lista. Z parametrem uchwala: wyjaśnienie prostym językiem (co się zmienia, kogo dotyczy, ile to kosztuje użytkowniczkę, opinia komisji, za i przeciw).', {'uchwala': S(e=['budzet', 'podatek', 'dzialka'])}),
@@ -35,7 +35,7 @@ ODCZYTY = [
     T('skrzynka', 'Skrzynka e-Doręczeń: pisma z urzędów z treścią, datą odebrania i terminem odpowiedzi (termin biegnie od odebrania pisma).'),
     T('moje_pliki', 'Pliki użytkowniczki w aplikacji (faktury, umowy PDF). Użyj, gdy potrzebne są załączniki lub dokument do podpisu.', {'szukaj': S(d='słowa kluczowe')}),
     T('naleznosci', 'Do zapłaty: podatki i opłaty lokalne (ePłatności, tylko w gminach, które są w programie), składki ZUS (płaci się je w mZUS lub przelewem na rachunek składkowy) oraz mandaty z usługi Mandaty (Policja, KAS). Mandatów z fotoradarów GITD tu nie ma.'),
-    T('emerytura', 'Stan konta w ZUS i prognoza emerytury dla wieku przejścia.', {'wiek_przejscia': S('integer')}),
+    T('emerytura', 'Stan konta w ZUS, składki z ostatnich miesięcy i prognoza emerytury dla wieku przejścia.', {'wiek_przejscia': S('integer')}),
     T('terminy_zus', 'Wolne terminy e-wizyty (wideorozmowy) w ZUS.', {'temat': S(d='np. zasiłek macierzyński, emerytura, 800+')}, ['temat']),
     T('moje_pojazdy', 'Pojazdy użytkowniczki z CEPiK: OC (ubezpieczyciel, koniec umowy), badanie techniczne, licznik. Rejestr nie wie, czy umowa OC przedłuży się sama.'),
     T('punkty_karne', 'Punkty karne kierowcy, wykroczenia i daty wygaśnięcia. Limit: 20 pkt w pierwszym roku od wydania pierwszego prawa jazdy, potem 24 pkt; okres próbny to osobna sprawa.'),

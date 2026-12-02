@@ -194,7 +194,8 @@ def r_emerytura(a, s):
            [['Prognoza (brutto)', '%s zł miesięcznie' % '{:,}'.format(kw).replace(',', ' ')]]
     return dict(skladki=e['skladki'], subkonto=e['subkonto'], kapital_poczatkowy=e.get('kapital'), wiek_emerytalny=e['wiek'], wiek_przejscia=w, prognoza_brutto=kw,
                 uwaga='prognoza przy obecnych zarobkach; według ZUS każdy rok pracy dłużej to 8–12% więcej',
-                wniosek='EMP, w eZUS albo w placówce ZUS, najwcześniej 30 dni przed osiągnięciem wieku emerytalnego'), \
+                wniosek='EMP, w eZUS albo w placówce ZUS, najwcześniej 30 dni przed osiągnięciem wieku emerytalnego',
+                konto_zus=P().get('konto_zus') or P().get('praca', {}).get('konto_zus')), \
         dict(icon='coin', title='Prognoza emerytury: %d lat' % w, source='ZUS, konto ubezpieczonego', rows=rows,
              note='Prognoza przy obecnych zarobkach. Według ZUS każdy rok pracy dłużej podnosi świadczenie o 8–12%.')
 

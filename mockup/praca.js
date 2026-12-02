@@ -12,9 +12,16 @@ const PRACE={
   menu:[['doc','E-teczka',[
     ['pHistoria','clock','Historia zatrudnienia','4 okresy z ZUS, świadectwa pracy','Pokaż moją historię zatrudnienia'],
     ['pKwalif','id','Kwalifikacje i uprawnienia','4 pozycje · przekażesz znakiem mObywatela','Jakie mam kwalifikacje?'],
+    ['pSkladki','db','Składki i konto w ZUS','ostatnia składka za 10.2026 · 653 tys. zł na koncie','Pokaż moje składki w ZUS'],
     ['pEmerytura','coin','Emerytura','wiek emerytalny 60 lat, 03.02.2029','Ile będę miała emerytury?']]],
    ['shield','Gdy coś się zmienia',[
-    ['pUtrata','alert','Gdy szkoła rozwiąże stosunek pracy','Karta Nauczyciela: odprawa albo stan nieczynny','Co zrobić, gdy stracę pracę?']]]],
+    ['pPrzejscie','coin','Chcę przejść na emeryturę','świadczenie kompensacyjne już teraz albo emerytura w 2029','Kiedy mogę przejść na emeryturę?'],
+    ['pZdrowie','alert','Choroba i urlop dla poratowania zdrowia','zwolnienie lekarskie, zasiłek, do roku urlopu','Co mi przysługuje, gdy zachoruję?'],
+    ['pSzkola','dom','Zmiana szkoły albo łączenie etatów','przeniesienie z mianowaniem, uzupełnienie etatu','Czy mogę zmienić szkołę albo uczyć w dwóch?'],
+    ['pUtrata','alert','Gdy szkoła rozwiąże stosunek pracy','Karta Nauczyciela: odprawa albo stan nieczynny','Co zrobić, gdy stracę pracę?']]],
+   // same ogłoszenia z kuratorium i urzędu pracy; aplikuje się u pracodawcy, nie przez portal
+   ['bell','Praca dla nauczycieli',[
+    ['pOferty','bell','Oferty w gminie i powiecie','3 oferty z matematyki i informatyki · kuratorium, urząd pracy','Jakie są oferty pracy dla nauczycieli w okolicy?']]]],
   historia:[['09.1993–08.2001','SP nr 24 w Lublinie, umowa o pracę, od 1997 r. mianowanie'],['09.2001–obecnie','SP w Lipowcu, mianowanie'],['07.2015–08.2015','Biuro Turystyki Lato sp. z o.o., umowa zlecenia'],['10.2026–obecnie','Lingwa Plus sp. z o.o., umowa zlecenia']],
   historiaNote:'Świadectwa pracy z obu szkół są w Twoich plikach. Nowe świadectwo pracodawca doda tu sam, a umowy zlecenia widać ze zgłoszeń do ZUS.',
   kwalif:[['Magister matematyki','UMCS, 1993, z przygotowaniem pedagogicznym'],['Studia podyplomowe z informatyki','UMCS, 2005, uprawniają do nauczania informatyki'],
@@ -23,8 +30,35 @@ const PRACE={
   przekazLabel:'Przekaż pracodawcy',przekazOdbiorca:'Akademia Matura sp. z o.o. (przykład)',
   emerytura:{rows:[['Wiek emerytalny','60 lat, 03.02.2029'],['Składki','512 300 zł'],['Kapitał początkowy','98 700 zł'],['W wieku 60 lat','ok. 3 980 zł brutto'],['W wieku 62 lat','ok. 4 730 zł brutto'],['W wieku 65 lat','ok. 6 120 zł brutto']],
    note:'Każdy rok dłużej podnosi emeryturę, bo rośnie kapitał i skraca się średnie dalsze trwanie życia.',
-   skladki:[['2026 (I–X)','18 260 zł'],['2025','21 480 zł'],['2024','20 310 zł'],['2023','18 750 zł'],['2022','16 900 zł']],
-   skladkiNote:'Składki na emeryturę płaci szkoła od pensji. Z umowy zlecenia w Lingwa Plus ich nie ma, bo pensja z etatu jest wyższa od minimalnej; jest tylko zdrowotna.'}
+   // konto i ostatnie miesiące; całą historię (od 1999 r. miesiąc po miesiącu) pokazuje eZUS
+   konto:[['Konto w ZUS','512 300 zł'],['Subkonto','41 900 zł'],['Kapitał początkowy','98 700 zł<small class="gsm">za pracę przed 1999 r.</small>'],['Razem po waloryzacji 01.06.2026','652 900 zł']],
+   skladki:[['10.2026','1 997 zł<small class="gsm">z nagrodą na Dzień Edukacji</small>'],['09.2026','1 807 zł'],['08.2026','1 807 zł'],['07.2026','1 807 zł'],['06.2026','1 807 zł'],['05.2026','1 807 zł']],
+   skladkiTytul:'Ostatnie miesiące',prognoza:[['W wieku 60 lat, 03.02.2029','ok. 3 980 zł brutto']],
+   skladkiNote:'Składkę na emeryturę (19,52% pensji) odprowadza szkoła; za listopad wpłaci ją do @15 grudnia. Z umowy zlecenia w Lingwa Plus jest tylko składka zdrowotna, bo pensja z etatu przekracza płacę minimalną.',
+   // w 2026 r. kobieta może przejść na świadczenie kompensacyjne od 56 lat (próg rośnie co 2 lata); wylicza się je jak emeryturę z kapitału
+   przejscie:[['Emerytura','od 03.02.2029, gdy skończysz 60 lat; wniosek złożysz od 04.01.2029'],
+    ['Świadczenie kompensacyjne','wcześniejsze świadczenie dla nauczycieli; spełniasz warunki już teraz: masz ponad 56 lat i 33 lata pracy, wszystkie w szkole, na ponad pół etatu'],
+    ['Jak','rozwiązujesz stosunek pracy na własną prośbę (3 miesiące wypowiedzenia, szkoły zwykle uzgadniają koniec roku szkolnego) i składasz wniosek do ZUS'],
+    ['Ile','od 09.2027 ok. 2 800 zł brutto, bo kapitał przestaje rosnąć; od 60 lat ZUS z urzędu przyzna emeryturę, ok. 3 300 zł zamiast ok. 3 980 zł przy pracy do końca'],
+    ['Dorabianie','możesz, także na zleceniu w Lingwa Plus, ale powyżej limitów przychodu ZUS zmniejszy albo zawiesi świadczenie'],
+    ['Odprawa','6 pensji (ok. 56 tys. zł brutto), bo masz ponad 20 lat pracy w szkole; tak samo przy świadczeniu i przy emeryturze'],
+    ['Kto odpowiada','dyrektor szkoły: rozwiązanie stosunku pracy, odprawa, świadectwo pracy i zaświadczenie do wniosku; ZUS: przyznanie i wypłata']],
+   zdrowie:[['Zwolnienie lekarskie','lekarz wystawia e-ZLA, szkoła i ZUS dostają je same; zobaczysz je tutaj'],
+    ['Pierwsze 14 dni w roku','wynagrodzenie chorobowe od szkoły (krócej niż 33 dni, bo masz ponad 50 lat), 80% pensji'],
+    ['Od 15. dnia','zasiłek chorobowy z ZUS, 80% pensji, do 182 dni; wypłaca go szkoła jako płatnik'],
+    ['Zlecenie w Lingwa Plus','na zwolnieniu nie prowadź korepetycji, bo stracisz zasiłek; ze zlecenia zasiłku nie ma, bo nie płacisz z niego składki chorobowej'],
+    ['Urlop dla poratowania zdrowia','do roku naraz, w sumie do 3 lat w całej pracy, gdy wymaga tego leczenie albo sanatorium; przysługuje Ci, bo masz ponad 7 lat pracy w szkole na pełnym etacie'],
+    ['Pensja na urlopie','wynagrodzenie zasadnicze, dodatek za wysługę lat i dodatek wiejski; w tym czasie nie możesz pracować zarobkowo, także na zleceniu'],
+    ['Przed emeryturą','gdy do emerytury zostanie mniej niż rok, urlop skończy się z końcem miesiąca przed jej nabyciem'],
+    ['Kto odpowiada','dyrektor szkoły kieruje na badanie i udziela urlopu; lekarz medycyny pracy orzeka, czy jest potrzebny; ZUS kontroluje zwolnienia']],
+   szkola:[['Przeniesienie do innej szkoły','na własną prośbę, za zgodą dyrektora nowej szkoły; zachowujesz mianowanie, stopień dyplomowany i staż'],
+    ['Gdy brakuje godzin','gmina może uzupełnić Ci etat w innej szkole w gminie, np. w SP w Woli Lipowieckiej; pensja liczy się z obu szkół jak z jednego etatu'],
+    ['Zamiast zwolnienia','przy braku godzin dyrektor może też za Twoją zgodą ograniczyć etat, ale nie mniej niż do połowy'],
+    ['Druga szkoła','możesz uczyć dodatkowo w innej szkole na osobnej umowie, jeśli nie koliduje to z planem lekcji'],
+    ['Kto odpowiada','dyrektor szkoły (przydział godzin, zgoda na przeniesienie), Wójt Gminy Lipowiec jako organ prowadzący (uzupełnienie etatu), Lubelski Kurator Oświaty (nadzór)']],
+   oferty:[{s:'Nauczyciel matematyki',g:'Szkoła Podstawowa w Woli Lipowieckiej, gmina Lipowiec',wym:'6/18 etatu od @01.02.2027, na stałe',do:'18.12.2026',zr:'Lubelski Kurator Oświaty, oferty pracy'},
+    {s:'Nauczyciel informatyki',g:'Zespół Szkół Ponadpodstawowych w Lipowcu, powiat lubelski',wym:'8/18 etatu od @01.02.2027',do:'08.01.2027',zr:'Lubelski Kurator Oświaty, oferty pracy'},
+    {s:'Nauczyciel matematyki w kursach maturalnych',g:'Centrum Edukacji Plus, Lublin (szkoła niepubliczna)',wym:'umowa zlecenia, weekendy',do:'31.01.2027',zr:'Powiatowy Urząd Pracy w Lublinie'}]}
  },
  /* Jan: jednoosobowa firma instalacyjna z dwoma pracownikami; dane zgodne z serwer/persony.py (CEIDG, emerytura) */
  jan:{
@@ -35,6 +69,7 @@ const PRACE={
   menu:[['doc','E-teczka firmy',[
     ['pHistoria','clock','Historia zawodowa','etat, potem własna firma · z ZUS','Pokaż moją historię zawodową'],
     ['pKwalif','id','Kwalifikacje i uprawnienia','4 pozycje · jedna wygasa w styczniu','Jakie mam uprawnienia?'],
+    ['pSkladki','db','Składki i konto w ZUS','ostatnia składka za 10.2026 · 459 tys. zł na koncie','Pokaż moje składki w ZUS'],
     ['pPracownicy','check','Twoi pracownicy','2 osoby zgłoszone w ZUS','Kogo mam zgłoszonego w ZUS?'],
     ['pEmerytura','coin','Emerytura','prognoza przy składkach przedsiębiorcy','Ile będę miał emerytury?']]],
    ['shield','Gdy coś się zmienia',[
@@ -51,8 +86,13 @@ const PRACE={
   pracownicy:[['Paweł Mazur','zgłoszony do ubezpieczeń od 04.2019, umowa o pracę'],['Kamil Nowicki','zgłoszony do ubezpieczeń od 09.2026, umowa zlecenia']],
   emerytura:{rows:[['Wiek emerytalny','65 lat, 12.05.2048'],['Konto w ZUS','386 940 zł'],['Subkonto','72 410 zł'],['Składki od 2012 r.','od najniższej podstawy dla firm'],['W wieku 65 lat','ok. 4 380 zł brutto'],['W wieku 67 lat','ok. 5 200 zł brutto'],['W wieku 70 lat','ok. 6 740 zł brutto']],
    note:'Prognoza zakłada, że do końca płacisz składki od najniższej podstawy. Wyższa podstawa to wyższa emerytura, ale też wyższe składki teraz. Wpłaty na IKZE odliczysz od dochodu także przy podatku liniowym, a przedsiębiorca ma wyższy limit.',
-   skladki:[['2026 (I–X)','10 100 zł'],['2025','11 000 zł'],['2024','9 750 zł'],['2023','9 330 zł'],['2022','7 860 zł']],
-   skladkiNote:'Płacisz od najniższej podstawy dla firm, więc co roku wpływa mniej więcej tyle samo; rośnie tylko z płacą minimalną.',
+   // Jan zaczął pracę w 2002 r., więc nie ma kapitału początkowego; płaci od najniższej podstawy (60% prognozowanej przeciętnej pensji)
+   konto:[['Konto w ZUS','386 940 zł'],['Subkonto','72 410 zł'],['Kapitał początkowy','brak<small class="gsm">pracujesz od 2002 r., wszystko jest na koncie</small>'],['Razem po waloryzacji 01.06.2026','459 350 zł']],
+   skladki:[['10.2026','1 103 zł'],['09.2026','1 103 zł'],['08.2026','1 103 zł'],['07.2026','1 103 zł'],['06.2026','1 103 zł'],['05.2026','1 103 zł']],
+   skladkiTytul:'Ostatnie miesiące',
+   lata:[['2026 (I–X)','11 030 zł'],['2025','11 000 zł'],['2024','9 750 zł']],
+   prognoza:[['W wieku 65 lat, 12.05.2048','ok. 4 380 zł brutto'],['Z podstawą o 1 000 zł wyższą','ok. 4 750 zł<small class="gsm">składka +195 zł</small>']],
+   skladkiNote:'Płacisz od najniższej podstawy dla firm, w 2026 r. 5 652 zł, więc na emeryturę idzie co miesiąc 1 103 zł (19,52%). Od stycznia podstawa rośnie razem z prognozowaną przeciętną pensją. Składkę za listopad, razem ze składkami pracowników, zapłacisz do @15 grudnia. Składki pracowników są na ich kontach, nie na Twoim.',
    przyp:['Przypomnij o wpłacie na IKZE',[['Kiedy',DATY.ikze().przyp+', 9:00'],['O czym','wpłata na IKZE do @31.12, odliczysz ją w PIT za '+DATY.ikze().rok+' r.']]]}
  }
 };
@@ -109,13 +149,40 @@ function pracaInit(){
   async pEmerytura(){
    const E=PR.emerytura;
    await info({icon:'coin',title:'Prognoza emerytury',source:'ZUS, informacja o stanie konta (dane fikcyjne)',rows:E.rows,note:E.note});
-   chips([{label:'Historia składek',go:S.pSkladki},E.przyp&&{label:E.przyp[0],go:()=>result({title:'Przypomnienie ustawione',rows:E.przyp[1]})},{label:'Umów e-wizytę w ZUS',go:()=>say('Najbliższy wolny termin e-wizyty w ZUS to 7 grudnia o 10:30. Napisz „umów”, a zarezerwuję.')}].filter(Boolean));
+   chips([{label:PR.emerytura.konto?'Składki i konto w ZUS':'Historia składek',go:S.pSkladki},E.przyp&&{label:E.przyp[0],go:()=>result({title:'Przypomnienie ustawione',rows:E.przyp[1]})},{label:'Umów e-wizytę w ZUS',go:()=>say('Najbliższy wolny termin e-wizyty w ZUS to 7 grudnia o 10:30. Napisz „umów”, a zarezerwuję.')}].filter(Boolean));
   },
   async pSkladki(){
    const E=PR.emerytura;
+   if(E.konto){
+    const sek=(t,r)=>`<div class="row pod"><span><b>${t}</b></span></div>`+rowsH(r);
+    await info({icon:'db',title:'Składki i konto w ZUS',source:'ZUS, konto ubezpieczonego (dane fikcyjne)',rows:[],
+     body:`<div class="rows">${rowsH(E.konto)}${sek(E.skladkiTytul,E.skladki)}${E.lata?sek('Rocznie',E.lata):''}${sek('Prognoza emerytury',E.prognoza)}</div>`,
+     note:E.skladkiNote+' Starsze miesiące i każdą wpłatę osobno zobaczysz na swoim koncie w <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>.'});
+    return chips([{label:emerQ,go:S.pEmerytura},PR.emerytura.przejscie?{label:'Chcę przejść na emeryturę',go:S.pPrzejscie}:E.przyp&&{label:E.przyp[0],go:()=>result({title:'Przypomnienie ustawione',rows:E.przyp[1]})}].filter(Boolean));
+   }
    await info({icon:'coin',title:'Historia składek na emeryturę',source:'ZUS, konto ubezpieczonego (dane fikcyjne)',rows:E.skladki,
     note:E.skladkiNote+' Wszystkie lata i każdy miesiąc osobno zobaczysz na swoim koncie w <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>.'});
    chips([{label:emerQ,go:S.pEmerytura},{label:'Na razie wystarczy'}]);
+  },
+  async pPrzejscie(){
+   await info({icon:'coin',title:'Przejście na emeryturę',source:'Ustawa o nauczycielskich świadczeniach kompensacyjnych, Karta Nauczyciela (art. 87), ZUS (wyliczenia uproszczone, dane fikcyjne)',rows:PR.emerytura.przejscie,
+    note:'Wniosek o świadczenie i emeryturę złożysz na <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>. Decyzja, kiedy odejść, jest Twoja; tu widać tylko, co Ci przysługuje.'});
+   chips([{label:'Składki i konto w ZUS',go:S.pSkladki},{label:'Na razie wystarczy'}]);
+  },
+  async pZdrowie(){
+   await info({icon:'alert',title:'Choroba i urlop dla poratowania zdrowia',source:'Karta Nauczyciela (art. 73), ustawa o świadczeniach z ubezpieczenia chorobowego',rows:PR.emerytura.zdrowie});
+   chips([{label:'Na razie wystarczy'}]);
+  },
+  async pSzkola(){
+   await info({icon:'dom',title:'Zmiana szkoły albo łączenie etatów',source:'Karta Nauczyciela (art. 18 i 22)',rows:PR.emerytura.szkola,
+    note:'Wolne etaty w szkołach w okolicy są w ofertach pracy dla nauczycieli.'});
+   chips([{label:'Oferty dla nauczycieli',go:S.pOferty},{label:'Na razie wystarczy'}]);
+  },
+  async pOferty(){
+   const nb=x=>`<div class="gzbk"><b>${x.s}</b><small>${x.g}</small><small>${x.wym}</small><small class="gzbn">zgłoszenia do <b>${x.do}</b> · ${x.zr}</small></div>`;
+   await info({icon:'bell',title:'Oferty pracy dla nauczycieli',source:'Lubelski Kurator Oświaty, Powiatowy Urząd Pracy w Lublinie (dane fikcyjne)',body:PR.emerytura.oferty.map(nb).join(''),
+    note:'Pokazuję oferty z matematyki i informatyki, bo do tego masz kwalifikacje. Zgłaszasz się bezpośrednio w szkole. Wszystkie oferty z kraju są w <a href="https://oferty.praca.gov.pl" target="_blank" rel="noopener">Centralnej Bazie Ofert Pracy</a>.'});
+   chips([{label:'Kwalifikacje i uprawnienia',go:S.pKwalif},{label:'Na razie wystarczy'}]);
   },
   // Ewa jest mianowaną nauczycielką: rozwiązanie stosunku pracy reguluje Karta Nauczyciela (art. 20), nie Kodeks pracy
   async pUtrata(){
@@ -148,7 +215,10 @@ function pracaInit(){
  // trasy tylko do spraw, które ma bieżąca osoba (np. „zwolnienie” to u Ewy utrata pracy, u Jana choroba)
  const klucze=new Set(PR.menu.flatMap(g=>g[2].map(x=>x[0])));
  const TRASY=[[/kwalifikac|uprawnien|pierwsz\w* pomoc|egzamin|\bg3\b/,'pKwalif'],[/histori\w* (zatrudnienia|zawodow)|swiadectw\w* pracy/,'pHistoria'],
-  [/pracownik|badani\w* okresow|skierowani\w* na badani/,'pPracownicy'],[/emerytur|ikze/,'pEmerytura'],
+  [/pracownik|badani\w* okresow|skierowani\w* na badani/,'pPracownicy'],
+  [/przejs\w* na emerytur|kompensac|odpraw\w* emerytal|wczesniejsz\w* emerytur/,'pPrzejscie'],[/skladk|konto w zus|kapital/,'pSkladki'],[/emerytur|ikze/,'pEmerytura'],
+  [/chorob|zachoruj|\bl4\b|zwolnieni\w* lekarsk|poratowani/,'pZdrowie'],[/zmien\w* szkol|zmian\w* szkoly|przenies|uzupelni\w* etat|lacz\w* etat|dw(och|u) szkol/,'pSzkola'],
+  [/ofert\w* pracy|szukam pracy|wolne etaty|prac\w* dla nauczyciel/,'pOferty'],
   [/chorob|zachoruj|\bl4\b|zwolnieni\w* lekarsk|pelnomocnik|zawies\w* (firm|dzialaln)/,'pChoroba'],[/strac\w* prac|zwolni|bezroboc|urzad pracy|stan nieczynn/,'pUtrata']];
  const _route=route;
  route=function(t){
