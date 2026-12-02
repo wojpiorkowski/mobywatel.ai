@@ -164,6 +164,8 @@ const GMINY={
   urzad:'Urząd Miasta Krakowa',bip:'BIP Miasta Krakowa',jednostka:'Dzielnicy XIII Podgórze',twojaJedn:'Twojej dzielnicy',wladza:'Prezydent miasta',
   etykRada:'Prezydent i rady',radaTyt:'Władze miasta i dzielnicy',alert:'Konsultacje do 30.12',f:[['Dzielnica','XIII Podgórze']],uchwalaRadny:0,
   wstep:'W Krakowie najważniejsza sprawa przy Tobie to konsultacje przebudowy ul. Wielickiej, tuż pod Twoim blokiem. Uwagi można składać do <b>30.12.2026</b>. Do tego samego dnia trwa głosowanie w budżecie obywatelskim.',
+  // najwięksi wykonawcy miasta w 2026 r. (Centralny Rejestr Umów); firmy fikcyjne, kwoty spójne z inwestycjami w pliku budżetu
+  umowy:[['Konsorcjum Tor-Mont i Most-Bud','186,4 mln zł','tramwaj do Mistrzejowic, II etap, przetarg, 3 oferty'],['Elektrobus Fabryka Pojazdów sp. z o.o.','142,0 mln zł','40 autobusów elektrycznych, przetarg, 2 oferty'],['Eko-Odbiór Małopolska sp. z o.o.','96,5 mln zł','odbiór odpadów w dzielnicach XI–XVIII, przetarg, 2 oferty'],['Budomex Podgórze sp. z o.o.','31,2 mln zł','mieszkania komunalne przy ul. Półłanki, przetarg, 4 oferty'],['Miejskie Usługi Drogowe sp. z o.o.','24,8 mln zł','spółka miasta, utrzymanie dróg, zlecenie in-house'],['Ogród-Serwis sp. z o.o.','8,9 mln zł','utrzymanie zieleni w Podgórzu i Płaszowie, przetarg, 5 ofert'],['Pracownia Projektowa Arkada','3,6 mln zł','projekt przebudowy ul. Wielickiej, przetarg, 3 oferty'],['Studio Komunikacji Kreda','1,2 mln zł','kampanie informacyjne miasta, przetarg, 2 oferty'],['Termo-Instal sp. j.','742 tys. zł','instalacja c.o. w SP nr 34, przetarg, 1 oferta'],['Kancelaria radców prawnych','640 tys. zł','obsługa prawna urzędu, zapytanie ofertowe']],
   budzetPyt:['Ile miasto wydaje na oświatę?','Ile kosztuje przebudowa ul. Wielickiej?','Jak rośnie dług miasta?'],
   wojt:{kto:'Marek Zawada',od:2024,kad:'1. kadencja (od 2024)',wybory:'2024: II tura, 51,2% głosów'},
   rada:{nazwa:'Rada Miasta Krakowa',n:43,wojta:24,komitet:'koalicja KWW Kraków Razem i KWW Nowy Kraków',jeden:'',frekw:'47%',
@@ -617,9 +619,8 @@ function openGmina(){
   <div class="ui list glist gwl">${hd('doc','Twoja gmina')}
    ${aktualnosciH()}
    ${it('gRada','id',GM.etykRada,GM.wojt.kto+', '+GM.wojt.kad.split(' (')[0]+' · '+radniPod())}
-   ${it('gLiczby','coin','Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),'na co idą pieniądze, wykonanie, dług · zapytaj o budżet')}
+   ${it('gLiczby','coin','Budżet '+(GM.wladza==='Wójt'?'gminy':'miasta'),'na co idą pieniądze, kto je dostaje, dług · zapytaj o budżet')}
    ${GM.bo?it('gBO','check','Budżet obywatelski','głosowanie do '+GM.bo.do+' · '+GM.bo.dzielnica.length+' projektów w dzielnicy'):''}
-   ${GM.umowy?it('gUmowy','db','Kto dostaje pieniądze gminy','umowy z Centralnego Rejestru Umów'):''}
    ${it('glos','mail','Zabierz głos','projekt uchwały, debata o raporcie, kandydowanie')}
    ${srcH(GM.typ+', '+GM.mieszk+' mieszkańców')}</div></div>`;
  tick();det.classList.add('on');

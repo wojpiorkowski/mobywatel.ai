@@ -52,6 +52,7 @@ async function budzetKarta(){
   ${sek('clock','Wykonanie w działach',`<p class="gbud-p">Kreska to upływ roku (${rok}%). Niższe wykonanie niż upływ roku nie oznacza problemu: inwestycje płaci się zwykle pod koniec roku, po odbiorach, a rezerwy są na nieprzewidziane wydatki. Gorzej, gdy wydatki bieżące (oświata, pomoc społeczna) zostają daleko w tyle albo zbliżają się do 100% planu przed końcem roku.</p>`+wyd.map(wyk).join(''))}
   ${sek('db','Dług i wynik w kolejnych latach',`<p class="gbud-p">Dług na koniec roku${H.some(h=>h.rok===B.rok)?' ('+B.rok+': prognoza z planu)':''}</p>${dlugH}${hist}<p class="gbud-p">* plan. Deficyt ${B.rok} r. pokrywają: ${B.finansowanie.przychody.map(([n,v])=>n.toLowerCase()+' '+kwB(B,v)).join(', ')}; spłata rat: ${kwB(B,sumB(B.finansowanie.rozchody.map(([,v])=>({v})),'v'))}.</p>`)}
   ${sek('dom','Inwestycje przy Tobie i największe',`<ul>${inw.map(inwH).join('')}</ul>`)}
+  ${GM.umowy?sek('db','Kto dostaje pieniądze '+(GM.wladza==='Wójt'?'gminy':'miasta'),`<p class="gbud-p">Najwięksi wykonawcy w ${B.rok} r. według Centralnego Rejestru Umów: komu ${gminaB()} płaci i za co.</p><div class="rows">${GM.umowy.map(([k,v,o])=>`<div class="row"><span>${k}<small class="gsm">${o}</small></span><b>${v}</b></div>`).join('')}</div><div class="note">Wszystkie umowy znajdziesz w <a href="https://www.gov.pl/web/finanse/rejestr-umow-jsfp" target="_blank" rel="noopener">Centralnym Rejestrze Umów</a>. Firmy i kwoty są fikcyjne (prototyp).</div>`):''}
   ${sek('doc','Dokumenty budżetu w '+GM.bip,dokH+`<ul><li><a href="${BUDZET_PLIK[OS.id]}" target="_blank" rel="noopener"><b>Plik budżetu ${B.rok} (dane, JSON)</b><small>z tego pliku liczę wykresy i odpowiadam na pytania</small></a></li></ul><div class="note">Odnośniki do BIP są fikcyjne (prototyp).</div>`)}
   <div class="gsek">Zapytaj o budżet</div>
   <form class="gbq"><input type="text" placeholder="Np. ${esc(PYT[0]||'Ile wydajemy na oświatę?')}" aria-label="Pytanie o budżet" maxlength="200"><button class="btn primary" type="submit">Zapytaj</button></form>
@@ -90,7 +91,7 @@ function budzetInit(){
  Object.assign(S,{
   async gLiczby(){
    try{await budzetKarta()}catch(e){await say('Nie udało się wczytać pliku budżetu. Spróbuj jeszcze raz za chwilę.');return}
-   chips([{label:'Sesje rady',go:S.gSesja},GM.bo?{label:'Zagłosuj w budżecie obywatelskim',go:S.gBO}:{label:'Kto dostaje pieniądze gminy?',go:S.gUmowy}]);
+   chips([{label:'Sesje rady',go:S.gSesja},...(GM.bo?[{label:'Zagłosuj w budżecie obywatelskim',go:S.gBO}]:[])]);
   },
   async budzetOdp(q){
    const B=await budzetDane(),n=norm(q),H=B.historia,D=sumB(B.dochody,'plan'),Wy=sumB(B.wydatki,'plan');
