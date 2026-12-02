@@ -35,7 +35,7 @@ ODCZYTY = [
     T('skrzynka', 'Skrzynka e-Doręczeń: pisma z urzędów z treścią, datą odebrania i terminem odpowiedzi (termin biegnie od odebrania pisma).'),
     T('moje_pliki', 'Pliki użytkowniczki w aplikacji (faktury, umowy PDF). Użyj, gdy potrzebne są załączniki lub dokument do podpisu.', {'szukaj': S(d='słowa kluczowe')}),
     T('naleznosci', 'Do zapłaty: podatki i opłaty lokalne (ePłatności, tylko w gminach, które są w programie), składki ZUS (płaci się je w mZUS lub przelewem na rachunek składkowy) oraz mandaty z usługi Mandaty (Policja, KAS). Mandatów z fotoradarów GITD tu nie ma.'),
-    T('emerytura', 'Stan konta w ZUS i prognoza emerytury dla wieku przejścia.', {'wiek_przejscia': S('integer')}),
+    T('emerytura', 'Stan konta w ZUS, składki z ostatnich miesięcy i prognoza emerytury dla wieku przejścia.', {'wiek_przejscia': S('integer')}),
     T('terminy_zus', 'Wolne terminy e-wizyty (wideorozmowy) w ZUS.', {'temat': S(d='np. zasiłek macierzyński, emerytura, 800+')}, ['temat']),
     T('moje_pojazdy', 'Pojazdy użytkowniczki z CEPiK: OC (ubezpieczyciel, koniec umowy), badanie techniczne, licznik. Rejestr nie wie, czy umowa OC przedłuży się sama.'),
     T('punkty_karne', 'Punkty karne kierowcy, wykroczenia i daty wygaśnięcia. Limit: 20 pkt w pierwszym roku od wydania pierwszego prawa jazdy, potem 24 pkt; okres próbny to osobna sprawa.'),

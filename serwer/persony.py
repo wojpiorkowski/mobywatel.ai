@@ -70,6 +70,13 @@ PERSONY['jan'] = dict(
     sprawy=[['Czynności sprawdzające VAT, US Kraków-Podgórze', 'czeka na Twoją odpowiedź do 25.11.2026'],
             ['Wniosek o paszport dla Hanny', 'zakończona 06.2022'], ['Karta Dużej Rodziny dla Igora', 'zakończona 02.2021']],
     emerytura=dict(skladki='386 940 zł', subkonto='72 410 zł', wiek=65, tabela={65: 4380, 67: 5200, 70: 6740}, krok=0.09),
+    # konto w ZUS jak u Ewy: ostatnie miesiące, resztę pokazuje eZUS
+    konto_zus=dict(konto='386 940 zł', subkonto='72 410 zł', kapital_poczatkowy='brak (praca od 2002 r.)', razem_po_waloryzacji='459 350 zł (waloryzacja 01.06.2026)',
+                   skladki_emerytalne_ostatnie={m + '.2026': '1 103 zł' for m in ('10', '09', '08', '07', '06', '05')},
+                   rocznie={'2026 (I–X)': '11 030 zł', '2025': '11 000 zł', '2024': '9 750 zł'},
+                   podstawa='najniższa dla firm, 5 652 zł w 2026 r. (60% prognozowanej przeciętnej pensji), rośnie od stycznia',
+                   prognoza_65_lat='ok. 4 380 zł brutto; przy podstawie o 1 000 zł wyższej ok. 4 750 zł, składka emerytalna o 195 zł wyższa',
+                   termin='składki za listopad (własne i pracowników) do @15 grudnia', reszta_historii='eZUS (https://www.zus.pl/ezus)'),
     punkty=dict(punkty=0, limit=24, wykroczenia=[]),
     recepty=[dict(osoba='Igor (syn)', lek='Zyrtec, krople doustne', wazna_do='27.11.2026', kod='5117')],
     kursy=KURSY_W('Kraków-Podgórze', 'Kraków', 'Wieliczka', 'Myślenice'),
