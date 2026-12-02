@@ -74,3 +74,31 @@ def G():
     g = GMINY.get(P()['id'])
     if not g: raise ValueError('W tej wersji pokazu dane gminy ma tylko Ewa Nowak (gmina Lipowiec). Powiedz, że ta funkcja jest jeszcze niedostępna dla tej gminy.')
     return g
+
+# Aktualności gminy jak w newsletterze urzędu (te same co w mockup/gmina.js); strona gminy fikcyjna. Także dla Jana (Kraków).
+AKTUALNOSCI = {
+    'ewa': dict(strona='https://www.lipowiec.example', lista=[
+        dict(data='13.11.2026', kategoria='Utrudnienia', tytul='Przerwa w dostawie wody w Lipowcu Kolonii, 19.11', dotyczy='ulica, przy której mieszka użytkownik',
+             tresc='19.11 od 8:00 do 14:00 nie będzie wody przy ul. Szkolnej i Polnej. Gminny Zakład Komunalny wymienia zasuwę na wodociągu. Beczkowóz stanie przy świetlicy w Lipowcu Kolonii.', adres='https://www.lipowiec.example/aktualnosci/2026/przerwa-w-dostawie-wody-lipowiec-kolonia'),
+        dict(data='12.11.2026', kategoria='Konsultacje', tytul='Program współpracy z organizacjami pozarządowymi na 2027 r.',
+             tresc='Wójt zaprasza do opiniowania projektu programu: na jakie zadania gmina da dotacje kołom gospodyń, klubom sportowym i stowarzyszeniom. Uwagi do 26.11, na formularzu z BIP albo w sekretariacie urzędu.', adres='https://www.lipowiec.example/aktualnosci/2026/konsultacje-programu-wspolpracy-2027'),
+        dict(data='10.11.2026', kategoria='Ogłoszenie wójta', tytul='Przetarg na dzierżawę działki 112/5 w Woli Lipowieckiej',
+             tresc='Grunt rolny 1,2 ha, dzierżawa na 3 lata. Przetarg ustny 04.12.2026 o 10:00 w urzędzie gminy, pok. 8. Czynsz wywoławczy 1 400 zł rocznie, wadium 140 zł do 30.11.', adres='https://www.lipowiec.example/aktualnosci/2026/przetarg-dzierzawa-dzialki-112-5-wola-lipowiecka'),
+        dict(data='06.11.2026', kategoria='Komunikat', tytul='Nieodpłatna pomoc prawna w GOK: nowe godziny',
+             tresc='Od 16.11 prawnik przyjmuje we wtorki od 14:00 do 18:00 w GOK, ul. Lubelska 2. Zapisy pod numerem +48 81 000 04 20. Porada jest bezpłatna dla każdego, kto oświadczy, że nie stać go na odpłatną.', adres='https://www.lipowiec.example/aktualnosci/2026/nieodplatna-pomoc-prawna-nowe-godziny'),
+        dict(data='03.11.2026', kategoria='Wydarzenie', tytul='Zbiórka elektroodpadów i opon, 21.11',
+             tresc='W sobotę 21.11 od 9:00 do 13:00 na placu Gminnego Zakładu Komunalnego, ul. Polna 3, oddasz zużyty sprzęt, baterie i do 4 opon z gospodarstwa domowego. Bez opłat.', adres='https://www.lipowiec.example/aktualnosci/2026/zbiorka-elektroodpadow-i-opon'),
+    ]),
+    'jan': dict(strona='https://www.krakow.example', lista=[
+        dict(data='14.11.2026', kategoria='Utrudnienia', tytul='Tramwaje na ul. Wielickiej: objazd w weekend 21.11', dotyczy='ulica, przy której mieszka użytkownik',
+             tresc='Wymiana torowiska przy ul. Wielickiej. Od soboty 21.11, 5:00, do niedzieli 22.11, 23:00, tramwaje jadą objazdem, a wzdłuż Wielickiej kursują autobusy zastępcze z przystanków tramwajowych.', adres='https://www.krakow.example/aktualnosci/2026/wielicka-objazd-tramwajow'),
+        dict(data='12.11.2026', kategoria='Dla przedsiębiorców', tytul='KSeF od @1 stycznia: bezpłatne spotkanie dla małych firm',
+             tresc='Od @1 stycznia 2027 r. faktury w Krajowym Systemie e-Faktur wystawiają wszystkie firmy, także najmniejsze. Doradca z urzędu skarbowego odpowie na pytania 26.11 o 17:00 w siedzibie Rady Dzielnicy XIII. Wstęp wolny.', adres='https://www.krakow.example/aktualnosci/2026/ksef-spotkanie-dla-malych-firm'),
+        dict(data='10.11.2026', kategoria='Konsultacje', tytul='Plan adaptacji Krakowa do zmian klimatu',
+             tresc='Miasto zbiera uwagi do aktualizacji planu: więcej zieleni i zatrzymywania deszczówki na osiedlach, mapa miejsc narażonych na upał. Uwagi do 10.12 przez formularz na stronie konsultacji albo na spotkaniu online 25.11 o 18:00.', adres='https://www.krakow.example/aktualnosci/2026/konsultacje-planu-adaptacji-do-zmian-klimatu'),
+        dict(data='06.11.2026', kategoria='Komunikat', tytul='Mobilny punkt paszportowy na Podgórzu, 27.11',
+             tresc='27.11 od 9:00 do 15:00 wniosek o paszport złożysz w Domu Kultury Podgórze, bez wizyty w urzędzie wojewódzkim. Obowiązują zapisy przez stronę miasta. Zabierz dowód osobisty i aktualne zdjęcie; dziecko musi przyjść z rodzicem.', adres='https://www.krakow.example/aktualnosci/2026/mobilny-punkt-paszportowy-podgorze'),
+        dict(data='04.11.2026', kategoria='Pomoc', tytul='Akcja Zima: noclegownie i ogrzewalnie',
+             tresc='Gdy na mrozie widzisz osobę, która może potrzebować pomocy, zadzwoń pod 112 albo do Straży Miejskiej, 986. Adresy noclegowni, ogrzewalni i punktów z ciepłym posiłkiem są na stronie miasta.', adres='https://www.krakow.example/aktualnosci/2026/akcja-zima-noclegownie-ogrzewalnie'),
+    ]),
+}

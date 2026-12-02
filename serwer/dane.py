@@ -642,6 +642,14 @@ def r_nabory_w_gminie(a, s):
         dict(icon='bell', title='Otwarte nabory w gminie', source=g['bip'] + ', spółki gminne (dane fikcyjne)',
              rows=[[n['stanowisko'] + '<small class="gsm">' + n['gdzie'] + ' · ' + n['warunki'] + ' · ' + n['wynagrodzenie'] + '</small>', 'do ' + n['termin']] for n in g['nabory']])
 
+def r_aktualnosci_gminy(a, s):
+    from gmina import AKTUALNOSCI
+    A = AKTUALNOSCI.get(P()['id'])
+    if not A: raise ValueError('W tej wersji pokazu nie ma aktualności tej gminy.')
+    return dict(A, zasady='Streszczaj krótko i podawaj odnośnik do strony gminy; wyróżnij wpis z polem dotyczy.'), \
+        dict(icon='bell', title='Aktualności', source=A['strona'].replace('https://', '') + ', aktualności (dane fikcyjne)',
+             rows=[[x['tytul'] + '<small class="gsm">' + x['kategoria'] + (' · Twoja ulica' if x.get('dotyczy') else '') + '</small>', x['data']] for x in A['lista']])
+
 def r_jak_zabrac_glos(a, s):
     g = G(); i, db, w = g['inicjatywa'], g['debata'], g['wybory']
     return dict(inicjatywa_uchwalodawcza=dict(i, uwaga='dziś podpisy zbiera się na papierze; zbiórka w aplikacji to proponowana zmiana'),
