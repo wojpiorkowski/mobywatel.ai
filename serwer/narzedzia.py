@@ -14,7 +14,7 @@ def T(name, desc, props=None, req=None):
 DOK = ['dowod', 'paszport']
 
 ODCZYTY = [
-    T('moja_praca', 'E-teczka: pracodawca, stanowisko, historia zatrudnienia z ZUS, kwalifikacje i uprawnienia (z datami ważności), umowa zlecenia.'),
+    T('moja_praca', 'E-teczka: pracodawca, stanowisko, historia zatrudnienia z ZUS, kwalifikacje i uprawnienia (z datami ważności), umowa zlecenia; konto w ZUS z ostatnimi składkami, co przysługuje przy przejściu na emeryturę (świadczenie kompensacyjne, odprawa), chorobie i zmianie szkoły, oferty pracy dla nauczycieli w okolicy.'),
     T('moja_gmina', 'Gmina, w której mieszka użytkowniczka: wójt (kadencje, wybory), rada (skład, Twój radny: kontakt, lista, klub, komisje, interpelacje, oświadczenia majątkowe, dyżur i imienne głosowania), sołectwo, najbliższa sesja i zmiana planu przy jej domu. Użyj na pytania o gminę, wójta, radnego, sołtysa.'),
     T('plan_miejscowy', 'Projekt zmiany planu miejscowego przy domu użytkowniczki: co się zmienia, dojazd, terminy konsultacji i uwag, argumenty za i przeciw ze źródłami. Uwagę złożysz akcją zloz_uwage_do_planu.'),
     T('uchwaly_sesji', 'Projekty uchwał na najbliższej sesji rady gminy. Bez parametru: lista. Z parametrem uchwala: wyjaśnienie prostym językiem (co się zmienia, kogo dotyczy, ile to kosztuje użytkowniczkę, opinia komisji, za i przeciw).', {'uchwala': S(e=['budzet', 'podatek', 'dzialka'])}),

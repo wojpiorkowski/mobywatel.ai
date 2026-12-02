@@ -140,7 +140,31 @@ PERSONY['ewa']['praca'] = dict(
     historia=[['09.1993–08.2001', 'SP nr 24 w Lublinie, umowa o pracę'], ['09.2001–obecnie', 'SP w Lipowcu, umowa o pracę'], ['07.2015–08.2015', 'Biuro Turystyki Lato sp. z o.o., umowa zlecenia'],
               ['10.2026–obecnie', 'Lingwa Plus sp. z o.o., umowa zlecenia']],
     kwalifikacje=[['Magister matematyki z przygotowaniem pedagogicznym', 'UMCS, 1993'], ['Studia podyplomowe z informatyki', 'UMCS, 2005'],
-                  ['Stopień nauczyciela dyplomowanego', 'Lubelski Kurator Oświaty, 2011'], ['Egzaminator maturalny z matematyki', 'ewidencja OKE w Krakowie, od 2012']])
+                  ['Stopień nauczyciela dyplomowanego', 'Lubelski Kurator Oświaty, 2011'], ['Egzaminator maturalny z matematyki', 'ewidencja OKE w Krakowie, od 2012']],
+    # konto w ZUS: tylko ostatnie miesiące, resztę (od 1999 r.) pokazuje eZUS
+    konto_zus=dict(konto='512 300 zł', subkonto='41 900 zł', kapital_poczatkowy='98 700 zł', razem_po_waloryzacji='652 900 zł (waloryzacja 01.06.2026)',
+                   skladki_emerytalne_ostatnie={'10.2026': '1 997 zł (z nagrodą na Dzień Edukacji)', '09.2026': '1 807 zł', '08.2026': '1 807 zł', '07.2026': '1 807 zł', '06.2026': '1 807 zł', '05.2026': '1 807 zł'},
+                   prognoza_60_lat='ok. 3 980 zł brutto', reszta_historii='eZUS (https://www.zus.pl/ezus)',
+                   uwaga='składkę (19,52% pensji) odprowadza szkoła, za listopad do @15 grudnia; ze zlecenia tylko zdrowotna'),
+    # „Gdy coś się zmienia”: tylko co przysługuje i kto odpowiada, bez spraw do załatwienia w portalu
+    gdy_sie_zmienia=dict(
+        przejscie_na_emeryture=dict(emerytura='od 03.02.2029 (60 lat), wniosek od 04.01.2029',
+            swiadczenie_kompensacyjne='spełnia warunki już teraz (w 2026 r. kobiety od 56 lat; 33 lata pracy, wszystkie w szkole); rozwiązanie stosunku pracy na własną prośbę, 3 miesiące wypowiedzenia; od 09.2027 ok. 2 800 zł brutto, od 60 lat emerytura z urzędu ok. 3 300 zł zamiast ok. 3 980 zł; dorabianie z limitami przychodu ZUS',
+            odprawa='6 pensji (ok. 56 tys. zł brutto), ponad 20 lat w szkole, art. 87 KN od 2026 r.',
+            kto_odpowiada='dyrektor szkoły (rozwiązanie, odprawa, świadectwo, zaświadczenie do wniosku), ZUS (przyznanie i wypłata); wniosek na eZUS'),
+        choroba=dict(e_zla='szkoła i ZUS dostają je same', wynagrodzenie_chorobowe='pierwsze 14 dni w roku od szkoły (ponad 50 lat), 80%', zasilek='od 15. dnia z ZUS, 80%, do 182 dni, wypłaca szkoła jako płatnik',
+            zlecenie='na zwolnieniu bez korepetycji, ze zlecenia zasiłku brak (bez składki chorobowej)',
+            urlop_dla_poratowania_zdrowia='art. 73 KN: przysługuje (ponad 7 lat w szkole, pełny etat), do roku naraz, do 3 lat w całej pracy; pensja zasadnicza, wysługa, dodatek wiejski; bez pracy zarobkowej; kończy się przed emeryturą',
+            kto_odpowiada='dyrektor (skierowanie na badanie, udzielenie urlopu), lekarz medycyny pracy (orzeczenie), ZUS (kontrola zwolnień)'),
+        zmiana_szkoly=dict(przeniesienie='art. 18 KN: na własną prośbę, zgoda dyrektora nowej szkoły, mianowanie i staż zostają',
+            brak_godzin='art. 22 KN: uzupełnienie etatu w innej szkole w gminie (np. SP w Woli Lipowieckiej) albo za zgodą ograniczenie etatu, nie poniżej 1/2',
+            druga_szkola='dodatkowa praca na osobnej umowie, jeśli nie koliduje z planem lekcji',
+            kto_odpowiada='dyrektor szkoły, Wójt Gminy Lipowiec (organ prowadzący), Lubelski Kurator Oświaty (nadzór)')),
+    # same ogłoszenia; zgłasza się bezpośrednio w szkole
+    oferty_dla_nauczycieli=[
+        dict(stanowisko='Nauczyciel matematyki', gdzie='SP w Woli Lipowieckiej, gmina Lipowiec', warunki='6/18 etatu od @01.02.2027, na stałe', termin='18.12.2026', zrodlo='Lubelski Kurator Oświaty'),
+        dict(stanowisko='Nauczyciel informatyki', gdzie='Zespół Szkół Ponadpodstawowych w Lipowcu, powiat lubelski', warunki='8/18 etatu od @01.02.2027', termin='08.01.2027', zrodlo='Lubelski Kurator Oświaty'),
+        dict(stanowisko='Nauczyciel matematyki w kursach maturalnych', gdzie='Centrum Edukacji Plus, Lublin (niepubliczna)', warunki='umowa zlecenia, weekendy', termin='31.01.2027', zrodlo='Powiatowy Urząd Pracy w Lublinie')])
 
 DOMYSLNA = 'jan'
 _ctx = threading.local()
