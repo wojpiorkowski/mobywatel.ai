@@ -31,9 +31,9 @@ const PRACE={
   emerytura:{rows:[['Wiek emerytalny','60 lat, 03.02.2029'],['Składki','512 300 zł'],['Kapitał początkowy','98 700 zł'],['W wieku 60 lat','ok. 3 980 zł brutto'],['W wieku 62 lat','ok. 4 730 zł brutto'],['W wieku 65 lat','ok. 6 120 zł brutto']],
    note:'Każdy rok dłużej podnosi emeryturę, bo rośnie kapitał i skraca się średnie dalsze trwanie życia.',
    // konto i ostatnie miesiące; całą historię (od 1999 r. miesiąc po miesiącu) pokazuje eZUS
-   konto:[['Konto w ZUS','512 300 zł'],['Subkonto','41 900 zł'],['Kapitał początkowy','98 700 zł<small class="gsm">za pracę przed 1999 r.</small>'],['Razem po waloryzacji 01.06.2026','652 900 zł']],
-   skladki:[['10.2026','1 997 zł<small class="gsm">z nagrodą na Dzień Edukacji</small>'],['09.2026','1 807 zł'],['08.2026','1 807 zł'],['07.2026','1 807 zł'],['06.2026','1 807 zł'],['05.2026','1 807 zł']],
-   skladkiTytul:'Ostatnie miesiące',prognoza:[['W wieku 60 lat, 03.02.2029','ok. 3 980 zł brutto']],
+   konto:[['Konto w ZUS','512 300 zł'],['Subkonto','41 900 zł'],['Kapitał początkowy','98 700 zł<small class="gsm">za pracę przed 1999 r.</small>'],['Razem<small class="gsm">po waloryzacji 01.06.2026</small>','652 900 zł']],
+   // pensja brutto z miesiąca; rozbicie na składki i podatek liczy rozbij() niżej
+   etat:true,miesiace:[['10.2026',10230,'z nagrodą na Dzień Edukacji'],['09.2026',9257],['08.2026',9257],['07.2026',9257],['06.2026',9257],['05.2026',9257]],prognoza:[['W wieku 60 lat, 03.02.2029','ok. 3 980 zł brutto']],
    skladkiNote:'Składkę na emeryturę (19,52% pensji) odprowadza szkoła; za listopad wpłaci ją do @15 grudnia. Z umowy zlecenia w Lingwa Plus jest tylko składka zdrowotna, bo pensja z etatu przekracza płacę minimalną.',
    // w 2026 r. kobieta może przejść na świadczenie kompensacyjne od 56 lat (próg rośnie co 2 lata); wylicza się je jak emeryturę z kapitału
    przejscie:[['Emerytura','od 03.02.2029, gdy skończysz 60 lat; wniosek złożysz od 04.01.2029'],
@@ -90,9 +90,9 @@ const PRACE={
   emerytura:{rows:[['Wiek emerytalny','65 lat, 12.05.2048'],['Konto w ZUS','386 940 zł'],['Subkonto','72 410 zł'],['Składki od 2012 r.','od najniższej podstawy dla firm'],['W wieku 65 lat','ok. 4 380 zł brutto'],['W wieku 67 lat','ok. 5 200 zł brutto'],['W wieku 70 lat','ok. 6 740 zł brutto']],
    note:'Prognoza zakłada, że do końca płacisz składki od najniższej podstawy. Wyższa podstawa to wyższa emerytura, ale też wyższe składki teraz. Wpłaty na IKZE odliczysz od dochodu także przy podatku liniowym, a przedsiębiorca ma wyższy limit.',
    // Jan zaczął pracę w 2002 r., więc nie ma kapitału początkowego; płaci od najniższej podstawy (60% prognozowanej przeciętnej pensji)
-   konto:[['Konto w ZUS','386 940 zł'],['Subkonto','72 410 zł'],['Kapitał początkowy','brak<small class="gsm">pracujesz od 2002 r., wszystko jest na koncie</small>'],['Razem po waloryzacji 01.06.2026','459 350 zł']],
-   skladki:[['10.2026','1 103 zł'],['09.2026','1 103 zł'],['08.2026','1 103 zł'],['07.2026','1 103 zł'],['06.2026','1 103 zł'],['05.2026','1 103 zł']],
-   skladkiTytul:'Ostatnie miesiące',
+   konto:[['Konto w ZUS','386 940 zł'],['Subkonto','72 410 zł'],['Kapitał początkowy','brak<small class="gsm">pracujesz od 2002 r., wszystko jest na koncie</small>'],['Razem<small class="gsm">po waloryzacji 01.06.2026</small>','459 350 zł']],
+   // dochód firmy z miesiąca (przychód minus koszty); od niego zależą zdrowotna i zaliczka na PIT
+   miesiace:[['10.2026',13500],['09.2026',15200],['08.2026',9800],['07.2026',12100],['06.2026',14600],['05.2026',11300]],
    lata:[['2026 (I–X)','11 030 zł'],['2025','11 000 zł'],['2024','9 750 zł']],
    prognoza:[['W wieku 65 lat, 12.05.2048','ok. 4 380 zł brutto'],['Z podstawą o 1 000 zł wyższą','ok. 4 750 zł<small class="gsm">składka +195 zł</small>']],
    skladkiNote:'Płacisz od najniższej podstawy dla firm, w 2026 r. 5 652 zł, więc na emeryturę idzie co miesiąc 1 103 zł (19,52%). Od stycznia podstawa rośnie razem z prognozowaną przeciętną pensją. Składkę za listopad, razem ze składkami pracowników, zapłacisz do @15 grudnia. Składki pracowników są na ich kontach, nie na Twoim.',
@@ -102,6 +102,30 @@ const PRACE={
 const PR=PRACE[OS.id]||null;
 if(PR)OS.docs.push({id:'praca',name:'Moja praca',img:'assets/card-praca.svg',sub:PR.pracodawca,alert:PR.alert,holder:(OS.imie+' '+OS.nazwisko).toUpperCase(),line:PR.stanowisko,
  f:PR.f,rows:[]});
+
+/* Rozbicie miesiąca na składki i podatek (stawki 2026 r.). Etat: od pensji brutto, część płaci pracownik, część szkoła.
+   Firma na podatku liniowym: społeczne od najniższej podstawy 5 652 zł, zdrowotna 4,9% dochodu, zaliczka 19%. */
+// twarde spacje, żeby kwota nie łamała się w połowie
+const zl=v=>v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0zł',zl0=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0zł';
+function rozbij(E,[m,k,opis]){
+ const P=(x,st)=>Math.round(x*st)/100,sek=t=>[`<b>${t}</b>`,''];
+ if(E.etat){
+  const em=P(k,9.76),re=P(k,1.5),ch=P(k,2.45),spol=em+re+ch,zd=P(k-spol,9),pit=Math.max(0,Math.round((k-spol-250)*.12-300));
+  const s2=[P(k,9.76),P(k,6.5),P(k,1.67),P(k,2.45)];
+  return {em:em*2,rows:[sek('Potrącone z pensji '+zl0(k)+' brutto'),['Emerytalna (9,76%)',zl(em)],['Rentowa (1,5%)',zl(re)],['Chorobowa (2,45%)',zl(ch)],['Zdrowotna (9%)',zl(zd)],['Zaliczka na PIT (12%)',zl(pit)+'<small class="gsm">po kosztach 250 zł i kwocie zmniejszającej 300 zł</small>'],['Na Twoje konto w banku',zl(k-spol-zd-pit)],
+   sek('Płaci szkoła od siebie'),['Emerytalna (9,76%)',zl(s2[0])],['Rentowa (6,5%)',zl(s2[1])],['Wypadkowa (1,67%)',zl(s2[2])],['Fundusz Pracy i FS (2,45%)',zl(s2[3])],
+   ['Na Twoje konto emerytalne','<em>'+zl(em*2)+'</em>']],opis:(opis?opis+' · ':'')+'pensja '+zl0(k)+' brutto, PIT '+zl0(pit)};
+ }
+ const B=5652,sp=[['Emerytalna (19,52%)',P(B,19.52)],['Rentowa (8%)',P(B,8)],['Chorobowa, dobrowolna (2,45%)',P(B,2.45)],['Wypadkowa (1,67%)',P(B,1.67)],['Fundusz Pracy i FS (2,45%)',P(B,2.45)]];
+ const spol=sp.slice(0,4).reduce((a,x)=>a+x[1],0),zus=sp.reduce((a,x)=>a+x[1],0),zd=P(k,4.9),pit=Math.round((k-spol-zd)*.19);
+ opis='do ZUS '+zl0(zus+zd)+', PIT '+zl0(pit);
+ return {em:sp[0][1],rows:[sek('Składki do ZUS od podstawy '+zl0(B)),...sp.map(([n,v])=>[n,zl(v)]),['Zdrowotna (4,9% dochodu)',zl(zd)],['Razem do ZUS',zl(zus+zd)],
+  ['Na Twoje konto emerytalne','<em>'+zl(sp[0][1])+'</em>'],
+  sek('Podatek, dochód '+zl0(k)),['Zaliczka na PIT (19%)',zl(pit)+'<small class="gsm">po odjęciu składek społecznych i zdrowotnej</small>']],opis};
+}
+// miesiąc jako rozwijany wiersz: zwinięty pokazuje składkę na emeryturę, rozwinięty wszystkie składki i podatek
+const miesH=E=>E.miesiace.map(x=>{const R=rozbij(E,x);
+ return `<details class="mies"><summary class="row"><span>${x[0]}${R.opis?'<small class="gsm">'+R.opis+'</small>':''}</span><b>${zl0(R.em)}</b></summary><div class="mies-in">${R.rows.map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')}</div></details>`}).join('');
 
 function openPraca(){
  const det=$('#detail'),top=getComputedStyle($('.status')).display!=='none'?50:6,d=DOCS.find(x=>x.id==='praca');
@@ -159,7 +183,7 @@ function pracaInit(){
    if(E.konto){
     const sek=(t,r)=>`<div class="row pod"><span><b>${t}</b></span></div>`+rowsH(r);
     await info({icon:'db',title:'Składki i konto w ZUS',source:'ZUS, konto ubezpieczonego (dane fikcyjne)',rows:[],
-     body:`<div class="rows">${rowsH(E.konto)}${sek(E.skladkiTytul,E.skladki)}${E.lata?sek('Rocznie',E.lata):''}${sek('Prognoza emerytury',E.prognoza)}</div>`,
+     body:`<div class="rows">${rowsH(E.konto)}<div class="row pod"><span><b>Ostatnie miesiące: składka na emeryturę</b><small class="gsm">Dotknij miesiąca, żeby zobaczyć wszystkie składki i podatek.</small></span></div>${miesH(E)}${E.lata?sek('Rocznie',E.lata):''}${sek('Prognoza emerytury',E.prognoza)}</div>`,
      note:E.skladkiNote+' Starsze miesiące i każdą wpłatę osobno zobaczysz na swoim koncie w <a href="https://www.zus.pl/ezus" target="_blank" rel="noopener">eZUS</a>.'});
     return chips([{label:emerQ,go:S.pEmerytura},PR.emerytura.przejscie?{label:'Chcę przejść na emeryturę',go:S.pPrzejscie}:E.przyp&&{label:E.przyp[0],go:()=>result({title:'Przypomnienie ustawione',rows:E.przyp[1]})}].filter(Boolean));
    }
