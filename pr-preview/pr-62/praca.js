@@ -91,7 +91,7 @@ const PRACE={
    skladki:[['10.2026','1 103 zł'],['09.2026','1 103 zł'],['08.2026','1 103 zł'],['07.2026','1 103 zł'],['06.2026','1 103 zł'],['05.2026','1 103 zł']],
    skladkiTytul:'Ostatnie miesiące',
    lata:[['2026 (I–X)','11 030 zł'],['2025','11 000 zł'],['2024','9 750 zł']],
-   prognoza:[['W wieku 65 lat, 12.05.2048','ok. 4 380 zł brutto'],['Przy podstawie o 1 000 zł wyższej','ok. 4 750 zł brutto<small class="gsm">składka o 195 zł wyższa</small>']],
+   prognoza:[['W wieku 65 lat, 12.05.2048','ok. 4 380 zł brutto'],['Z podstawą o 1 000 zł wyższą','ok. 4 750 zł<small class="gsm">składka +195 zł</small>']],
    skladkiNote:'Płacisz od najniższej podstawy dla firm, w 2026 r. 5 652 zł, więc na emeryturę idzie co miesiąc 1 103 zł (19,52%). Od stycznia podstawa rośnie razem z prognozowaną przeciętną pensją. Składkę za listopad, razem ze składkami pracowników, zapłacisz do @15 grudnia. Składki pracowników są na ich kontach, nie na Twoim.',
    przyp:['Przypomnij o wpłacie na IKZE',[['Kiedy',DATY.ikze().przyp+', 9:00'],['O czym','wpłata na IKZE do @31.12, odliczysz ją w PIT za '+DATY.ikze().rok+' r.']]]}
  }
